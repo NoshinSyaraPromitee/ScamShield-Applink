@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:scamshield/core/network/api_endpoints.dart';
 import 'package:scamshield/core/network/mock/mock_data.dart';
 import 'package:scamshield/core/network/mock/mock_scan_analyzer.dart';
+import 'package:scamshield/features/simulator/data/datasources/bundled_lessons.dart';
 
 /// Answers API calls locally until every backend endpoint is live.
 /// Turn off completely with --dart-define=MOCK_API=false
@@ -46,7 +47,7 @@ class MockApiInterceptor extends Interceptor {
       case ('POST', ApiEndpoints.scanCheck):
         _ok(handler, options, _offlineScan(body));
       case ('GET', ApiEndpoints.lessons):
-        _ok(handler, options, MockData.lessons);
+        _ok(handler, options, await loadBundledLessons()); // same 30 lessons as the backend
       case ('GET', ApiEndpoints.helplines):
         _ok(handler, options, MockData.helplines);
       case ('GET', ApiEndpoints.familyStatus):
