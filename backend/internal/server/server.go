@@ -20,6 +20,8 @@ type Server struct {
 	subs     *Subscribers
 	appID    string
 	password string
+
+	lessons []Lesson // Scam Simulator (optional; see WithLessons)
 }
 
 func New(router *Router, fb detect.Fallback) *Server { return &Server{router: router, fb: fb} }
@@ -40,6 +42,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("ok")) })
 	mux.HandleFunc("POST /scan/check", s.scanCheck)
 	mux.HandleFunc("POST /link/check", s.linkCheck)
+	mux.HandleFunc("GET /lessons", s.lessonsList)
 	mux.HandleFunc("GET /family/status", s.familyStatus)
 	mux.HandleFunc("POST /family/pair", s.familyPair)
 	mux.HandleFunc("POST /sms/receive", s.smsReceive)
@@ -49,7 +52,7 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /caas/notify", s.ack)
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, map[string]any{"service": "ScamShield backend", "status": "ok",
-			"endpoints": []string{"GET /healthz", "POST /scan/check", "POST /link/check", "POST /sms/receive"}})
+			"endpoints": []string{"GET /healthz", "POST /scan/check", "POST /link/check", "GET /lessons", "POST /sms/receive"}})
 	})
 	// The Flutter app prefixes calls with /api/v1.
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
