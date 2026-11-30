@@ -84,6 +84,12 @@ func main() {
 	}
 
 	srv := server.New(router, fb).WithGuard(guard).WithSubscriptions(subs, os.Getenv("APPLINK_APP_ID"), os.Getenv("APPLINK_PASSWORD"))
+	if lessons, err := server.LoadLessons(env("LESSONS_FILE", "../content/lessons.json")); err != nil {
+		log.Printf("lessons: %v (GET /lessons answers 503)", err)
+	} else {
+		srv.WithLessons(lessons)
+		log.Printf("lessons: %d Scam Simulator lessons loaded", len(lessons))
+	}
 	addr := env("ADDR", ":8080")
 	log.Println("ScamShield backend listening on", addr)
 	log.Fatal(http.ListenAndServe(addr, srv.Handler()))
