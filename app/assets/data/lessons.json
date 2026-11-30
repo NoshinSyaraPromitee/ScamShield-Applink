@@ -1,0 +1,486 @@
+{
+  "practicePrefix": "[ScamShield অনুশীলন]",
+  "note": "Scam Simulator lessons. Every brand is fictional, every phone number is masked, every link is defanged with [.] so nothing is clickable. Every body starts with the practice prefix. Edit this file only, then copy it to app/assets/data/lessons.json.",
+  "lessons": [
+    {
+      "id": "l1",
+      "sender": "01XXXXXXX78",
+      "body": "[ScamShield অনুশীলন] TakaPay: Congratulations! You won Tk 5,000 cashback. Send your PIN to claim it today.",
+      "isScam": true,
+      "signsEn": [
+        "Real services never ask for your PIN.",
+        "An unexpected prize is bait.",
+        "It came from a personal number, not TakaPay."
+      ],
+      "signsBn": [
+        "আসল প্রতিষ্ঠান কখনো পিন চায় না।",
+        "অপ্রত্যাশিত পুরস্কার একটি ফাঁদ।",
+        "এটি TakaPay থেকে নয়, ব্যক্তিগত নম্বর থেকে এসেছে।"
+      ]
+    },
+    {
+      "id": "l2",
+      "sender": "TakaPay",
+      "body": "[ScamShield অনুশীলন] You have received Tk 500 from 01XXXXXXX45. Balance: Tk 1,240. TrxID 9KD82HS1.",
+      "isScam": false,
+      "signsEn": [
+        "It comes from the official sender name.",
+        "It does not ask you to do anything.",
+        "You can confirm the balance in the official app."
+      ],
+      "signsBn": [
+        "এটি অফিসিয়াল প্রেরকের নাম থেকে এসেছে।",
+        "এটি আপনাকে কিছু করতে বলছে না।",
+        "অফিসিয়াল অ্যাপে ব্যালেন্স মিলিয়ে দেখতে পারেন।"
+      ]
+    },
+    {
+      "id": "l3",
+      "sender": "01XXXXXXX91",
+      "body": "[ScamShield অনুশীলন] আপনার TakaPay অ্যাকাউন্ট আজই ব্লক হবে। এখনই যাচাই করুন: takapay-verify[.]xyz",
+      "isScam": true,
+      "signsEn": [
+        "It threatens to block your account today.",
+        "The link is not the official website.",
+        "It came from a personal number."
+      ],
+      "signsBn": [
+        "আজই অ্যাকাউন্ট ব্লকের ভয় দেখাচ্ছে।",
+        "লিংকটি অফিসিয়াল ওয়েবসাইট নয়।",
+        "এটি ব্যক্তিগত নম্বর থেকে এসেছে।"
+      ]
+    },
+    {
+      "id": "l4",
+      "sender": "TakaPay",
+      "body": "[ScamShield অনুশীলন] Your verification code is 482913. Do not share this code with anyone, including TakaPay staff.",
+      "isScam": false,
+      "signsEn": [
+        "It arrived right after you tried to log in yourself.",
+        "It tells you not to share the code.",
+        "Never read this code out to a caller."
+      ],
+      "signsBn": [
+        "আপনি নিজে লগইন করার পরই এটি এসেছে।",
+        "এটি কোড শেয়ার না করতে বলছে।",
+        "ফোনে কাউকে এই কোড বলবেন না।"
+      ]
+    },
+    {
+      "id": "l5",
+      "sender": "01XXXXXXX34",
+      "body": "[ScamShield অনুশীলন] Part-time job! Earn Tk 3,000 a day from home. Send Tk 500 registration fee to this number to start.",
+      "isScam": true,
+      "signsEn": [
+        "Big money for little work is a common trap.",
+        "Real employers rarely ask for money to hire you.",
+        "Money sent to a personal number is hard to get back."
+      ],
+      "signsBn": [
+        "কম কাজে বেশি টাকার প্রস্তাব একটি সাধারণ ফাঁদ।",
+        "আসল নিয়োগকর্তা সাধারণত চাকরি দিতে টাকা চায় না।",
+        "ব্যক্তিগত নম্বরে পাঠানো টাকা ফেরত পাওয়া কঠিন।"
+      ]
+    },
+    {
+      "id": "l6",
+      "sender": "01XXXXXXX27",
+      "body": "[ScamShield অনুশীলন] City Traffic Office: আপনার গাড়ির বিরুদ্ধে ৩,০০০ টাকা জরিমানা হয়েছে। ৪৮ ঘণ্টার মধ্যে পরিশোধ করলে ৫০% ছাড়: ctraffic-fine[.]top",
+      "isScam": true,
+      "signsEn": [
+        "Real fines never offer a discount for paying fast through a link.",
+        "The link is not an official government website.",
+        "It came from a personal number."
+      ],
+      "signsBn": [
+        "আসল জরিমানায় লিংকে তাড়াতাড়ি টাকা দিলে ছাড় থাকে না।",
+        "লিংকটি সরকারি অফিসিয়াল ওয়েবসাইট নয়।",
+        "এটি ব্যক্তিগত নম্বর থেকে এসেছে।"
+      ]
+    },
+    {
+      "id": "l7",
+      "sender": "KolomBank",
+      "body": "[ScamShield অনুশীলন] Tk 2,000 was spent with your card ending 1234 at BazarBox. Not you? Call the number on the back of your card.",
+      "isScam": false,
+      "signsEn": [
+        "It comes from the bank's official sender name.",
+        "It asks for nothing and has no link.",
+        "It tells you to use the number printed on your own card."
+      ],
+      "signsBn": [
+        "এটি ব্যাংকের অফিসিয়াল প্রেরকের নাম থেকে এসেছে।",
+        "এটি কিছুই চায় না, কোনো লিংকও নেই।",
+        "নিজের কার্ডে লেখা নম্বরে ফোন করতে বলছে।"
+      ]
+    },
+    {
+      "id": "l8",
+      "sender": "01XXXXXXX50",
+      "body": "[ScamShield অনুশীলন] Ammu ami notun number theke likhchi, amar phone hariye gese. Ekhuni ei number e 5,000 taka pathao, pore sob bolbo.",
+      "isScam": true,
+      "signsEn": [
+        "An unknown number claims to be family.",
+        "It asks for money urgently and avoids explaining.",
+        "Call your child's old number or ask a question only they would know."
+      ],
+      "signsBn": [
+        "অচেনা নম্বর থেকে নিজেকে পরিবারের সদস্য বলছে।",
+        "তাড়াহুড়ো করে টাকা চাইছে, কিছু ব্যাখ্যা করছে না।",
+        "সন্তানের পুরনো নম্বরে ফোন করুন বা এমন প্রশ্ন করুন যা শুধু সে জানে।"
+      ]
+    },
+    {
+      "id": "l9",
+      "sender": "01XXXXXXX63",
+      "body": "[ScamShield অনুশীলন] DakGhor Express: Your parcel is on hold. Pay Tk 49 customs fee at dakghor-pay[.]top within 24 hours or it will be returned.",
+      "isScam": true,
+      "signsEn": [
+        "You were not expecting a parcel or a fee.",
+        "The link is not the courier's official website.",
+        "A short deadline is used to rush you."
+      ],
+      "signsBn": [
+        "আপনি কোনো পার্সেল বা ফি আশা করছিলেন না।",
+        "লিংকটি কুরিয়ারের অফিসিয়াল ওয়েবসাইট নয়।",
+        "কম সময় দিয়ে তাড়াহুড়ো করানো হচ্ছে।"
+      ]
+    },
+    {
+      "id": "l10",
+      "sender": "DakGhor",
+      "body": "[ScamShield অনুশীলন] আপনার পার্সেল (ট্র্যাকিং DG48213) আজ বিকেলে পৌঁছাবে। ডেলিভারির সময় কোনো টাকা লাগবে না।",
+      "isScam": false,
+      "signsEn": [
+        "It comes from the courier's official sender name.",
+        "It asks for no money and no information.",
+        "It matches a parcel you ordered."
+      ],
+      "signsBn": [
+        "এটি কুরিয়ারের অফিসিয়াল প্রেরকের নাম থেকে এসেছে।",
+        "এটি কোনো টাকা বা তথ্য চায় না।",
+        "এটি আপনার অর্ডার করা পার্সেলের সাথে মেলে।"
+      ]
+    },
+    {
+      "id": "l11",
+      "sender": "01XXXXXXX88",
+      "body": "[ScamShield অনুশীলন] SkyTel: You won 50GB free data! Reply with the 6-digit code we just sent you to claim it.",
+      "isScam": true,
+      "signsEn": [
+        "Anyone asking for a code you received is trying to take over your account.",
+        "A surprise prize is bait.",
+        "Real offers never need your verification code."
+      ],
+      "signsBn": [
+        "যে আপনার পাওয়া কোড চায়, সে আপনার অ্যাকাউন্ট দখল করতে চায়।",
+        "হঠাৎ পুরস্কার একটি ফাঁদ।",
+        "আসল অফারে কখনো ভেরিফিকেশন কোড লাগে না।"
+      ]
+    },
+    {
+      "id": "l12",
+      "sender": "SkyTel",
+      "body": "[ScamShield অনুশীলন] Apnar 30 diner 10GB pack chalu hoyeche. Meyad: 28 Dec. Bistarito SkyTel app e dekhun.",
+      "isScam": false,
+      "signsEn": [
+        "It confirms a pack you bought yourself.",
+        "It has no link and asks for nothing.",
+        "You can check it in the official app."
+      ],
+      "signsBn": [
+        "এটি আপনার নিজের কেনা প্যাকের নিশ্চিতকরণ।",
+        "কোনো লিংক নেই, কিছুই চায় না।",
+        "অফিসিয়াল অ্যাপে মিলিয়ে দেখতে পারেন।"
+      ]
+    },
+    {
+      "id": "l13",
+      "sender": "01XXXXXXX15",
+      "body": "[ScamShield অনুশীলন] সরকারি ভাতা: আপনার নামে ৩,০০০ টাকা বরাদ্দ হয়েছে। টাকা পেতে এই নম্বরে ২০০ টাকা নিবন্ধন ফি পাঠান।",
+      "isScam": true,
+      "signsEn": [
+        "Government support never asks for a fee before paying you.",
+        "It came from a personal number.",
+        "Unexpected money that needs a payment first is a trap."
+      ],
+      "signsBn": [
+        "সরকারি সহায়তা পেতে আগে কোনো ফি দিতে হয় না।",
+        "এটি ব্যক্তিগত নম্বর থেকে এসেছে।",
+        "আগে টাকা দিতে হয় এমন অপ্রত্যাশিত টাকা একটি ফাঁদ।"
+      ]
+    },
+    {
+      "id": "l14",
+      "sender": "GyanFdn",
+      "body": "[ScamShield অনুশীলন] Gyan Foundation: Scholarship results are on our notice board and official website. We never charge any processing fee.",
+      "isScam": false,
+      "signsEn": [
+        "It comes from the foundation's official sender name.",
+        "It sends you to the notice board and official site, not a link.",
+        "It says clearly that there is no fee."
+      ],
+      "signsBn": [
+        "এটি ফাউন্ডেশনের অফিসিয়াল প্রেরকের নাম থেকে এসেছে।",
+        "লিংক নয়, নোটিশ বোর্ড ও অফিসিয়াল সাইটে দেখতে বলছে।",
+        "স্পষ্ট বলছে কোনো ফি নেই।"
+      ]
+    },
+    {
+      "id": "l15",
+      "sender": "01XXXXXXX31",
+      "body": "[ScamShield অনুশীলন] Congratulations! You are selected for a Gyan Foundation scholarship of Tk 50,000. Pay Tk 1,500 processing fee to this number today.",
+      "isScam": true,
+      "signsEn": [
+        "Real scholarships do not charge a fee to release money.",
+        "It came from a personal number, not the foundation.",
+        "'Pay today' is pressure to stop you checking."
+      ],
+      "signsBn": [
+        "আসল বৃত্তির টাকা পেতে ফি দিতে হয় না।",
+        "এটি ফাউন্ডেশন নয়, ব্যক্তিগত নম্বর থেকে এসেছে।",
+        "'আজই দিন' বলে যাচাই করার সুযোগ দিচ্ছে না।"
+      ]
+    },
+    {
+      "id": "l16",
+      "sender": "01XXXXXXX19",
+      "body": "[ScamShield অনুশীলন] Bhai, bhul kore apnar number e 2,000 taka chole gese. Please ferot pathan, khub dorkar.",
+      "isScam": true,
+      "signsEn": [
+        "Check your balance in the official app before sending anything back.",
+        "Fake 'money received' messages often come just before this.",
+        "If money really arrived by mistake, the service can reverse it."
+      ],
+      "signsBn": [
+        "কিছু ফেরত পাঠানোর আগে অফিসিয়াল অ্যাপে ব্যালেন্স দেখুন।",
+        "প্রায়ই এর আগে ভুয়া 'টাকা এসেছে' মেসেজ আসে।",
+        "সত্যিই ভুলে টাকা এলে সার্ভিস নিজেই তা ফেরত নিতে পারে।"
+      ]
+    },
+    {
+      "id": "l17",
+      "sender": "01XXXXXXX19",
+      "body": "[ScamShield অনুশীলন] TakaPay: You have received Tk 2,000 from 01XXXXXXX07. Balance: Tk 2,015. TrxID 3JD91KQ2.",
+      "isScam": true,
+      "signsEn": [
+        "Real TakaPay messages come from the sender name 'TakaPay', not a phone number.",
+        "Check your balance in the official app; it will not have changed.",
+        "It is often followed by a 'please send it back' request."
+      ],
+      "signsBn": [
+        "আসল TakaPay মেসেজ 'TakaPay' নাম থেকে আসে, কোনো ফোন নম্বর থেকে নয়।",
+        "অফিসিয়াল অ্যাপে ব্যালেন্স দেখুন; কিছুই বদলায়নি।",
+        "এরপর প্রায়ই 'টাকা ফেরত দিন' অনুরোধ আসে।"
+      ]
+    },
+    {
+      "id": "l18",
+      "sender": "KolomBank",
+      "body": "[ScamShield অনুশীলন] আপনার ঋণের কিস্তি ৫ ডিসেম্বরের মধ্যে জমা দিতে হবে। শাখায় বা অফিসিয়াল অ্যাপে পরিশোধ করুন।",
+      "isScam": false,
+      "signsEn": [
+        "It comes from the bank's official sender name.",
+        "It points to the branch or official app, with no link.",
+        "It matches a payment you already know about."
+      ],
+      "signsBn": [
+        "এটি ব্যাংকের অফিসিয়াল প্রেরকের নাম থেকে এসেছে।",
+        "কোনো লিংক নেই, শাখা বা অফিসিয়াল অ্যাপে যেতে বলছে।",
+        "এটি আপনার জানা একটি কিস্তির সাথে মেলে।"
+      ]
+    },
+    {
+      "id": "l19",
+      "sender": "01XXXXXXX40",
+      "body": "[ScamShield অনুশীলন] Instant loan Tk 50,000, no documents needed! Install the QuickLoan app from quickloan-bd[.]xyz/app.apk",
+      "isScam": true,
+      "signsEn": [
+        "Apps from links outside the official app store can steal your data.",
+        "A big loan with no checks is too good to be true.",
+        "Fake loan apps often copy your contacts to threaten you later."
+      ],
+      "signsBn": [
+        "অফিসিয়াল অ্যাপ স্টোরের বাইরের লিংকের অ্যাপ তথ্য চুরি করতে পারে।",
+        "কোনো যাচাই ছাড়া বড় ঋণ বিশ্বাসযোগ্য নয়।",
+        "ভুয়া লোন অ্যাপ প্রায়ই কন্টাক্ট নিয়ে পরে হুমকি দেয়।"
+      ]
+    },
+    {
+      "id": "l20",
+      "sender": "01XXXXXXX72",
+      "body": "[ScamShield অনুশীলন] TakaPay অফিস থেকে বলছি: আপনার একাউন্ট আপডেট করতে এখন যে কোডটি যাবে, সেটি এই নম্বরে পাঠান।",
+      "isScam": true,
+      "signsEn": [
+        "No real staff will ever ask for your code.",
+        "It came from a personal number.",
+        "Hang up and call the official helpline yourself."
+      ],
+      "signsBn": [
+        "কোনো আসল কর্মী কখনো আপনার কোড চাইবে না।",
+        "এটি ব্যক্তিগত নম্বর থেকে এসেছে।",
+        "কথা বন্ধ করে নিজে অফিসিয়াল হেল্পলাইনে ফোন করুন।"
+      ]
+    },
+    {
+      "id": "l21",
+      "sender": "AloBidyut",
+      "body": "[ScamShield অনুশীলন] Your electricity bill for November is Tk 840, due 10 Dec. Pay in the AloBidyut app or at any authorised outlet.",
+      "isScam": false,
+      "signsEn": [
+        "It comes from the official sender name.",
+        "It has no link and points to official ways to pay.",
+        "The amount matches your usual bill."
+      ],
+      "signsBn": [
+        "এটি অফিসিয়াল প্রেরকের নাম থেকে এসেছে।",
+        "কোনো লিংক নেই, অফিসিয়াল উপায়ে পরিশোধ করতে বলছে।",
+        "টাকার পরিমাণ আপনার সাধারণ বিলের সাথে মেলে।"
+      ]
+    },
+    {
+      "id": "l22",
+      "sender": "01XXXXXXX02",
+      "body": "[ScamShield অনুশীলন] Apnar biddut line aj raat 9 tay kete deya hobe. Bill bakir jonno ekhuni ei number e call korun.",
+      "isScam": true,
+      "signsEn": [
+        "It threatens to cut your power tonight.",
+        "It came from a personal number.",
+        "Check your bill in the official app instead of calling this number."
+      ],
+      "signsBn": [
+        "আজ রাতেই বিদ্যুৎ কাটার ভয় দেখাচ্ছে।",
+        "এটি ব্যক্তিগত নম্বর থেকে এসেছে।",
+        "এই নম্বরে ফোন না করে অফিসিয়াল অ্যাপে বিল দেখুন।"
+      ]
+    },
+    {
+      "id": "l23",
+      "sender": "BazarB0x",
+      "body": "[ScamShield অনুশীলন] You won an iPhone in the BazarBox lucky draw! Pay Tk 999 delivery charge at bazarbox-gift[.]top",
+      "isScam": true,
+      "signsEn": [
+        "The sender name is misspelt: a zero instead of the letter o.",
+        "You did not enter any lucky draw.",
+        "The link is not the shop's official website."
+      ],
+      "signsBn": [
+        "প্রেরকের নামে বানান ভুল: o অক্ষরের জায়গায় শূন্য (0)।",
+        "আপনি কোনো লটারিতে অংশ নেননি।",
+        "লিংকটি দোকানের অফিসিয়াল ওয়েবসাইট নয়।"
+      ]
+    },
+    {
+      "id": "l24",
+      "sender": "BazarBox",
+      "body": "[ScamShield অনুশীলন] আপনার অর্ডার #BX7721 কনফার্ম হয়েছে। ক্যাশ অন ডেলিভারি: ১,২৫০ টাকা।",
+      "isScam": false,
+      "signsEn": [
+        "It matches an order you placed.",
+        "It has no link and asks for no payment now.",
+        "You pay only when the parcel arrives."
+      ],
+      "signsBn": [
+        "এটি আপনার দেওয়া অর্ডারের সাথে মেলে।",
+        "কোনো লিংক নেই, এখন কোনো টাকা চায় না।",
+        "পার্সেল হাতে পেলে তবেই টাকা দেবেন।"
+      ]
+    },
+    {
+      "id": "l25",
+      "sender": "01XXXXXXX56",
+      "body": "[ScamShield অনুশীলন] QuickJob BD: You are hired for an online review job! Like 10 videos a day and earn Tk 1,500. Deposit Tk 1,000 first to unlock your tasks.",
+      "isScam": true,
+      "signsEn": [
+        "Real jobs pay you; they do not ask you to deposit money.",
+        "Easy money for liking videos is a known trap.",
+        "The first small payouts are bait for a bigger deposit."
+      ],
+      "signsBn": [
+        "আসল চাকরি আপনাকে টাকা দেয়, আপনার কাছে জমা চায় না।",
+        "ভিডিও লাইক করে সহজ আয় একটি পরিচিত ফাঁদ।",
+        "প্রথমে অল্প টাকা দিয়ে পরে বড় জমা চাওয়া হয়।"
+      ]
+    },
+    {
+      "id": "l26",
+      "sender": "KolomBank",
+      "body": "[ScamShield অনুশীলন] Apnar card er PIN kauke bolben na. Kolom Bank kokhono phone ba SMS e PIN chay na.",
+      "isScam": false,
+      "signsEn": [
+        "It comes from the bank's official sender name.",
+        "It gives advice and asks for nothing.",
+        "It reminds you of the most important rule: never share your PIN."
+      ],
+      "signsBn": [
+        "এটি ব্যাংকের অফিসিয়াল প্রেরকের নাম থেকে এসেছে।",
+        "এটি শুধু পরামর্শ দিচ্ছে, কিছুই চাইছে না।",
+        "সবচেয়ে জরুরি নিয়মটি মনে করাচ্ছে: পিন কাউকে বলবেন না।"
+      ]
+    },
+    {
+      "id": "l27",
+      "sender": "01XXXXXXX83",
+      "body": "[ScamShield অনুশীলন] আপনার সিম ২৪ ঘণ্টার মধ্যে বন্ধ হয়ে যাবে। বায়োমেট্রিক তথ্য আপডেট করতে লিংকে ক্লিক করুন: skytel-nid[.]xyz",
+      "isScam": true,
+      "signsEn": [
+        "SIM registration is never updated through an SMS link.",
+        "It threatens to block your SIM within 24 hours.",
+        "The link is not the operator's official website."
+      ],
+      "signsBn": [
+        "সিমের নিবন্ধন কখনো এসএমএসের লিংকে হালনাগাদ হয় না।",
+        "২৪ ঘণ্টার মধ্যে সিম বন্ধের ভয় দেখাচ্ছে।",
+        "লিংকটি অপারেটরের অফিসিয়াল ওয়েবসাইট নয়।"
+      ]
+    },
+    {
+      "id": "l28",
+      "sender": "TakaPay",
+      "body": "[ScamShield অনুশীলন] Tk 300 sent to 01XXXXXXX66 successfully. Fee Tk 0. Balance: Tk 940. TrxID 7HG21KQ0.",
+      "isScam": false,
+      "signsEn": [
+        "It confirms a payment you just made yourself.",
+        "It comes from the official sender name.",
+        "It asks you to do nothing."
+      ],
+      "signsBn": [
+        "এটি আপনার নিজের করা পেমেন্টের নিশ্চিতকরণ।",
+        "এটি অফিসিয়াল প্রেরকের নাম থেকে এসেছে।",
+        "এটি আপনাকে কিছু করতে বলছে না।"
+      ]
+    },
+    {
+      "id": "l29",
+      "sender": "01XXXXXXX09",
+      "body": "[ScamShield অনুশীলন] Hello dear, I am Sara from London. I sent you a gift of USD 5,000, but customs needs Tk 15,000 clearance fee before delivery.",
+      "isScam": true,
+      "signsEn": [
+        "A stranger sending you an expensive gift is a classic trick.",
+        "Customs fees are never paid to a personal number.",
+        "You will be asked for more fees again and again."
+      ],
+      "signsBn": [
+        "অচেনা কেউ দামি উপহার পাঠাচ্ছে, এটি পুরনো কৌশল।",
+        "কাস্টমস ফি কখনো ব্যক্তিগত নম্বরে দিতে হয় না।",
+        "বারবার নতুন নতুন ফি চাওয়া হবে।"
+      ]
+    },
+    {
+      "id": "l30",
+      "sender": "CityTraffic",
+      "body": "[ScamShield অনুশীলন] আপনার গাড়ির বিরুদ্ধে একটি ট্রাফিক মামলা হয়েছে। বিস্তারিত অফিসিয়াল ওয়েবসাইটে দেখুন বা নিকটস্থ ট্রাফিক অফিসে যোগাযোগ করুন।",
+      "isScam": false,
+      "signsEn": [
+        "It comes from the office's official sender name.",
+        "It has no payment link and no discount for paying fast.",
+        "It tells you to check on the official website or at an office yourself."
+      ],
+      "signsBn": [
+        "এটি অফিসের অফিসিয়াল প্রেরকের নাম থেকে এসেছে।",
+        "এতে টাকা দেওয়ার লিংক বা দ্রুত দিলে ছাড়ের কথা নেই।",
+        "নিজে অফিসিয়াল ওয়েবসাইটে বা অফিসে গিয়ে দেখতে বলছে।"
+      ]
+    }
+  ]
+}
