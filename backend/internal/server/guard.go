@@ -20,7 +20,8 @@ import (
 // When a parent's forwarded message is HIGH risk, every paired child gets a
 // short alert. The alert never contains the message text or any number.
 // Users are keyed by the raw sourceAddress (number masking is ON).
-// State is in memory for the demo: a restart means pairing again.
+// State lives in memory; with Restore(…, Persist) it is also saved to the
+// database, so pairings survive a restart.
 type Guard struct {
 	send         Sender
 	isSubscribed func(user string) bool // nil = no plan check (demo mode)
@@ -28,6 +29,7 @@ type Guard struct {
 	mu        sync.Mutex
 	codes     map[string]guardCode // code -> parent
 	guardians map[string][]string  // parent -> children
+	persist   Persist              // nil = memory only
 	// DemoCode, if set (env GUARD_DEMO_CODE), always pairs the app so a demo
 	// works without a real parent phone. Leave empty in production.
 	DemoCode string
@@ -78,28 +80,41 @@ func (g *Guard) Handle(ctx context.Context, user, arg string) {
 
 func (g *Guard) begin(ctx context.Context, parent string) {
 	g.mu.Lock()
+	var old []string
 	for c, v := range g.codes { // one live code per parent
 		if v.parent == parent {
 			delete(g.codes, c)
+			old = append(old, c)
 		}
 	}
 	code := g.newCode()
 	for _, taken := g.codes[code]; taken; _, taken = g.codes[code] {
 		code = g.newCode()
 	}
-	g.codes[code] = guardCode{parent: parent, at: g.now()}
+	at := g.now()
+	g.codes[code] = guardCode{parent: parent, at: at}
+	p := g.persist
 	g.mu.Unlock()
+	for _, c := range old {
+		write("delete code", p, func(ctx context.Context, p Persist) error { return p.DeleteCode(ctx, c) })
+	}
+	write("save code", p, func(ctx context.Context, p Persist) error { return p.SaveCode(ctx, code, parent, at) })
 	g.reply(ctx, parent, fmt.Sprintf(msgGuardCode, code, code))
 }
 
 func (g *Guard) pair(ctx context.Context, child, code string) {
 	g.mu.Lock()
 	c, ok := g.codes[code]
-	if ok && g.now().Sub(c.at) > guardCodeTTL {
+	expired := ok && g.now().Sub(c.at) > guardCodeTTL
+	if expired {
 		delete(g.codes, code)
 		ok = false
 	}
+	p := g.persist
 	g.mu.Unlock()
+	if expired {
+		write("delete code", p, func(ctx context.Context, p Persist) error { return p.DeleteCode(ctx, code) })
+	}
 
 	switch {
 	case !ok:
@@ -129,6 +144,10 @@ func (g *Guard) pair(ctx context.Context, child, code string) {
 		g.reply(ctx, child, msgGuardFull)
 		return
 	}
+	if !already {
+		write("save pair", p, func(ctx context.Context, p Persist) error { return p.AddPair(ctx, c.parent, child) })
+	}
+	write("delete code", p, func(ctx context.Context, p Persist) error { return p.DeleteCode(ctx, code) })
 	g.reply(ctx, child, msgGuardPaired)
 	g.reply(ctx, c.parent, msgGuardPaired)
 }
@@ -149,8 +168,10 @@ func (g *Guard) stop(ctx context.Context, user string) {
 			}
 		}
 	}
+	p := g.persist
 	g.mu.Unlock()
 	if wasParent || wasChild {
+		write("remove pairs", p, func(ctx context.Context, p Persist) error { return p.RemoveUser(ctx, user) })
 		g.reply(ctx, user, msgGuardStopped)
 	} else {
 		g.reply(ctx, user, msgGuardNone)
@@ -199,11 +220,13 @@ func indexOf(list []string, s string) int {
 	return -1
 }
 
-// Subscribers remembers who has the paid plan (in memory for the demo).
+// Subscribers remembers who has the paid plan (memory, plus the database
+// when Restore was called).
 // Filled when OTP sign-up succeeds; /subscription/notify should update it later.
 type Subscribers struct {
-	mu sync.Mutex
-	m  map[string]bool
+	mu      sync.Mutex
+	m       map[string]bool
+	persist Persist // nil = memory only
 }
 
 func NewSubscribers() *Subscribers { return &Subscribers{m: map[string]bool{}} }
@@ -211,13 +234,17 @@ func NewSubscribers() *Subscribers { return &Subscribers{m: map[string]bool{}} }
 func (s *Subscribers) Add(user string) {
 	s.mu.Lock()
 	s.m[user] = true
+	p := s.persist
 	s.mu.Unlock()
+	write("save subscriber", p, func(ctx context.Context, p Persist) error { return p.SetSubscriber(ctx, user, true) })
 }
 
 func (s *Subscribers) Remove(user string) {
 	s.mu.Lock()
 	delete(s.m, user)
+	p := s.persist
 	s.mu.Unlock()
+	write("save subscriber", p, func(ctx context.Context, p Persist) error { return p.SetSubscriber(ctx, user, false) })
 }
 
 func (s *Subscribers) Has(user string) bool {

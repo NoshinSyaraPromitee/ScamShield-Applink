@@ -30,11 +30,16 @@ func (g *Guard) PairApp(ctx context.Context, user, code string) string {
 	if !ok && g.DemoCode != "" && code == g.DemoCode {
 		c, ok = guardCode{parent: "demo:parent", at: g.now()}, true
 	}
-	if ok && g.now().Sub(c.at) > guardCodeTTL {
+	expired := ok && g.now().Sub(c.at) > guardCodeTTL
+	if expired {
 		delete(g.codes, code)
 		ok = false
 	}
+	p := g.persist
 	g.mu.Unlock()
+	if expired {
+		write("delete code", p, func(ctx context.Context, p Persist) error { return p.DeleteCode(ctx, code) })
+	}
 	switch {
 	case !ok:
 		return "bad_code"
@@ -45,15 +50,21 @@ func (g *Guard) PairApp(ctx context.Context, user, code string) string {
 	}
 	g.mu.Lock()
 	list := g.guardians[c.parent]
+	added := false
 	if !contains(list, user) {
 		if len(list) >= maxGuardians {
 			g.mu.Unlock()
 			return "full"
 		}
 		g.guardians[c.parent] = append(list, user)
+		added = true
 	}
 	delete(g.codes, code)
 	g.mu.Unlock()
+	if added {
+		write("save pair", p, func(ctx context.Context, p Persist) error { return p.AddPair(ctx, c.parent, user) })
+	}
+	write("delete code", p, func(ctx context.Context, p Persist) error { return p.DeleteCode(ctx, code) })
 	if !strings.HasPrefix(c.parent, "demo:") {
 		g.reply(ctx, c.parent, msgGuardPaired) // tell the parent by SMS
 	}
