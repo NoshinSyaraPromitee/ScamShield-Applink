@@ -26,7 +26,7 @@ var _ server.Persist = (*PG)(nil)
 func Open(ctx context.Context, url string) (*PG, error) {
 	cfg, err := pgxpool.ParseConfig(url)
 	if err != nil {
-		return nil, fmt.Errorf("parse DATABASE_URL: %w", err) // never print the URL: it has the password
+		return nil, fmt.Errorf("parse DATABASE_URL: bad format, expected postgresql://user:password@host:5432/postgres") // never echo it: it has the password
 	}
 	cfg.MaxConns = 4 // free Supabase tier: keep the pool small
 	pool, err := pgxpool.NewWithConfig(ctx, cfg)
