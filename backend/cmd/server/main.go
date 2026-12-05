@@ -1,16 +1,23 @@
 package main
 
 import (
+	"bufio"
+	"context"
 	"log"
 	"net/http"
 	"os"
+	"strings"
+	"time"
 
 	"github.com/scamshield/backend/internal/applink"
 	"github.com/scamshield/backend/internal/detect"
 	"github.com/scamshield/backend/internal/server"
+	"github.com/scamshield/backend/internal/store"
 )
 
 func main() {
+	loadDotEnv(".env") // DATABASE_URL etc. from backend/.env (git-ignored)
+
 	client := applink.New(applink.Config{
 		SMSURL:          env("APPLINK_SMS_URL", "http://localhost:7000/sms/send"),
 		AppID:           os.Getenv("APPLINK_APP_ID"),
@@ -57,10 +64,54 @@ func main() {
 	fwd.OnHighRisk = guard.Alert
 	router.WithGuard(guard)
 
+	// Optional database (Supabase/Postgres): subscribers and Family Guard
+	// pairings survive restarts. Without DATABASE_URL everything stays in memory.
+	if url := os.Getenv("DATABASE_URL"); url != "" {
+		ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
+		db, err := store.Open(ctx, url)
+		switch {
+		case err != nil:
+			log.Printf("db: could not connect (%v); using memory only", err)
+		case subs.Restore(ctx, db) != nil, guard.Restore(ctx, db) != nil:
+			log.Printf("db: could not load saved state; using memory only")
+		default:
+			defer db.Close()
+			log.Println("db: connected; subscribers and Family Guard pairings are saved")
+		}
+		cancel()
+	} else {
+		log.Println("db: DATABASE_URL not set; using memory only")
+	}
+
 	srv := server.New(router, fb).WithGuard(guard).WithSubscriptions(subs, os.Getenv("APPLINK_APP_ID"), os.Getenv("APPLINK_PASSWORD"))
 	addr := env("ADDR", ":8080")
 	log.Println("ScamShield backend listening on", addr)
 	log.Fatal(http.ListenAndServe(addr, srv.Handler()))
+}
+
+// loadDotEnv sets KEY=VALUE lines from path, without overriding variables that
+// are already set. A missing file is fine. Values are never logged.
+func loadDotEnv(path string) {
+	f, err := os.Open(path)
+	if err != nil {
+		return
+	}
+	defer f.Close()
+	sc := bufio.NewScanner(f)
+	for sc.Scan() {
+		line := strings.TrimSpace(sc.Text())
+		if line == "" || strings.HasPrefix(line, "#") {
+			continue
+		}
+		k, v, ok := strings.Cut(line, "=")
+		if !ok {
+			continue
+		}
+		k, v = strings.TrimSpace(k), strings.Trim(strings.TrimSpace(v), `"'`)
+		if os.Getenv(k) == "" {
+			os.Setenv(k, v)
+		}
+	}
 }
 
 func env(k, d string) string {
