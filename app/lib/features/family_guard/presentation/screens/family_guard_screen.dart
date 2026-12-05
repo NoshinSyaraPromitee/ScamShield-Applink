@@ -132,7 +132,7 @@ class _Protected extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  const CircleAvatar(
+                  CircleAvatar(
                     radius: 36,
                     backgroundColor: AppColors.safeSoft,
                     child: Icon(Icons.elderly_rounded, size: 40, color: AppColors.safe),
@@ -146,7 +146,7 @@ class _Protected extends StatelessWidget {
                         const SizedBox(height: 4),
                         Row(
                           children: [
-                            const Icon(Icons.verified_user_rounded, color: AppColors.safe),
+                            Icon(Icons.verified_user_rounded, color: AppColors.safe),
                             const SizedBox(width: 6),
                             Text(l.protectedLabel, style: text.titleMedium?.copyWith(color: AppColors.safe)),
                           ],
@@ -159,7 +159,7 @@ class _Protected extends StatelessWidget {
               const Divider(height: 36, thickness: 1.5),
               Row(
                 children: [
-                  const Icon(Icons.notifications_active_rounded, color: AppColors.neel),
+                  Icon(Icons.notifications_active_rounded, color: AppColors.neel),
                   const SizedBox(width: 12),
                   Expanded(child: Text(lastText, style: text.bodyLarge)),
                 ],
@@ -179,7 +179,7 @@ class _FamilyPicture extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    Widget heart = const Icon(Icons.favorite_rounded, color: AppColors.danger, size: 40);
+    Widget heart = Icon(Icons.favorite_rounded, color: AppColors.danger, size: 40);
     if (!context.reduceMotion) {
       heart = heart.animate().scale(begin: const Offset(0.4, 0.4), end: const Offset(1, 1), duration: 700.ms, curve: Curves.elasticOut);
     }
@@ -232,7 +232,7 @@ class _PrivacyNote extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Icon(Icons.lock_rounded, color: AppColors.muted),
+        Icon(Icons.lock_rounded, color: AppColors.muted),
         const SizedBox(width: 10),
         Expanded(child: Text(context.l10n.privacyNote, style: Theme.of(context).textTheme.bodyMedium)),
       ],

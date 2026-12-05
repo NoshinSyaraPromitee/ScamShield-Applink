@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "note": "Before You Pay: fixed questions and wording (Maha can edit). Never say a number is safe.",
+  "official_numbers": [
+    {
+      "number": "16247",
+      "name": "bKash helpline"
+    },
+    {
+      "number": "16167",
+      "name": "Nagad helpline"
+    },
+    {
+      "number": "16216",
+      "name": "Rocket helpline"
+    },
+    {
+      "number": "121",
+      "name": "Banglalink customer care"
+    },
+    {
+      "number": "999",
+      "name": "National Emergency Service"
+    },
+    {
+      "number": "333",
+      "name": "Government information service"
+    }
+  ],
+  "questions": [
+    {
+      "id": "contacted_first",
+      "weight": 1,
+      "en": "Did they call or message you first to ask for this payment?",
+      "bn": "এই টাকা চাওয়ার জন্য তারা কি আগে আপনাকে কল বা মেসেজ করেছিল?",
+      "reason_en": "They contacted you first. Most payment scams start with an unexpected call or SMS.",
+      "reason_bn": "তারা আগে যোগাযোগ করেছে। বেশিরভাগ টাকা-প্রতারণা হঠাৎ কল বা এসএমএস দিয়ে শুরু হয়।"
+    },
+    {
+      "id": "rushing",
+      "weight": 1,
+      "en": "Are they rushing you? (\"today only\", \"your account will close\")",
+      "bn": "তারা কি তাড়াহুড়া করতে বলছে? (\"আজকেই\", \"অ্যাকাউন্ট বন্ধ হয়ে যাবে\")",
+      "reason_en": "They are rushing you. Scammers use pressure so you don't stop and check.",
+      "reason_bn": "তারা তাড়া দিচ্ছে। প্রতারকেরা চাপ দেয় যাতে আপনি থেমে যাচাই না করেন।"
+    },
+    {
+      "id": "asked_code",
+      "weight": 3,
+      "forces_high": true,
+      "en": "Did they ask for your PIN, OTP or any code?",
+      "bn": "তারা কি আপনার পিন, ওটিপি বা কোনো কোড চেয়েছে?",
+      "reason_en": "They asked for a PIN, OTP or code. Real bKash, Nagad, banks and police NEVER ask for this.",
+      "reason_bn": "তারা পিন/ওটিপি/কোড চেয়েছে। আসল বিকাশ, নগদ, ব্যাংক বা পুলিশ কখনো এটা চায় না।"
+    },
+    {
+      "id": "claims_authority",
+      "weight": 2,
+      "en": "Did they say they are from bKash, a bank, police or government, or promise a prize, job or scholarship?",
+      "bn": "তারা কি নিজেদের বিকাশ, ব্যাংক, পুলিশ বা সরকারের লোক বলছে, অথবা পুরস্কার, চাকরি বা বৃত্তির কথা বলছে?",
+      "reason_en": "They claim to be an official body or promise a reward. This is the most common scam story.",
+      "reason_bn": "তারা নিজেদের অফিসিয়াল বলছে বা পুরস্কারের লোভ দেখাচ্ছে। এটাই সবচেয়ে প্রচলিত প্রতারণার গল্প।"
+    }
+  ],
+  "notes": {
+    "official_en": "{name}: this is an official number. Official helplines never ask you to send money or share a code.",
+    "official_bn": "{name}: এটি একটি অফিসিয়াল নম্বর। অফিসিয়াল হেল্পলাইন কখনো টাকা পাঠাতে বা কোড দিতে বলে না।",
+    "personal_claims_en": "They say they are official, but this is a personal mobile number. Real organisations don't collect money from personal numbers.",
+    "personal_claims_bn": "তারা নিজেদের অফিসিয়াল বলছে, কিন্তু এটি ব্যক্তিগত মোবাইল নম্বর। আসল প্রতিষ্ঠান ব্যক্তিগত নম্বরে টাকা নেয় না।",
+    "invalid_en": "This doesn't look like a valid Bangladeshi mobile number. Check it carefully.",
+    "invalid_bn": "এটি সঠিক বাংলাদেশি মোবাইল নম্বর মনে হচ্ছে না। ভালো করে মিলিয়ে দেখুন।"
+  },
+  "verdicts": {
+    "high": {
+      "title_en": "STOP - high risk",
+      "title_bn": "থামুন: উচ্চ ঝুঁকি",
+      "advice_en": "Do not send money. Do not share any code. Hang up, then call the official helpline yourself.",
+      "advice_bn": "টাকা পাঠাবেন না। কোনো কোড দেবেন না। কল কেটে দিন, তারপর নিজে অফিসিয়াল হেল্পলাইনে কল করুন।"
+    },
+    "medium": {
+      "title_en": "Be careful - warning signs",
+      "title_bn": "সাবধান: কিছু সন্দেহজনক লক্ষণ",
+      "advice_en": "Check with someone you trust or the official helpline before you pay.",
+      "advice_bn": "টাকা পাঠানোর আগে বিশ্বস্ত কারো সাথে বা অফিসিয়াল হেল্পলাইনে যাচাই করুন।"
+    },
+    "low": {
+      "title_en": "No warning signs from your answers",
+      "title_bn": "আপনার উত্তরে কোনো সতর্কসংকেত নেই",
+      "advice_en": "This does not mean it is safe. Only send money to people you know, and never share your PIN or OTP.",
+      "advice_bn": "এর মানে এই নয় যে এটি নিরাপদ। শুধু চেনা মানুষকে টাকা পাঠান, আর পিন/ওটিপি কাউকে দেবেন না।"
+    }
+  }
+}

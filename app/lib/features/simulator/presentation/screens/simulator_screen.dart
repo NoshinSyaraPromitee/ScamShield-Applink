@@ -219,7 +219,7 @@ class _Summary extends StatelessWidget {
       padding: const EdgeInsets.all(24),
       children: [
         const SizedBox(height: 24),
-        const Icon(Icons.emoji_events_rounded, size: 110, color: AppColors.neel),
+        Icon(Icons.emoji_events_rounded, size: 110, color: AppColors.neel),
         const SizedBox(height: 16),
         Text(l.simDoneTitle(score, total), textAlign: TextAlign.center, style: text.headlineMedium),
         const SizedBox(height: 12),

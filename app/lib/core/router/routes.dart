@@ -6,4 +6,8 @@ abstract final class Routes {
   static const emergency = '/emergency';
   static const family = '/family';
   static const settings = '/settings';
+  static const payCheck = '/pay-check';
+  static const welcome = '/welcome';
+  static const age = '/age';
+  static const auth = '/auth';
 }

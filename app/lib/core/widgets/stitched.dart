@@ -5,16 +5,16 @@ import 'package:scamshield/core/theme/app_colors.dart';
 
 /// Kantha-style running stitch drawn inside a rounded card.
 class Stitched extends StatelessWidget {
-  const Stitched({super.key, required this.child, this.color = AppColors.stitch, this.radius = 24, this.inset = 8});
+  const Stitched({super.key, required this.child, this.color, this.radius = 24, this.inset = 8});
 
   final Widget child;
-  final Color color;
+  final Color? color;
   final double radius;
   final double inset;
 
   @override
   Widget build(BuildContext context) {
-    return CustomPaint(foregroundPainter: StitchPainter(color: color, radius: radius, inset: inset), child: child);
+    return CustomPaint(foregroundPainter: StitchPainter(color: color ?? AppColors.stitch, radius: radius, inset: inset), child: child);
   }
 }
 

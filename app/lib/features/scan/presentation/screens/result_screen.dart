@@ -91,7 +91,7 @@ class _ResultBody extends StatelessWidget {
           const SizedBox(height: 12),
           Row(
             children: [
-              const Icon(Icons.offline_pin_rounded, color: AppColors.muted),
+              Icon(Icons.offline_pin_rounded, color: AppColors.muted),
               const SizedBox(width: 8),
               Expanded(child: Text(l.fromCache, style: text.bodySmall)),
             ],
@@ -168,7 +168,7 @@ class _NothingYet extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(Icons.mark_email_unread_rounded, size: 72, color: AppColors.neel),
+            Icon(Icons.mark_email_unread_rounded, size: 72, color: AppColors.neel),
             const SizedBox(height: 16),
             Text(l.nothingChecked, style: Theme.of(context).textTheme.titleMedium),
             const SizedBox(height: 24),

@@ -20,7 +20,7 @@ class NumberedStep extends StatelessWidget {
             width: 40,
             height: 40,
             alignment: Alignment.center,
-            decoration: const BoxDecoration(color: AppColors.neel, shape: BoxShape.circle),
+            decoration: BoxDecoration(color: AppColors.neel, shape: BoxShape.circle),
             child: Text(
               localDigits('$number', languageCode),
               style: Theme.of(context).textTheme.titleMedium?.copyWith(color: Colors.white),
