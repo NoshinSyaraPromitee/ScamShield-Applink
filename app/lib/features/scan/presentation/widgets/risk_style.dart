@@ -12,11 +12,11 @@ class RiskStyle {
   final IconData icon;
 
   static RiskStyle of(RiskLevel risk) => switch (risk) {
-        RiskLevel.high => const RiskStyle(
+        RiskLevel.high => RiskStyle(
             color: AppColors.danger, deep: AppColors.dangerDeep, soft: AppColors.dangerSoft, icon: Icons.gpp_bad_rounded),
-        RiskLevel.medium => const RiskStyle(
+        RiskLevel.medium => RiskStyle(
             color: AppColors.caution, deep: AppColors.cautionDeep, soft: AppColors.cautionSoft, icon: Icons.report_rounded),
-        RiskLevel.low || RiskLevel.none => const RiskStyle(
+        RiskLevel.low || RiskLevel.none => RiskStyle(
             color: AppColors.safe, deep: AppColors.safe, soft: AppColors.safeSoft, icon: Icons.verified_user_rounded),
       };
 }

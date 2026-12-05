@@ -18,7 +18,7 @@ class SmsBubble extends StatelessWidget {
         const SizedBox(height: 10),
         Row(
           children: [
-            const CircleAvatar(
+            CircleAvatar(
               radius: 24,
               backgroundColor: AppColors.neelSoft,
               child: Icon(Icons.person_rounded, color: AppColors.neel),

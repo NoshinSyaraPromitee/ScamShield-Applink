@@ -36,7 +36,7 @@ class RiskMeter extends StatelessWidget {
                     bottom: 13,
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(8),
-                      child: const Row(
+                      child: Row(
                         children: [
                           Expanded(child: ColoredBox(color: AppColors.safe)),
                           Expanded(child: ColoredBox(color: AppColors.caution)),

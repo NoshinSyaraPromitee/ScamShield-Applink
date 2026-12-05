@@ -48,3 +48,7 @@ flutter:
     - assets/data/
   generate: true
   uses-material-design: true
+  fonts:
+    - family: Kalpurush
+      fonts:
+        - asset: assets/fonts/Kalpurush.ttf

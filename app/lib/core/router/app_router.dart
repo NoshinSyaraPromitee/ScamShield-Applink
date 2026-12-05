@@ -2,14 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:scamshield/core/di/injection.dart';
 import 'package:scamshield/core/router/routes.dart';
+import 'package:scamshield/core/storage/pref_keys.dart';
+import 'package:scamshield/features/auth/presentation/auth_screen.dart';
 import 'package:scamshield/features/emergency/presentation/screens/emergency_screen.dart';
 import 'package:scamshield/features/family_guard/presentation/screens/family_guard_screen.dart';
 import 'package:scamshield/features/home/presentation/screens/home_screen.dart';
+import 'package:scamshield/features/pay_check/presentation/pay_check_screen.dart';
 import 'package:scamshield/features/scan/presentation/screens/result_screen.dart';
 import 'package:scamshield/features/scan/presentation/screens/scan_screen.dart';
 import 'package:scamshield/features/settings/presentation/screens/settings_screen.dart';
 import 'package:scamshield/features/simulator/presentation/screens/simulator_screen.dart';
+import 'package:scamshield/features/welcome/presentation/age_screen.dart';
+import 'package:scamshield/features/welcome/presentation/welcome_screen.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 export 'package:scamshield/core/router/routes.dart';
 
@@ -19,6 +26,17 @@ part 'app_router.g.dart';
 GoRouter router(Ref ref) {
   return GoRouter(
     initialLocation: Routes.home,
+    // First launch: age question -> log in / sign up -> welcome guide -> Home.
+    redirect: (context, state) {
+      final prefs = getIt<SharedPreferences>();
+      final loc = state.matchedLocation;
+      if (prefs.getInt(PrefKeys.age) == null) return loc == Routes.age ? null : Routes.age;
+      final signedIn = prefs.getString(PrefKeys.authSession) != null;
+      if (!signedIn) return (loc == Routes.auth || loc == Routes.age) ? null : Routes.auth;
+      if (loc == Routes.auth) return Routes.home;
+      final seen = prefs.getBool(PrefKeys.seenWelcome) ?? false;
+      return (!seen && loc == Routes.home) ? Routes.welcome : null;
+    },
     routes: [
       _route(Routes.home, (_) => const HomeScreen()),
       _route(Routes.scan, (state) => ScanScreen(initialText: state.extra as String?)),
@@ -27,6 +45,10 @@ GoRouter router(Ref ref) {
       _route(Routes.emergency, (_) => const EmergencyScreen()),
       _route(Routes.family, (_) => const FamilyGuardScreen()),
       _route(Routes.settings, (_) => const SettingsScreen()),
+      _route(Routes.payCheck, (_) => const PayCheckScreen()),
+      _route(Routes.welcome, (_) => const WelcomeScreen()),
+      _route(Routes.age, (_) => const AgeScreen()),
+      _route(Routes.auth, (_) => const AuthScreen()),
     ],
   );
 }

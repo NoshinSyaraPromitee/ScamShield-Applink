@@ -3,8 +3,10 @@ import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:scamshield/core/l10n/l10n.dart';
 import 'package:scamshield/core/router/routes.dart';
+import 'package:scamshield/core/settings/settings_controller.dart';
 import 'package:scamshield/core/theme/app_colors.dart';
 import 'package:scamshield/core/widgets/big_tile.dart';
+import 'package:scamshield/core/widgets/language_toggle.dart';
 import 'package:scamshield/core/widgets/shield_mark.dart';
 import 'package:scamshield/core/widgets/speak_button.dart';
 import 'package:scamshield/features/home/presentation/widgets/check_hero_card.dart';
@@ -16,6 +18,7 @@ class HomeScreen extends HookConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l10n;
     final text = Theme.of(context).textTheme;
+    final bn = ref.watch(settingsControllerProvider).languageCode == 'bn';
 
     return Scaffold(
       body: SafeArea(
@@ -24,9 +27,10 @@ class HomeScreen extends HookConsumerWidget {
           children: [
             Row(
               children: [
-                const ShieldMark(),
-                const SizedBox(width: 12),
-                Expanded(child: Text(l.appTitle, style: text.titleLarge)),
+                Semantics(label: l.appTitle, child: const ShieldMark()),
+                const Spacer(),
+                const LanguageToggle(),
+                const SizedBox(width: 8),
                 SpeakButton(text: '${l.homeGreeting} ${l.homeSubtitle}'),
                 const SizedBox(width: 8),
                 IconButton.filledTonal(
@@ -38,13 +42,22 @@ class HomeScreen extends HookConsumerWidget {
                 ),
               ],
             ),
-            const SizedBox(height: 24),
+            const SizedBox(height: 20),
+            Text(l.appTitle, style: text.titleLarge?.copyWith(color: AppColors.neel)),
+            const SizedBox(height: 4),
             Text(l.homeGreeting, style: text.headlineMedium),
             const SizedBox(height: 8),
             Text(l.homeSubtitle, style: text.bodyLarge?.copyWith(color: AppColors.muted)),
             const SizedBox(height: 24),
             CheckHeroCard(onTap: () => context.push(Routes.scan)),
             const SizedBox(height: 16),
+            BigTile(
+              icon: Icons.payments_rounded,
+              title: bn ? '\u099F\u09BE\u0995\u09BE \u09AA\u09BE\u09A0\u09BE\u09A8\u09CB\u09B0 \u0986\u0997\u09C7 \u099A\u09C7\u0995' : 'Before you pay',
+              subtitle: bn ? '\u09AC\u09BF\u0995\u09BE\u09B6/\u09A8\u0997\u09A6\u09C7 \u09AA\u09BE\u09A0\u09BE\u09A8\u09CB\u09B0 \u0986\u0997\u09C7 \u09A8\u09AE\u09CD\u09AC\u09B0\u099F\u09BE \u09AF\u09BE\u099A\u09BE\u0987 \u0995\u09B0\u09C1\u09A8' : 'Check a number before sending bKash/Nagad money',
+              onTap: () => context.push(Routes.payCheck),
+            ),
+            const SizedBox(height: 12),
             BigTile(
               icon: Icons.school_rounded,
               title: l.practice,

@@ -2,81 +2,283 @@
   "version": 1,
   "note": "Fixed tree. No AI-generated advice. Every hotline must be verified on its official site before submission (set verified=true + date).",
   "hotlines": [
-    { "id": "emergency", "name_en": "National Emergency Service", "name_bn": "Jatiyo Joruri Seba", "number": "999", "source": "https://999.gov.bd", "verified": false },
-    { "id": "govinfo", "name_en": "Government Information & Services", "name_bn": "Sorkari Totthyo Seba", "number": "333", "source": "https://333.gov.bd", "verified": false },
-    { "id": "women_child", "name_en": "Violence against Women & Children helpline", "name_bn": "Nari o Shishu Nirjaton Helpline", "number": "109", "source": "https://mowca.gov.bd", "verified": false },
-    { "id": "btrc", "name_en": "BTRC complaint", "name_bn": "BTRC Obhijog", "number": "100", "hours": "9am-5pm working days", "source": "https://btrc.gov.bd", "verified": true },
-    { "id": "bkash", "name_en": "bKash helpline", "name_bn": "bKash Helpline", "number": "16247", "source": "https://www.bkash.com/en/help/contact-us", "verified": true },
-    { "id": "nagad", "name_en": "Nagad helpline", "name_bn": "Nagad Helpline", "number": "16167", "source": "https://nagad.com.bd", "verified": true },
-    { "id": "rocket", "name_en": "Rocket (DBBL) helpline", "name_bn": "Rocket Helpline", "number": "16216", "source": "https://www.dutchbanglabank.com", "verified": false },
-    { "id": "banglalink", "name_en": "Banglalink customer care", "name_bn": "Banglalink Customer Care", "number": "121", "source": "https://www.banglalink.net", "verified": false },
-    { "id": "pcsw", "name_en": "Police Cyber Support for Women", "name_bn": "Police Cyber Support for Women", "number": "01320000888", "facebook": "facebook.com/PCSW.PHQ", "source": "https://police.portal.gov.bd", "verified": true }
+    {
+      "id": "emergency",
+      "name_en": "National Emergency Service",
+      "name_bn": "জাতীয় জরুরি সেবা",
+      "number": "999",
+      "source": "https://999.gov.bd",
+      "verified": false
+    },
+    {
+      "id": "govinfo",
+      "name_en": "Government Information & Services",
+      "name_bn": "সরকারি তথ্য ও সেবা",
+      "number": "333",
+      "source": "https://333.gov.bd",
+      "verified": false
+    },
+    {
+      "id": "women_child",
+      "name_en": "Violence against Women & Children helpline",
+      "name_bn": "নারী ও শিশু নির্যাতন প্রতিরোধ হেল্পলাইন",
+      "number": "109",
+      "source": "https://mowca.gov.bd",
+      "verified": false
+    },
+    {
+      "id": "btrc",
+      "name_en": "BTRC complaint",
+      "name_bn": "বিটিআরসি অভিযোগ",
+      "number": "100",
+      "hours": "9am-5pm working days",
+      "source": "https://btrc.gov.bd",
+      "verified": true
+    },
+    {
+      "id": "bkash",
+      "name_en": "bKash helpline",
+      "name_bn": "বিকাশ হেল্পলাইন",
+      "number": "16247",
+      "source": "https://www.bkash.com/en/help/contact-us",
+      "verified": true
+    },
+    {
+      "id": "nagad",
+      "name_en": "Nagad helpline",
+      "name_bn": "নগদ হেল্পলাইন",
+      "number": "16167",
+      "source": "https://nagad.com.bd",
+      "verified": true
+    },
+    {
+      "id": "rocket",
+      "name_en": "Rocket (DBBL) helpline",
+      "name_bn": "রকেট হেল্পলাইন",
+      "number": "16216",
+      "source": "https://www.dutchbanglabank.com",
+      "verified": false
+    },
+    {
+      "id": "banglalink",
+      "name_en": "Banglalink customer care",
+      "name_bn": "বাংলালিংক কাস্টমার কেয়ার",
+      "number": "121",
+      "source": "https://www.banglalink.net",
+      "verified": false
+    },
+    {
+      "id": "pcsw",
+      "name_en": "Police Cyber Support for Women",
+      "name_bn": "পুলিশ সাইবার সাপোর্ট ফর উইমেন",
+      "number": "01320000888",
+      "facebook": "facebook.com/PCSW.PHQ",
+      "source": "https://police.portal.gov.bd",
+      "verified": true
+    }
   ],
   "root": "start",
   "nodes": {
     "start": {
       "q_en": "What happened?",
-      "q_bn": "Ki hoyeche?",
+      "q_bn": "কী হয়েছে?",
       "options": [
-        { "key": "1", "en": "I shared an OTP or PIN", "bn": "OTP/PIN diye felechi", "next": "otp" },
-        { "key": "2", "en": "I sent money to a scammer", "bn": "Taka pathiye felechi", "next": "money" },
-        { "key": "3", "en": "I got a suspicious call", "bn": "Sondehojonok call peyechi", "next": "call" },
-        { "key": "4", "en": "I clicked a link or installed an app", "bn": "Link e click/app install korechi", "next": "link" },
-        { "key": "5", "en": "My Facebook/account was hacked", "bn": "Facebook/account hack hoyeche", "next": "hacked" },
-        { "key": "6", "en": "Someone is threatening me", "bn": "Keu bhoy dekhacche", "next": "threat" }
+        {
+          "key": "1",
+          "en": "I shared an OTP or PIN",
+          "bn": "ওটিপি/পিন দিয়ে ফেলেছি",
+          "next": "otp"
+        },
+        {
+          "key": "2",
+          "en": "I sent money to a scammer",
+          "bn": "টাকা পাঠিয়ে ফেলেছি",
+          "next": "money"
+        },
+        {
+          "key": "3",
+          "en": "I got a suspicious call",
+          "bn": "সন্দেহজনক কল পেয়েছি",
+          "next": "call"
+        },
+        {
+          "key": "4",
+          "en": "I clicked a link or installed an app",
+          "bn": "লিংকে ক্লিক করেছি / অ্যাপ ইনস্টল করেছি",
+          "next": "link"
+        },
+        {
+          "key": "5",
+          "en": "My Facebook/account was hacked",
+          "bn": "ফেসবুক/অ্যাকাউন্ট হ্যাক হয়েছে",
+          "next": "hacked"
+        },
+        {
+          "key": "6",
+          "en": "Someone is threatening me",
+          "bn": "কেউ ভয় দেখাচ্ছে",
+          "next": "threat"
+        }
       ]
     },
     "otp": {
       "options": [
-        { "key": "1", "en": "Mobile banking (bKash/Nagad/Rocket)", "bn": "Mobile banking", "next": "otp_mfs" },
-        { "key": "2", "en": "Bank card or account", "bn": "Bank card/account", "next": "otp_bank" },
-        { "key": "3", "en": "Facebook/WhatsApp/email", "bn": "Facebook/WhatsApp/email", "next": "hacked" }
+        {
+          "key": "1",
+          "en": "Mobile banking (bKash/Nagad/Rocket)",
+          "bn": "মোবাইল ব্যাংকিং (বিকাশ/নগদ/রকেট)",
+          "next": "otp_mfs"
+        },
+        {
+          "key": "2",
+          "en": "Bank card or account",
+          "bn": "ব্যাংক কার্ড বা অ্যাকাউন্ট",
+          "next": "otp_bank"
+        },
+        {
+          "key": "3",
+          "en": "Facebook/WhatsApp/email",
+          "bn": "ফেসবুক/হোয়াটসঅ্যাপ/ইমেইল",
+          "next": "hacked"
+        }
       ],
       "q_en": "Which account was the code for?",
-      "q_bn": "Code ta kon account er?"
+      "q_bn": "কোডটি কোন অ্যাকাউন্টের ছিল?"
     },
     "otp_mfs": {
       "end": true,
-      "steps_en": ["Call your provider's helpline NOW and ask them to block the account.", "Change your PIN from the app or by dialling the USSD menu.", "Do not share any new code with anyone, even 'customer care'.", "Report the scammer's number to Banglalink 121."],
-      "steps_bn": ["EKHONI helpline e call kore account block korte bolun.", "App ba USSD theke PIN change korun.", "Notun kono code karo sathe share korben na, 'customer care' holeo na.", "Scammer er number Banglalink 121 e report korun."],
-      "hotlines": ["bkash", "nagad", "rocket", "banglalink"]
+      "steps_en": [
+        "Call your provider's helpline NOW and ask them to block the account.",
+        "Change your PIN from the app or by dialling the USSD menu.",
+        "Do not share any new code with anyone, even 'customer care'.",
+        "Report the scammer's number to Banglalink 121."
+      ],
+      "steps_bn": [
+        "এখনই হেল্পলাইনে কল করে অ্যাকাউন্ট ব্লক করতে বলুন।",
+        "অ্যাপ বা ইউএসএসডি মেনু থেকে পিন বদলান।",
+        "নতুন কোনো কোড কাউকে দেবেন না, 'কাস্টমার কেয়ার' বললেও না।",
+        "প্রতারকের নম্বরটি বাংলালিংক ১২১-এ রিপোর্ট করুন।"
+      ],
+      "hotlines": [
+        "bkash",
+        "nagad",
+        "rocket",
+        "banglalink"
+      ]
     },
     "otp_bank": {
       "end": true,
-      "steps_en": ["Call the number on the back of your card and block it.", "Ask the bank to stop pending transactions.", "Change your internet banking password."],
-      "steps_bn": ["Card er pichoner number e call kore card block korun.", "Bank ke pending transaction bondho korte bolun.", "Internet banking password change korun."],
-      "hotlines": ["emergency"]
+      "steps_en": [
+        "Call the number on the back of your card and block it.",
+        "Ask the bank to stop pending transactions.",
+        "Change your internet banking password."
+      ],
+      "steps_bn": [
+        "কার্ডের পেছনের নম্বরে কল করে কার্ডটি ব্লক করুন।",
+        "চলমান লেনদেন বন্ধ করতে ব্যাংককে বলুন।",
+        "ইন্টারনেট ব্যাংকিংয়ের পাসওয়ার্ড বদলান।"
+      ],
+      "hotlines": [
+        "emergency"
+      ]
     },
     "money": {
       "end": true,
-      "steps_en": ["Call your mobile banking helpline immediately. The faster you call, the better the chance to freeze the money.", "Write down the scammer's number, amount, time and transaction ID.", "File a GD at your nearest police station with these details.", "Never pay anyone who promises to 'recover' your money."],
-      "steps_bn": ["Sathe sathe mobile banking helpline e call korun. Joto taratari, taka atkano tototai shombhob.", "Scammer er number, taka, shomoy ar transaction ID likhe rakhun.", "Kachher thanay ei totthyo diye GD korun.", "Je 'taka uddhar' kore dibe bole taka chay, take kokhono taka diben na."],
-      "hotlines": ["bkash", "nagad", "rocket", "emergency"]
+      "steps_en": [
+        "Call your mobile banking helpline immediately. The faster you call, the better the chance to freeze the money.",
+        "Write down the scammer's number, amount, time and transaction ID.",
+        "File a GD at your nearest police station with these details.",
+        "Never pay anyone who promises to 'recover' your money."
+      ],
+      "steps_bn": [
+        "সাথে সাথে মোবাইল ব্যাংকিং হেল্পলাইনে কল করুন। যত তাড়াতাড়ি কল করবেন, টাকা আটকানোর সম্ভাবনা তত বেশি।",
+        "প্রতারকের নম্বর, টাকার পরিমাণ, সময় আর ট্রানজ্যাকশন আইডি লিখে রাখুন।",
+        "এই তথ্য নিয়ে নিকটস্থ থানায় জিডি করুন।",
+        "যে 'টাকা উদ্ধার' করে দেওয়ার কথা বলে টাকা চায়, তাকে কখনো টাকা দেবেন না।"
+      ],
+      "hotlines": [
+        "bkash",
+        "nagad",
+        "rocket",
+        "emergency"
+      ]
     },
     "call": {
       "end": true,
-      "steps_en": ["Hang up. Real banks and bKash never ask for your PIN or OTP on a call.", "If you shared nothing, you are safe. Block the number.", "If you shared a code or PIN, go back and choose 'I shared an OTP or PIN'.", "Report the number to Banglalink 121."],
-      "steps_bn": ["Call kete din. Asol bank ba bKash kokhono call e PIN/OTP chay na.", "Kichu share na korle apni nirapod. Number block korun.", "Code/PIN diye thakle 'OTP/PIN diye felechi' option e jan.", "Number ta Banglalink 121 e report korun."],
-      "hotlines": ["banglalink"]
+      "steps_en": [
+        "Hang up. Real banks and bKash never ask for your PIN or OTP on a call.",
+        "If you shared nothing, you are safe. Block the number.",
+        "If you shared a code or PIN, go back and choose 'I shared an OTP or PIN'.",
+        "Report the number to Banglalink 121."
+      ],
+      "steps_bn": [
+        "কল কেটে দিন। আসল ব্যাংক বা বিকাশ কখনো কলে পিন/ওটিপি চায় না।",
+        "কিছু শেয়ার না করে থাকলে আপনি নিরাপদ। নম্বরটি ব্লক করুন।",
+        "কোড বা পিন দিয়ে থাকলে ফিরে গিয়ে 'ওটিপি/পিন দিয়ে ফেলেছি' বেছে নিন।",
+        "নম্বরটি বাংলালিংক ১২১-এ রিপোর্ট করুন।"
+      ],
+      "hotlines": [
+        "banglalink"
+      ]
     },
     "link": {
       "end": true,
-      "steps_en": ["Turn off mobile data / Wi-Fi.", "Uninstall any app you installed from the link.", "If you typed a password on that page, change it now from a trusted device.", "Check your mobile banking balance and call the helpline if anything changed."],
-      "steps_bn": ["Mobile data/Wi-Fi bondho korun.", "Link theke install kora app uninstall korun.", "Oi page e password diye thakle, onno nirapod phone theke ekhoni change korun.", "Mobile banking balance check korun; kichu bodlale helpline e call korun."],
-      "hotlines": ["bkash", "nagad", "rocket"]
+      "steps_en": [
+        "Turn off mobile data / Wi-Fi.",
+        "Uninstall any app you installed from the link.",
+        "If you typed a password on that page, change it now from a trusted device.",
+        "Check your mobile banking balance and call the helpline if anything changed."
+      ],
+      "steps_bn": [
+        "মোবাইল ডেটা / ওয়াই-ফাই বন্ধ করুন।",
+        "লিংক থেকে ইনস্টল করা অ্যাপটি আনইনস্টল করুন।",
+        "ওই পেজে পাসওয়ার্ড দিয়ে থাকলে, অন্য নিরাপদ ফোন থেকে এখনই বদলান।",
+        "মোবাইল ব্যাংকিংয়ের ব্যালেন্স দেখুন; কিছু বদলালে হেল্পলাইনে কল করুন।"
+      ],
+      "hotlines": [
+        "bkash",
+        "nagad",
+        "rocket"
+      ]
     },
     "hacked": {
       "end": true,
-      "steps_en": ["Use 'Forgot password' to reset it and log out of all devices.", "Turn on two-factor authentication.", "Warn friends not to send money to messages from your account.", "Women can report to Police Cyber Support for Women."],
-      "steps_bn": ["'Forgot password' diye reset korun, shob device theke log out korun.", "Two-factor authentication chalu korun.", "Bondhuder janan, apnar account theke taka chaile jeno na dey.", "Nari ra Police Cyber Support for Women e report korte paren."],
-      "hotlines": ["pcsw", "emergency"]
+      "steps_en": [
+        "Use 'Forgot password' to reset it and log out of all devices.",
+        "Turn on two-factor authentication.",
+        "Warn friends not to send money to messages from your account.",
+        "Women can report to Police Cyber Support for Women."
+      ],
+      "steps_bn": [
+        "'পাসওয়ার্ড ভুলে গেছি' অপশন দিয়ে পাসওয়ার্ড রিসেট করুন এবং সব ডিভাইস থেকে লগ আউট করুন।",
+        "টু-ফ্যাক্টর অথেনটিকেশন চালু করুন।",
+        "বন্ধুদের জানান, আপনার অ্যাকাউন্ট থেকে টাকা চাইলে যেন না দেয়।",
+        "নারীরা পুলিশ সাইবার সাপোর্ট ফর উইমেনে রিপোর্ট করতে পারেন।"
+      ],
+      "hotlines": [
+        "pcsw",
+        "emergency"
+      ]
     },
     "threat": {
       "end": true,
-      "steps_en": ["Do not pay and do not reply.", "Take screenshots of every message.", "If you are in danger, call 999 now.", "Women and children can call 109."],
-      "steps_bn": ["Taka diben na, reply korben na.", "Shob message er screenshot rakhun.", "Bipode thakle EKHONI 999 e call korun.", "Nari o shishu 109 e call korte paren."],
-      "hotlines": ["emergency", "women_child", "pcsw"]
+      "steps_en": [
+        "Do not pay and do not reply.",
+        "Take screenshots of every message.",
+        "If you are in danger, call 999 now.",
+        "Women and children can call 109."
+      ],
+      "steps_bn": [
+        "টাকা দেবেন না, উত্তরও দেবেন না।",
+        "সব মেসেজের স্ক্রিনশট রাখুন।",
+        "বিপদে থাকলে এখনই ৯৯৯-এ কল করুন।",
+        "নারী ও শিশুরা ১০৯-এ কল করতে পারেন।"
+      ],
+      "hotlines": [
+        "emergency",
+        "women_child",
+        "pcsw"
+      ]
     }
   }
 }
-

@@ -120,7 +120,7 @@ class EmergencyScreen extends HookConsumerWidget {
                 style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56)),
                 onPressed: restart,
                 icon: const Icon(Icons.restart_alt_rounded),
-                label: Text(bn ? 'Abar shuru korun' : 'Start again'),
+                label: Text(bn ? '\u0986\u09AC\u09BE\u09B0 \u09B6\u09C1\u09B0\u09C1 \u0995\u09B0\u09C1\u09A8' : 'Start again'),
               ),
             ],
             if (node != null && !node.end) ...[
@@ -140,7 +140,7 @@ class EmergencyScreen extends HookConsumerWidget {
             const SizedBox(height: 16),
             Row(
               children: [
-                const Icon(Icons.photo_camera_rounded, color: AppColors.muted),
+                Icon(Icons.photo_camera_rounded, color: AppColors.muted),
                 const SizedBox(width: 10),
                 Expanded(child: Text(l.keepEvidence, style: text.bodyMedium)),
               ],
