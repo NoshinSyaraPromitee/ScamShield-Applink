@@ -12,7 +12,7 @@ Users text `scam <suspicious message>` to **21213** and get a Banglish verdict w
 | `backend/` | Go backend: SMS router, scam rules engine, OTP sign-up + subscription, AppLink client |
 | `callbacks/` | Vercel HTTPS endpoints AppLink calls (`/sms/receive`, `/sms/report`, `/caas/notify`, `/subscription/notify`); they answer `S1000` and relay to the backend |
 | `app/` | Flutter app: share-to-check, result screen, Scam Simulator, offline "I've been scammed" guide, Family Guard, EN/BN |
-| `content/` | `emergency_tree.json`: fixed emergency decision tree with verified hotlines (used by the app and the backend) |
+| `content/` | `emergency_tree.json`: fixed emergency decision tree with verified hotlines. `lessons.json`: 30 Scam Simulator lessons (fictional brands, masked numbers, defanged links, practice prefix). Both are used by the backend and copied into `app/assets/data/` for offline use: edit `content/`, then copy; a backend test fails if the copies differ |
 
 ## Architecture
 
