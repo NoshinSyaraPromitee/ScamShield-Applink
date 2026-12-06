@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:go_router/go_router.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:scamshield/core/l10n/l10n.dart';
@@ -9,6 +10,7 @@ import 'package:scamshield/core/widgets/big_tile.dart';
 import 'package:scamshield/core/widgets/language_toggle.dart';
 import 'package:scamshield/core/widgets/shield_mark.dart';
 import 'package:scamshield/core/widgets/speak_button.dart';
+import 'package:scamshield/features/alerts/scam_alert.dart';
 import 'package:scamshield/features/home/presentation/widgets/check_hero_card.dart';
 
 class HomeScreen extends HookConsumerWidget {
@@ -19,6 +21,14 @@ class HomeScreen extends HookConsumerWidget {
     final l = context.l10n;
     final text = Theme.of(context).textTheme;
     final bn = ref.watch(settingsControllerProvider).languageCode == 'bn';
+
+    // Today's scam alert pops up once a day, after Home has appeared.
+    useEffect(() {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (context.mounted) showScamAlert(context, ref, bn: bn);
+      });
+      return null;
+    }, const []);
 
     return Scaffold(
       body: SafeArea(
@@ -51,6 +61,13 @@ class HomeScreen extends HookConsumerWidget {
             const SizedBox(height: 24),
             CheckHeroCard(onTap: () => context.push(Routes.scan)),
             const SizedBox(height: 16),
+            BigTile(
+              icon: Icons.campaign_rounded,
+              title: bn ? '\u0986\u099C\u0995\u09C7\u09B0 \u09B8\u09A4\u09B0\u09CD\u0995\u09AC\u09BE\u09B0\u09CD\u09A4\u09BE' : "Today's scam alert",
+              subtitle: bn ? '\u09AA\u09CD\u09B0\u09A4\u09BF\u09A6\u09BF\u09A8 \u098F\u0995\u099F\u09BF \u099B\u09CB\u099F \u09A8\u09BF\u09B0\u09BE\u09AA\u09A4\u09CD\u09A4\u09BE \u099F\u09BF\u09AA\u09B8' : 'One short safety tip every day',
+              onTap: () => showScamAlert(context, ref, bn: bn, force: true),
+            ),
+            const SizedBox(height: 12),
             BigTile(
               icon: Icons.payments_rounded,
               title: bn ? '\u099F\u09BE\u0995\u09BE \u09AA\u09BE\u09A0\u09BE\u09A8\u09CB\u09B0 \u0986\u0997\u09C7 \u099A\u09C7\u0995' : 'Before you pay',

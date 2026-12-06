@@ -1,0 +1,62 @@
+{
+  "version": 1,
+  "note": "Daily scam alert shown once a day on Home. General safety tips, not live statistics. Maha can edit.",
+  "alerts": [
+    {
+      "id": "account_blocked",
+      "icon": "lock",
+      "title_en": "Fake 'account blocked' SMS",
+      "title_bn": "ভুয়া 'অ্যাকাউন্ট ব্লক' এসএমএস",
+      "body_en": "Messages saying your bKash or Nagad account will be blocked are a common trick. They never ask for your PIN or OTP.",
+      "body_bn": "বিকাশ বা নগদ অ্যাকাউন্ট ব্লক হয়ে যাবে বলে মেসেজ একটি পরিচিত কৌশল। তারা কখনো আপনার পিন বা ওটিপি চায় না।"
+    },
+    {
+      "id": "wrong_send",
+      "icon": "money",
+      "title_en": "'I sent money by mistake'",
+      "title_bn": "'ভুল করে টাকা পাঠিয়েছি'",
+      "body_en": "Someone calls saying they sent you money by mistake? Check your balance in the official app first. Don't send money back on a caller's word: call your provider's helpline.",
+      "body_bn": "কেউ ফোন করে বলছে ভুল করে টাকা পাঠিয়েছে? আগে অফিসিয়াল অ্যাপে নিজের ব্যালেন্স দেখুন। কলারের কথায় টাকা ফেরত পাঠাবেন না, হেল্পলাইনে কল করুন।"
+    },
+    {
+      "id": "job_fee",
+      "icon": "work",
+      "title_en": "Jobs that ask for a fee",
+      "title_bn": "ফি চাওয়া চাকরির অফার",
+      "body_en": "A job, training or scholarship offer that asks you to pay a 'registration fee' first is a warning sign. Check the organisation yourself before paying.",
+      "body_bn": "চাকরি, প্রশিক্ষণ বা বৃত্তির জন্য আগে 'রেজিস্ট্রেশন ফি' চাইলে সাবধান। টাকা দেওয়ার আগে নিজে প্রতিষ্ঠানটি যাচাই করুন।"
+    },
+    {
+      "id": "prize",
+      "icon": "gift",
+      "title_en": "You 'won' a prize",
+      "title_bn": "আপনি নাকি 'পুরস্কার' জিতেছেন",
+      "body_en": "If you never entered, you didn't win. Any prize that needs a fee or your PIN to 'release' it is a scam.",
+      "body_bn": "অংশ না নিলে জেতার প্রশ্নই নেই। পুরস্কার পেতে ফি বা পিন চাইলে সেটি প্রতারণা।"
+    },
+    {
+      "id": "friend_loan",
+      "icon": "chat",
+      "title_en": "A friend asks to borrow on Messenger",
+      "title_bn": "মেসেঞ্জারে বন্ধু টাকা ধার চাইছে",
+      "body_en": "Hacked Facebook accounts are used to ask friends for urgent money. Call your friend on their usual number before you send anything.",
+      "body_bn": "হ্যাক হওয়া ফেসবুক অ্যাকাউন্ট থেকে বন্ধুদের কাছে জরুরি টাকা চাওয়া হয়। টাকা পাঠানোর আগে বন্ধুর চেনা নম্বরে কল করে নিশ্চিত হোন।"
+    },
+    {
+      "id": "links",
+      "icon": "link",
+      "title_en": "Links in SMS",
+      "title_bn": "এসএমএসের লিংক",
+      "body_en": "Don't log in through a link in an SMS. Open the official app or type the website address yourself.",
+      "body_bn": "এসএমএসের লিংকে ঢুকে লগ ইন করবেন না। অফিসিয়াল অ্যাপ খুলুন বা ওয়েবসাইটের ঠিকানা নিজে লিখুন।"
+    },
+    {
+      "id": "fake_police",
+      "icon": "police",
+      "title_en": "Calls from 'police' or 'magistrate'",
+      "title_bn": "'পুলিশ' বা 'ম্যাজিস্ট্রেট' পরিচয়ে কল",
+      "body_en": "A caller threatening arrest unless you pay now is a scam. Hang up. If you feel in danger, call 999.",
+      "body_bn": "এখনই টাকা না দিলে গ্রেপ্তারের ভয় দেখানো কল প্রতারণা। কল কেটে দিন। বিপদ মনে হলে ৯৯৯-এ কল করুন।"
+    }
+  ]
+}
