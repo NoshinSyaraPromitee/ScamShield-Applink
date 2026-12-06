@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:scamshield/core/l10n/l10n.dart';
@@ -8,16 +7,17 @@ import 'package:scamshield/core/theme/app_colors.dart';
 import 'package:scamshield/core/widgets/app_page.dart';
 import 'package:scamshield/core/widgets/big_tile.dart';
 import 'package:scamshield/core/widgets/error_view.dart';
-import 'package:scamshield/core/widgets/motion.dart';
-import 'package:scamshield/core/widgets/numbered_step.dart';
 import 'package:scamshield/core/widgets/shimmers.dart';
 import 'package:scamshield/features/emergency/presentation/controllers/helplines_provider.dart';
+import 'package:scamshield/features/emergency/presentation/widgets/recovery_panel.dart';
 import 'package:scamshield/features/emergency_tree/domain/emergency_tree.dart';
 import 'package:scamshield/features/emergency_tree/presentation/emergency_tree_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 /// "I've been scammed": walks the fixed, offline emergency tree
-/// (assets/data/emergency_tree.json) one question at a time.
+/// (assets/data/emergency_tree.json) one question at a time, then shows a
+/// tick-off checklist, an incident report to copy, Notify family, helplines
+/// and the nearest police station.
 class EmergencyScreen extends HookConsumerWidget {
   const EmergencyScreen({super.key});
 
@@ -27,7 +27,6 @@ class EmergencyScreen extends HookConsumerWidget {
     final text = Theme.of(context).textTheme;
     final lang = ref.watch(settingsControllerProvider).languageCode;
     final bn = lang == 'bn';
-    final reduce = context.reduceMotion;
 
     final treeAsync = ref.watch(emergencyTreeProvider);
     final helplines = ref.watch(helplinesProvider);
@@ -39,6 +38,27 @@ class EmergencyScreen extends HookConsumerWidget {
     };
     final stack = path.value.isEmpty && tree != null ? [tree.root] : path.value;
     final TreeNode? node = tree?.node(stack.last);
+
+    // Ticks for the current end node; the checklist saves them, the report reads them.
+    final checked = useState<Set<int>>(const {});
+    final endId = (node != null && node.end) ? node.id : null;
+    useEffect(() {
+      if (endId != null) checked.value = RecoveryChecklist.load(endId);
+      return null;
+    }, [endId]);
+
+    // "I shared an OTP or PIN > Mobile banking" style summary of the answers given.
+    String whatHappened() {
+      if (tree == null) return '';
+      final labels = <String>[];
+      for (var i = 0; i + 1 < stack.length; i++) {
+        final from = tree.node(stack[i]);
+        for (final o in from?.options ?? const <TreeOption>[]) {
+          if (o.next == stack[i + 1]) labels.add(o.label(bn));
+        }
+      }
+      return labels.join(' > ');
+    }
 
     void go(String id) => path.value = [...stack, id];
     void back() => path.value = stack.sublist(0, stack.length - 1);
@@ -58,9 +78,12 @@ class EmergencyScreen extends HookConsumerWidget {
       child: AppPage(
         title: l.emergencyTitle,
         speakText: speakText,
-        body: ListView(
+        // Not a ListView: the report fields must keep their text when scrolled off screen.
+        body: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
-          children: [
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
             Container(
               padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(color: AppColors.neel, borderRadius: BorderRadius.circular(24)),
@@ -72,6 +95,8 @@ class EmergencyScreen extends HookConsumerWidget {
                 ],
               ),
             ),
+            const SizedBox(height: 16),
+            SosBar(bn: bn),
             const SizedBox(height: 20),
             if (stack.length > 1)
               Align(
@@ -79,7 +104,7 @@ class EmergencyScreen extends HookConsumerWidget {
                 child: TextButton.icon(
                   onPressed: back,
                   icon: const Icon(Icons.arrow_back_rounded),
-                  label: Text(bn ? 'Pechone jan' : 'Back'),
+                  label: Text(bn ? '\u09AA\u09C7\u099B\u09A8\u09C7 \u09AF\u09BE\u09A8' : 'Back'),
                 ),
               ),
             if (tree == null || node == null)
@@ -101,21 +126,35 @@ class EmergencyScreen extends HookConsumerWidget {
                   ),
                 ),
             ] else ...[
-              Text(l.stepsTitle, style: text.headlineMedium),
-              const SizedBox(height: 12),
-              for (final (i, step) in node.steps(bn).indexed)
-                reduce
-                    ? NumberedStep(number: i + 1, text: step, languageCode: lang)
-                    : NumberedStep(key: ValueKey('${node.id}-$i'), number: i + 1, text: step, languageCode: lang)
-                        .animate(delay: (i * 300).ms)
-                        .fadeIn(duration: 350.ms)
-                        .slideY(begin: 0.15, end: 0),
+              RecoveryChecklist(
+                key: ValueKey('check-${node.id}'),
+                nodeId: node.id,
+                steps: node.steps(bn),
+                bn: bn,
+                languageCode: lang,
+                onChanged: (v) => checked.value = v,
+              ),
+              const SizedBox(height: 16),
+              IncidentReportCard(
+                key: ValueKey('report-${node.id}'),
+                bn: bn,
+                whatHappened: whatHappened(),
+                steps: node.steps(bn),
+                checked: checked.value,
+              ),
               const SizedBox(height: 24),
               Text(l.helplinesTitle, style: text.titleLarge),
               const SizedBox(height: 12),
               for (final h in tree.hotlinesFor(node))
                 _HelplineTile(name: h.name(bn), number: h.number, hours: h.hours, languageCode: lang),
               const SizedBox(height: 8),
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56)),
+                onPressed: openNearestPolice,
+                icon: const Icon(Icons.map_rounded),
+                label: Text(bn ? '\u0997\u09C1\u0997\u09B2 \u09AE\u09CD\u09AF\u09BE\u09AA\u09C7 \u0995\u09BE\u099B\u09C7\u09B0 \u09A5\u09BE\u09A8\u09BE \u0996\u09C1\u0981\u099C\u09C1\u09A8' : 'Find nearest police station'),
+              ),
+              const SizedBox(height: 12),
               OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(56)),
                 onPressed: restart,
@@ -146,6 +185,7 @@ class EmergencyScreen extends HookConsumerWidget {
               ],
             ),
           ],
+          ),
         ),
       ),
     );
