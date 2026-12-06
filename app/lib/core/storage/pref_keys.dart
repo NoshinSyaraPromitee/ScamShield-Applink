@@ -8,4 +8,5 @@ abstract final class PrefKeys {
   static const authSession = 'auth.session';
   static const recoveryChecked = 'recovery.checked';
   static const familyNumber = 'recovery.familyNumber';
+  static const lastAlertDay = 'alerts.lastDay';
 }
