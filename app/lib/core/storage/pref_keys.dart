@@ -6,4 +6,6 @@ abstract final class PrefKeys {
   static const age = 'profile.age';
   static const authUsers = 'auth.users';
   static const authSession = 'auth.session';
+  static const recoveryChecked = 'recovery.checked';
+  static const familyNumber = 'recovery.familyNumber';
 }
