@@ -151,13 +151,13 @@
         "Call your provider's helpline NOW and ask them to block the account.",
         "Change your PIN from the app or by dialling the USSD menu.",
         "Do not share any new code with anyone, even 'customer care'.",
-        "Report the scammer's number to Banglalink 121."
+        "Report the scammer's number to your own operator's helpline (121)."
       ],
       "steps_bn": [
         "এখনই হেল্পলাইনে কল করে অ্যাকাউন্ট ব্লক করতে বলুন।",
         "অ্যাপ বা ইউএসএসডি মেনু থেকে পিন বদলান।",
         "নতুন কোনো কোড কাউকে দেবেন না, 'কাস্টমার কেয়ার' বললেও না।",
-        "প্রতারকের নম্বরটি বাংলালিংক ১২১-এ রিপোর্ট করুন।"
+        "প্রতারকের নম্বরটি নিজের অপারেটরের হেল্পলাইনে (১২১) রিপোর্ট করুন।"
       ],
       "hotlines": [
         "bkash",
@@ -207,15 +207,15 @@
       "end": true,
       "steps_en": [
         "Hang up. Real banks and bKash never ask for your PIN or OTP on a call.",
-        "If you shared nothing, you are safe. Block the number.",
+        "If you shared nothing, this call alone cannot take your money. Block the number.",
         "If you shared a code or PIN, go back and choose 'I shared an OTP or PIN'.",
-        "Report the number to Banglalink 121."
+        "Report the number to your own operator's helpline (121)."
       ],
       "steps_bn": [
         "কল কেটে দিন। আসল ব্যাংক বা বিকাশ কখনো কলে পিন/ওটিপি চায় না।",
-        "কিছু শেয়ার না করে থাকলে আপনি নিরাপদ। নম্বরটি ব্লক করুন।",
+        "কিছু শেয়ার না করে থাকলে শুধু এই কল দিয়ে টাকা নেওয়া যায় না। নম্বরটি ব্লক করুন।",
         "কোড বা পিন দিয়ে থাকলে ফিরে গিয়ে 'ওটিপি/পিন দিয়ে ফেলেছি' বেছে নিন।",
-        "নম্বরটি বাংলালিংক ১২১-এ রিপোর্ট করুন।"
+        "নম্বরটি নিজের অপারেটরের হেল্পলাইনে (১২১) রিপোর্ট করুন।"
       ],
       "hotlines": [
         "banglalink"
