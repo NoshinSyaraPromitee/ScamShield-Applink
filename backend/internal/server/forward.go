@@ -119,15 +119,17 @@ func (f *Forwarder) reply(ctx context.Context, to, msg, sender string) {
 }
 
 // Verdict is the user-facing Banglish reply. Never claims "100% safe".
+// Help points to "scam help" and official channels, not 999 (that line is
+// for real emergencies). Each reply fits one SMS.
 func Verdict(r detect.Result) string {
 	switch r.Risk {
 	case detect.RiskHigh:
-		return "SABDHAN! Eta protarona hote pare. Link e click korben na, PIN/OTP dibena. Sondeho hole 999 e call korun. - ScamShield"
+		return "SABDHAN! Protarona hote pare. Link e click/PIN-OTP diben na. Sahajjo: scam help - ScamShield"
 	case detect.RiskMedium:
-		return "Sondehojonok lagche. Kauke PIN/OTP dibena; official app/number e jachai korun. - ScamShield"
+		return "Sondehojonok lagche. PIN/OTP diben na; official app/helpline e jachai korun. - ScamShield"
 	case detect.RiskLow:
-		return "Eta known official sender theke ashche, tobu PIN/OTP kauke dibena. - ScamShield"
+		return "Eta known official sender theke ashche, tobu PIN/OTP kauke diben na. - ScamShield"
 	default:
-		return "Kono scam chinho paini, kintu 100% nishchit bola jay na. PIN/OTP kauke dibena. - ScamShield"
+		return "Kono scam chinho paini, kintu 100% nishchit bola jay na. PIN/OTP kauke diben na. - ScamShield"
 	}
 }
