@@ -118,18 +118,61 @@ func (f *Forwarder) reply(ctx context.Context, to, msg, sender string) {
 	}
 }
 
-// Verdict is the user-facing Banglish reply. Never claims "100% safe".
-// Help points to "scam help" and official channels, not 999 (that line is
-// for real emergencies). Each reply fits one SMS.
+// Verdict is the user-facing Banglish reply. Never claims "100% safe", and
+// for suspicious messages it says WHY (up to two reasons), so the user can
+// judge for themselves. Help points to "scam help" and official channels,
+// not 999 (that line is for real emergencies). Each reply fits one SMS.
 func Verdict(r detect.Result) string {
 	switch r.Risk {
 	case detect.RiskHigh:
-		return "SABDHAN! Protarona hote pare. Link e click/PIN-OTP diben na. Sahajjo: scam help - ScamShield"
+		return "SABDHAN! Protarona hote pare." + karon(r.Reasons) +
+			" Link e click/PIN-OTP diben na. Sahajjo: scam help - ScamShield"
 	case detect.RiskMedium:
-		return "Sondehojonok lagche. PIN/OTP diben na; official app/helpline e jachai korun. - ScamShield"
+		return "Sondehojonok lagche." + karon(r.Reasons) +
+			" PIN/OTP diben na; official app/helpline e jachai korun. - ScamShield"
 	case detect.RiskLow:
 		return "Eta known official sender theke ashche, tobu PIN/OTP kauke diben na. - ScamShield"
 	default:
 		return "Kono scam chinho paini, kintu 100% nishchit bola jay na. PIN/OTP kauke diben na. - ScamShield"
 	}
+}
+
+// reasonText turns rule codes into short Banglish reasons for the SMS.
+var reasonText = map[string]string{
+	"asks_secret":        "PIN/OTP/code chacche",
+	"unofficial_link":    "link official na",
+	"lookalike_domain":   "nokol website",
+	"apk_download":       "app install korte bolche",
+	"shortened_link":     "chhoto link",
+	"ip_link":            "odbhut link",
+	"punycode_link":      "nokol link",
+	"urgency":            "tara/bhoy dekhacche",
+	"too_good":           "puroskar/bonus er lobh",
+	"pay_fast":           "agei taka/fee chacche",
+	"wrong_transfer":     "'vul kore taka gese' golpo",
+	"personal_number":    "brand er naam e personal number",
+	"llm_second_opinion": "AI o sondeho korche",
+}
+
+// reasonOrder puts the reasons that matter most to a victim first.
+var reasonOrder = []string{"asks_secret", "lookalike_domain", "apk_download", "unofficial_link",
+	"pay_fast", "wrong_transfer", "personal_number", "urgency", "too_good",
+	"shortened_link", "ip_link", "punycode_link", "llm_second_opinion"}
+
+// karon returns " Karon: a, b." for the top two known reasons, or "".
+func karon(reasons []string) string {
+	have := map[string]bool{}
+	for _, r := range reasons {
+		have[r] = true
+	}
+	var parts []string
+	for _, r := range reasonOrder {
+		if have[r] && len(parts) < 2 {
+			parts = append(parts, reasonText[r])
+		}
+	}
+	if len(parts) == 0 {
+		return ""
+	}
+	return " Karon: " + strings.Join(parts, ", ") + "."
 }
