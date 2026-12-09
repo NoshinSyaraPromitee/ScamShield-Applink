@@ -33,6 +33,33 @@ void main() {
     expect(v.reasons.join(' '), contains('personal mobile number'));
   });
 
+  test('invalid number with no yes answers -> medium, not "no warning signs"', () {
+    for (final n in ['12345', '0171234', 'abc']) {
+      final v = evaluatePay(content, n, allNo, inBangla: false);
+      expect(v.risk, PayRisk.medium, reason: n);
+      expect(v.reasons.join(' '), contains('valid Bangladeshi mobile number'), reason: n);
+    }
+  });
+
+  test('number without the leading 0, and Bangla digits, are understood', () {
+    expect(normalizePayNumber('1712345678'), '01712345678');
+    expect(normalizePayNumber('০১৭১২৩৪৫৬৭৮'), '01712345678');
+    expect(normalizePayNumber('+৮৮০ ১৭১২-৩৪৫৬৭৮'), '01712345678');
+    expect(evaluatePay(content, '1712345678', allNo, inBangla: false).risk, PayRisk.low);
+  });
+
+  test('a prize/job promise does not claim "they say they are official"', () {
+    final v = evaluatePay(content, '01712345678', {...allNo, 'promises_reward': true}, inBangla: false);
+    expect(v.risk, PayRisk.medium);
+    expect(v.reasons.join(' '), isNot(contains('personal mobile number')));
+  });
+
+  test('official helpline + asked for a code -> high, and says it is not a payment number', () {
+    final v = evaluatePay(content, '16247', {...allNo, 'asked_code': true}, inBangla: false);
+    expect(v.risk, PayRisk.high);
+    expect(v.reasons.join(' '), contains('not a payment number'));
+  });
+
   test('official helpline number is recognised', () {
     final v = evaluatePay(content, '16247', allNo, inBangla: false);
     expect(v.reasons.join(' '), contains('bKash helpline'));

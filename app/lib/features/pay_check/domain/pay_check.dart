@@ -77,15 +77,23 @@ class PayVerdict {
 
 /// Digits only; +880 / 880 prefix becomes 0.
 String normalizePayNumber(String input) {
-  var d = input.replaceAll(RegExp(r'[^0-9]'), '');
+  // Bangla keyboards type ০-৯; turn them into 0-9 before stripping the rest.
+  final ascii = input.replaceAllMapped(
+    RegExp('[\u09E6-\u09EF]'),
+    (m) => String.fromCharCode(m[0]!.codeUnitAt(0) - 0x09E6 + 0x30),
+  );
+  var d = ascii.replaceAll(RegExp(r'[^0-9]'), '');
   if (d.startsWith('880') && d.length == 13) d = '0${d.substring(3)}';
+  // 1712345678: the leading 0 was left out.
+  if (d.length == 10 && d.startsWith('1')) d = '0$d';
   return d;
 }
 
 bool isBdMobile(String digits) => RegExp(r'^01[3-9][0-9]{8}$').hasMatch(digits);
 
 /// Scores the answers: any "forces_high" yes, or a score of 3+, is HIGH;
-/// 1-2 is MEDIUM; 0 is LOW (no warning signs, never "safe").
+/// 1-2, or a number that isn't a valid mobile or official number, is MEDIUM;
+/// 0 is LOW (no warning signs, never "safe").
 PayVerdict evaluatePay(
   PayCheckContent c,
   String rawNumber,
@@ -96,6 +104,7 @@ PayVerdict evaluatePay(
   final reasons = <String>[];
   var score = 0;
   var forced = false;
+  var invalid = false;
 
   for (final q in c.questions) {
     if (answers[q.id] == true) {
@@ -114,12 +123,13 @@ PayVerdict evaluatePay(
       reasons.add(c.note('personal_claims', inBangla));
     }
   } else {
+    invalid = true;
     reasons.add(c.note('invalid', inBangla));
   }
 
   final risk = (forced || score >= 3)
       ? PayRisk.high
-      : score >= 1
+      : (score >= 1 || invalid)
           ? PayRisk.medium
           : PayRisk.low;
   return PayVerdict(risk: risk, reasons: reasons);
