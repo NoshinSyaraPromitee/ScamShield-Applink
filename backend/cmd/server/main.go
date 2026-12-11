@@ -64,6 +64,16 @@ func main() {
 	fwd.OnHighRisk = guard.Alert
 	router.WithGuard(guard)
 
+	// Scam-number reports ("scam report 01X...", app Report button). Only
+	// salted hashes are kept; set REPORT_SALT in backend/.env.
+	salt := os.Getenv("REPORT_SALT")
+	if salt == "" {
+		salt = "scamshield-dev-salt"
+		log.Println("reports: REPORT_SALT not set; using a dev salt")
+	}
+	reports := server.NewReports(salt)
+	router.WithReports(reports)
+
 	// Optional database (Supabase/Postgres): subscribers and Family Guard
 	// pairings survive restarts. Without DATABASE_URL everything stays in memory.
 	if url := os.Getenv("DATABASE_URL"); url != "" {
@@ -77,13 +87,18 @@ func main() {
 		default:
 			defer db.Close()
 			log.Println("db: connected; subscribers and Family Guard pairings are saved")
+			if err := reports.Restore(ctx, db); err != nil {
+				log.Printf("db: number reports not loaded (run backend/sql/number_reports.sql in Supabase); reports stay in memory")
+			} else {
+				log.Println("db: number reports are saved")
+			}
 		}
 		cancel()
 	} else {
 		log.Println("db: DATABASE_URL not set; using memory only")
 	}
 
-	srv := server.New(router, fb).WithGuard(guard).WithSubscriptions(subs, os.Getenv("APPLINK_APP_ID"), os.Getenv("APPLINK_PASSWORD"))
+	srv := server.New(router, fb).WithGuard(guard).WithReports(reports).WithSubscriptions(subs, os.Getenv("APPLINK_APP_ID"), os.Getenv("APPLINK_PASSWORD"))
 	if lessons, err := server.LoadLessons(env("LESSONS_FILE", "../content/lessons.json")); err != nil {
 		log.Printf("lessons: %v (GET /lessons answers 503)", err)
 	} else {
