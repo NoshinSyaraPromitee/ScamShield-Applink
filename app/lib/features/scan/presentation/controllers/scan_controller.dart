@@ -24,5 +24,8 @@ class ScanController extends _$ScanController {
     state = next;
   }
 
+  /// Sender typed with the last check ("" or null if none).
+  String? get lastSender => _lastSender;
+
   Future<void> retry() => check(message: _lastMessage, sender: _lastSender);
 }

@@ -4,4 +4,6 @@ abstract final class ApiEndpoints {
   static const helplines = '/helplines';
   static const familyStatus = '/family/status';
   static const familyPair = '/family/pair';
+  static const report = '/report';
+  static const lookup = '/lookup';
 }

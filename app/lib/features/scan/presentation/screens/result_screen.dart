@@ -14,6 +14,7 @@ import 'package:scamshield/core/widgets/error_view.dart';
 import 'package:scamshield/core/widgets/motion.dart';
 import 'package:scamshield/core/widgets/shimmers.dart';
 import 'package:scamshield/core/widgets/stitched.dart';
+import 'package:scamshield/features/reports/number_reports.dart';
 import 'package:scamshield/features/scan/domain/entities/scan_result.dart';
 import 'package:scamshield/features/scan/presentation/controllers/scan_controller.dart';
 import 'package:scamshield/features/scan/presentation/widgets/highlighted_message.dart';
@@ -54,7 +55,11 @@ class ResultScreen extends HookConsumerWidget {
         _ => null,
       },
       body: switch (state) {
-        AsyncData(value: final result?) => _ResultBody(result: result),
+        AsyncData(value: final result?) => _ResultBody(
+            result: result,
+            sender: ref.read(scanControllerProvider.notifier).lastSender,
+            bn: ref.watch(settingsControllerProvider).languageCode == 'bn',
+          ),
         AsyncData() => _NothingYet(onBack: () => context.pop()),
         AsyncError(:final error) => ErrorView(
             error: error,
@@ -67,9 +72,11 @@ class ResultScreen extends HookConsumerWidget {
 }
 
 class _ResultBody extends StatelessWidget {
-  const _ResultBody({required this.result});
+  const _ResultBody({required this.result, required this.bn, this.sender});
 
   final ScanResult result;
+  final String? sender;
+  final bool bn;
 
   @override
   Widget build(BuildContext context) {
@@ -78,10 +85,14 @@ class _ResultBody extends StatelessWidget {
     final style = RiskStyle.of(result.risk);
     final reduce = context.reduceMotion;
     final risky = result.risk == RiskLevel.high || result.risk == RiskLevel.medium;
+    // The number to warn about / report: the sender if it is a mobile number,
+    // otherwise the first mobile number inside the message.
+    final number = firstBdNumber(sender) ?? firstBdNumber(result.message);
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
       children: [
+        ReportedWarning(number: number, bn: bn),
         Center(child: RiskStamp(risk: result.risk)),
         const SizedBox(height: 16),
         Text(result.risk.body(l), textAlign: TextAlign.center, style: text.titleLarge),
@@ -144,6 +155,8 @@ class _ResultBody extends StatelessWidget {
             outlined: true,
             onPressed: () => context.push(Routes.family),
           ),
+          const SizedBox(height: 12),
+          ReportNumberButton(bn: bn, initialNumber: number),
           const SizedBox(height: 12),
         ],
         BigButton(label: l.checkAnother, icon: Icons.refresh_rounded, outlined: true, onPressed: () => context.pop()),

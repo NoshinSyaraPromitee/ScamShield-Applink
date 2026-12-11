@@ -4,6 +4,8 @@ import 'dart:math';
 import 'package:crypto/crypto.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:scamshield/core/di/injection.dart';
+import 'package:scamshield/core/profile/profile_controller.dart';
+import 'package:scamshield/core/settings/settings_controller.dart';
 import 'package:scamshield/core/storage/pref_keys.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -13,13 +15,26 @@ import 'package:shared_preferences/shared_preferences.dart';
 final authProvider = NotifierProvider<AuthController, AuthState>(AuthController.new);
 
 class Account {
-  const Account({required this.name, required this.phone});
+  const Account({required this.name, required this.phone, this.birthDate});
 
   final String name;
   final String phone;
+  final DateTime? birthDate;
 }
 
-enum AuthIssue { nameMissing, badPhone, shortPassword, phoneTaken, noAccount, wrongPassword }
+/// Full years on [today] for someone born on [birth].
+int ageOn(DateTime birth, DateTime today) {
+  var age = today.year - birth.year;
+  if (today.month < birth.month || (today.month == birth.month && today.day < birth.day)) age--;
+  return age;
+}
+
+String _isoDate(DateTime d) =>
+    '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
+
+DateTime? _parseDate(Object? v) => v is String ? DateTime.tryParse(v) : null;
+
+enum AuthIssue { nameMissing, badPhone, badBirthDate, shortPassword, phoneTaken, noAccount, wrongPassword }
 
 class AuthState {
   const AuthState({this.user, this.busy = false, this.issue});
@@ -52,19 +67,27 @@ class AuthController extends Notifier<AuthState> {
     final phone = _prefs.getString(PrefKeys.authSession);
     final user = phone == null ? null : _users()[phone];
     if (phone == null || user is! Map) return const AuthState();
-    return AuthState(user: Account(name: user['name'] as String, phone: phone));
+    return AuthState(user: Account(name: user['name'] as String, phone: phone, birthDate: _parseDate(user['dob'])));
   }
 
-  Future<bool> signUp({required String name, required String phone, required String password}) async {
+  Future<bool> signUp({
+    required String name,
+    required String phone,
+    required String password,
+    required DateTime? birthDate,
+  }) async {
     final n = name.trim();
     final p = normalizePhone(phone);
+    final age = birthDate == null ? null : ageOn(birthDate, DateTime.now());
     final issue = n.isEmpty
         ? AuthIssue.nameMissing
         : !isValidBdPhone(p)
             ? AuthIssue.badPhone
-            : password.length < 6
-                ? AuthIssue.shortPassword
-                : null;
+            : (age == null || age < 5 || age > 120)
+                ? AuthIssue.badBirthDate
+                : password.length < 6
+                    ? AuthIssue.shortPassword
+                    : null;
     if (issue != null) return _fail(issue);
 
     state = const AuthState(busy: true);
@@ -72,10 +95,11 @@ class AuthController extends Notifier<AuthState> {
     if (users.containsKey(p)) return _fail(AuthIssue.phoneTaken);
 
     final salt = _salt();
-    users[p] = {'name': n, 'salt': salt, 'hash': _hash(salt, password)};
+    users[p] = {'name': n, 'salt': salt, 'hash': _hash(salt, password), 'dob': _isoDate(birthDate!)};
     await _prefs.setString(PrefKeys.authUsers, jsonEncode(users));
     await _prefs.setString(PrefKeys.authSession, p);
-    state = AuthState(user: Account(name: n, phone: p));
+    await _applyAge(birthDate, newAccount: true);
+    state = AuthState(user: Account(name: n, phone: p, birthDate: birthDate));
     return true;
   }
 
@@ -89,13 +113,25 @@ class AuthController extends Notifier<AuthState> {
     if (_hash(user['salt'] as String, password) != user['hash']) return _fail(AuthIssue.wrongPassword);
 
     await _prefs.setString(PrefKeys.authSession, p);
-    state = AuthState(user: Account(name: user['name'] as String, phone: p));
+    final dob = _parseDate(user['dob']);
+    await _applyAge(dob, newAccount: false);
+    state = AuthState(user: Account(name: user['name'] as String, phone: p, birthDate: dob));
     return true;
   }
 
   Future<void> logOut() async {
     await _prefs.remove(PrefKeys.authSession);
     state = const AuthState();
+  }
+
+  /// The birth date replaces the separate age question: it sets the look
+  /// (60+ classic, under 60 orange). Large text is only chosen for a new
+  /// account, so a later log in never overrides the user's own setting.
+  Future<void> _applyAge(DateTime? birthDate, {required bool newAccount}) async {
+    if (birthDate == null) return; // older account: the age question asks once
+    final age = ageOn(birthDate, DateTime.now());
+    if (newAccount) await ref.read(settingsControllerProvider.notifier).setLargeText(age >= 60);
+    await ref.read(profileProvider.notifier).setAge(age);
   }
 
   void clearIssue() {

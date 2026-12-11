@@ -26,14 +26,16 @@ part 'app_router.g.dart';
 GoRouter router(Ref ref) {
   return GoRouter(
     initialLocation: Routes.home,
-    // First launch: age question -> log in / sign up -> welcome guide -> Home.
+    // First launch: log in / sign up (birth date sets the look) -> welcome
+    // guide -> Home. The age question only shows for an account without a
+    // birth date.
     redirect: (context, state) {
       final prefs = getIt<SharedPreferences>();
       final loc = state.matchedLocation;
-      if (prefs.getInt(PrefKeys.age) == null) return loc == Routes.age ? null : Routes.age;
       final signedIn = prefs.getString(PrefKeys.authSession) != null;
-      if (!signedIn) return (loc == Routes.auth || loc == Routes.age) ? null : Routes.auth;
+      if (!signedIn) return loc == Routes.auth ? null : Routes.auth;
       if (loc == Routes.auth) return Routes.home;
+      if (prefs.getInt(PrefKeys.age) == null) return loc == Routes.age ? null : Routes.age;
       final seen = prefs.getBool(PrefKeys.seenWelcome) ?? false;
       return (!seen && loc == Routes.home) ? Routes.welcome : null;
     },

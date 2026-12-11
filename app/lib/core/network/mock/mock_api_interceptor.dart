@@ -20,13 +20,26 @@ class MockApiInterceptor extends Interceptor {
 
   static const _liveGuard = bool.fromEnvironment('LIVE_GUARD');
 
+  /// Number reports go live with LIVE_REPORTS, or together with LIVE_SCAN.
+  static const _liveReports = bool.fromEnvironment('LIVE_REPORTS') || _liveScan;
+
   bool _isGuard(RequestOptions o) => o.path == ApiEndpoints.familyStatus || o.path == ApiEndpoints.familyPair;
 
   bool _isScan(RequestOptions o) => o.method == 'POST' && o.path == ApiEndpoints.scanCheck;
 
+  bool _isReports(RequestOptions o) => o.path == ApiEndpoints.report || o.path == ApiEndpoints.lookup;
+
   @override
   Future<void> onRequest(RequestOptions options, RequestInterceptorHandler handler) async {
     if (_liveScan && _isScan(options)) {
+      options.headers['ngrok-skip-browser-warning'] = 'true';
+      options.connectTimeout = const Duration(seconds: 5);
+      options.receiveTimeout = const Duration(seconds: 8);
+      handler.next(options); // real backend
+      return;
+    }
+
+    if (_liveReports && _isReports(options)) {
       options.headers['ngrok-skip-browser-warning'] = 'true';
       options.connectTimeout = const Duration(seconds: 5);
       options.receiveTimeout = const Duration(seconds: 8);
@@ -61,6 +74,10 @@ class MockApiInterceptor extends Interceptor {
             _ok(handler, options, MockData.guardian());
           }
         }
+      case ('GET', ApiEndpoints.lookup):
+        _ok(handler, options, <String, dynamic>{'reports': 0}); // offline: never guess a warning
+      case ('POST', ApiEndpoints.report):
+        _fail(handler, options, 503); // offline: the app suggests SMS instead
       default:
         _fail(handler, options, 404);
     }
@@ -72,6 +89,10 @@ class MockApiInterceptor extends Interceptor {
     if (_liveScan && _isScan(o)) {
       // Backend unreachable or erroring: answer with the offline rules instead.
       handler.resolve(Response<dynamic>(requestOptions: o, statusCode: 200, data: _offlineScan(_body(o))));
+      return;
+    }
+    if (_liveReports && o.method == 'GET' && o.path == ApiEndpoints.lookup) {
+      handler.resolve(Response<dynamic>(requestOptions: o, statusCode: 200, data: <String, dynamic>{'reports': 0}));
       return;
     }
     handler.next(err);
