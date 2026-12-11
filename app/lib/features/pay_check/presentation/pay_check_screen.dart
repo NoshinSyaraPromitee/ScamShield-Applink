@@ -11,8 +11,10 @@ import 'package:scamshield/core/widgets/error_view.dart';
 import 'package:scamshield/core/widgets/shimmers.dart';
 import 'package:scamshield/features/pay_check/domain/pay_check.dart';
 import 'package:scamshield/features/pay_check/presentation/pay_check_provider.dart';
+import 'package:scamshield/features/reports/number_reports.dart';
 
-/// "Before you pay": number + 4 yes/no questions -> warning level with reasons.
+/// "Before you pay": number + yes/no questions -> warning level with reasons,
+/// plus the crowd warning when 3+ people reported the number.
 class PayCheckScreen extends HookConsumerWidget {
   const PayCheckScreen({super.key});
 
@@ -48,14 +50,14 @@ class PayCheckScreen extends HookConsumerWidget {
 
     final v = verdict.value;
     final intro = bn
-        ? 'Taka pathanor age 30 second e check korun. Shondeho hole thamun.'
+        ? '\u099F\u09BE\u0995\u09BE \u09AA\u09BE\u09A0\u09BE\u09A8\u09CB\u09B0 \u0986\u0997\u09C7 \u09E9\u09E6 \u09B8\u09C7\u0995\u09C7\u09A8\u09CD\u09A1 \u09B8\u09AE\u09AF\u09BC \u09A8\u09BF\u09AF\u09BC\u09C7 \u09AF\u09BE\u099A\u09BE\u0987 \u0995\u09B0\u09C1\u09A8\u0964 \u09B8\u09A8\u09CD\u09A6\u09C7\u09B9 \u09B9\u09B2\u09C7 \u09A5\u09BE\u09AE\u09C1\u09A8\u0964'
         : 'Take 30 seconds to check before you send money. If in doubt, stop.';
     final speak = (v == null || content == null)
         ? intro
         : [content.verdictTitle(v.risk, bn), ...v.reasons, content.verdictAdvice(v.risk, bn)].join(' ');
 
     return AppPage(
-      title: bn ? 'Taka pathanor age' : 'Before you pay',
+      title: bn ? '\u099F\u09BE\u0995\u09BE \u09AA\u09BE\u09A0\u09BE\u09A8\u09CB\u09B0 \u0986\u0997\u09C7' : 'Before you pay',
       speakText: speak,
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
@@ -72,7 +74,7 @@ class PayCheckScreen extends HookConsumerWidget {
             ),
           ),
           const SizedBox(height: 24),
-          Text(bn ? 'Kon number e taka pathacchen?' : 'Which number are you sending money to?', style: text.titleLarge),
+          Text(bn ? '\u0995\u09CB\u09A8 \u09A8\u09AE\u09CD\u09AC\u09B0\u09C7 \u099F\u09BE\u0995\u09BE \u09AA\u09BE\u09A0\u09BE\u099A\u09CD\u099B\u09C7\u09A8?' : 'Which number are you sending money to?', style: text.titleLarge),
           const SizedBox(height: 10),
           TextField(
             controller: number,
@@ -98,18 +100,19 @@ class PayCheckScreen extends HookConsumerWidget {
                 index: i + 1,
                 question: q.text(bn),
                 value: answers.value[q.id],
-                yes: bn ? 'Ha' : 'Yes',
-                no: bn ? 'Na' : 'No',
+                yes: bn ? '\u09B9\u09CD\u09AF\u09BE\u0981' : 'Yes',
+                no: bn ? '\u09A8\u09BE' : 'No',
                 onAnswer: (yes) => answer(q.id, yes),
               ),
             const SizedBox(height: 8),
             BigButton(
-              label: bn ? 'Check korun' : 'Check',
+              label: bn ? '\u09AF\u09BE\u099A\u09BE\u0987 \u0995\u09B0\u09C1\u09A8' : 'Check',
               icon: Icons.shield_rounded,
               onPressed: ready ? () => verdict.value = evaluatePay(content, number.text, answers.value, inBangla: bn) : null,
             ),
             if (v != null) ...[
               const SizedBox(height: 24),
+              ReportedWarning(number: number.text, bn: bn),
               _VerdictCard(
                 risk: v.risk,
                 title: content.verdictTitle(v.risk, bn),
@@ -119,16 +122,18 @@ class PayCheckScreen extends HookConsumerWidget {
               const SizedBox(height: 16),
               if (v.risk != PayRisk.low) ...[
                 BigButton(
-                  label: bn ? 'Ami already taka pathiye felechi' : 'I already sent the money',
+                  label: bn ? '\u0986\u09AE\u09BF \u099F\u09BE\u0995\u09BE \u09AA\u09BE\u09A0\u09BF\u09AF\u09BC\u09C7 \u09AB\u09C7\u09B2\u09C7\u099B\u09BF' : 'I already sent the money',
                   icon: Icons.sos_rounded,
                   tone: ButtonTone.danger,
                   outlined: true,
                   onPressed: () => context.push(Routes.emergency),
                 ),
                 const SizedBox(height: 12),
+                ReportNumberButton(bn: bn, initialNumber: number.text),
+                const SizedBox(height: 12),
               ],
               BigButton(
-                label: bn ? 'Arekta check korun' : 'Check another',
+                label: bn ? '\u0986\u09B0\u09C7\u0995\u099F\u09BF \u09AF\u09BE\u099A\u09BE\u0987 \u0995\u09B0\u09C1\u09A8' : 'Check another',
                 icon: Icons.restart_alt_rounded,
                 outlined: true,
                 onPressed: reset,

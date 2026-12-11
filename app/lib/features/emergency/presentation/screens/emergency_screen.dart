@@ -10,6 +10,7 @@ import 'package:scamshield/core/widgets/error_view.dart';
 import 'package:scamshield/core/widgets/shimmers.dart';
 import 'package:scamshield/features/emergency/presentation/controllers/helplines_provider.dart';
 import 'package:scamshield/features/emergency/presentation/widgets/recovery_panel.dart';
+import 'package:scamshield/features/reports/number_reports.dart';
 import 'package:scamshield/features/emergency_tree/domain/emergency_tree.dart';
 import 'package:scamshield/features/emergency_tree/presentation/emergency_tree_provider.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -53,7 +54,7 @@ class EmergencyScreen extends HookConsumerWidget {
       final labels = <String>[];
       for (var i = 0; i + 1 < stack.length; i++) {
         final from = tree.node(stack[i]);
-        for (final o in from?.options ?? const <TreeOption>[]) {
+        for (final o in from.options) {
           if (o.next == stack[i + 1]) labels.add(o.label(bn));
         }
       }
@@ -142,6 +143,8 @@ class EmergencyScreen extends HookConsumerWidget {
                 steps: node.steps(bn),
                 checked: checked.value,
               ),
+              const SizedBox(height: 16),
+              ReportNumberButton(bn: bn),
               const SizedBox(height: 24),
               Text(l.helplinesTitle, style: text.titleLarge),
               const SizedBox(height: 12),

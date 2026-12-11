@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
+import 'package:scamshield/core/l10n/l10n.dart';
 import 'package:scamshield/core/router/app_router.dart';
 import 'package:scamshield/core/settings/settings_controller.dart';
 import 'package:scamshield/core/theme/app_colors.dart';
@@ -18,6 +19,7 @@ class AuthScreen extends HookConsumerWidget {
         AuthIssue.nameMissing => bn ? '\u0986\u09AA\u09A8\u09BE\u09B0 \u09A8\u09BE\u09AE \u09B2\u09BF\u0996\u09C1\u09A8\u0964' : 'Enter your name.',
         AuthIssue.badPhone =>
           bn ? '\u09B8\u09A0\u09BF\u0995 \u09AE\u09CB\u09AC\u09BE\u0987\u09B2 \u09A8\u09AE\u09CD\u09AC\u09B0 \u09A6\u09BF\u09A8, \u09AF\u09C7\u09AE\u09A8 017XXXXXXXX\u0964' : 'Enter a valid mobile number, like 017XXXXXXXX.',
+        AuthIssue.badBirthDate => bn ? '\u0986\u09AA\u09A8\u09BE\u09B0 \u099C\u09A8\u09CD\u09AE\u09A4\u09BE\u09B0\u09BF\u0996 \u09AC\u09C7\u099B\u09C7 \u09A8\u09BF\u09A8\u0964' : 'Choose your date of birth.',
         AuthIssue.shortPassword =>
           bn ? '\u09AA\u09BE\u09B8\u0993\u09AF\u09BC\u09BE\u09B0\u09CD\u09A1 \u0995\u09AE\u09AA\u0995\u09CD\u09B7\u09C7 \u09EC \u0985\u0995\u09CD\u09B7\u09B0\u09C7\u09B0 \u09B9\u09A4\u09C7 \u09B9\u09AC\u09C7\u0964' : 'Password must be at least 6 characters.',
         AuthIssue.phoneTaken =>
@@ -39,12 +41,37 @@ class AuthScreen extends HookConsumerWidget {
     final name = useTextEditingController();
     final phone = useTextEditingController();
     final password = useTextEditingController();
+    final birthDate = useState<DateTime?>(null);
+
+    Future<void> pickBirthDate() async {
+      final now = DateTime.now();
+      final picked = await showDatePicker(
+        context: context,
+        initialDate: birthDate.value ?? DateTime(now.year - 30),
+        firstDate: DateTime(now.year - 120),
+        lastDate: now,
+        initialDatePickerMode: DatePickerMode.year,
+        helpText: bn ? '\u099C\u09A8\u09CD\u09AE\u09A4\u09BE\u09B0\u09BF\u0996' : 'Date of birth',
+      );
+      if (picked != null) {
+        birthDate.value = picked;
+        notifier.clearIssue();
+      }
+    }
+
+    final d = birthDate.value;
+    final birthLabel = d == null
+        ? null
+        : localDigits(
+            '${d.day.toString().padLeft(2, '0')}/${d.month.toString().padLeft(2, '0')}/${d.year}',
+            bn ? 'bn' : 'en',
+          );
 
     Future<void> submit() async {
       FocusScope.of(context).unfocus();
       final router = ref.read(routerProvider);
       final ok = signUp.value
-          ? await notifier.signUp(name: name.text, phone: phone.text, password: password.text)
+          ? await notifier.signUp(name: name.text, phone: phone.text, password: password.text, birthDate: birthDate.value)
           : await notifier.logIn(phone: phone.text, password: password.text);
       if (ok) router.go(Routes.home);
     }
@@ -118,6 +145,26 @@ class AuthScreen extends HookConsumerWidget {
                   decoration: InputDecoration(
                     labelText: bn ? '\u0986\u09AA\u09A8\u09BE\u09B0 \u09A8\u09BE\u09AE' : 'Your name',
                     prefixIcon: const Icon(Icons.person_rounded),
+                  ),
+                ),
+                const SizedBox(height: 16),
+                InkWell(
+                  borderRadius: BorderRadius.circular(20),
+                  onTap: pickBirthDate,
+                  child: InputDecorator(
+                    decoration: InputDecoration(
+                      labelText: bn ? '\u099C\u09A8\u09CD\u09AE\u09A4\u09BE\u09B0\u09BF\u0996' : 'Date of birth',
+                      helperText: bn
+                          ? '\u09B6\u09C1\u09A7\u09C1 \u0986\u09AA\u09A8\u09BE\u09B0 \u09AC\u09AF\u09BC\u09B8 \u0985\u09A8\u09C1\u09AF\u09BE\u09AF\u09BC\u09C0 \u0985\u09CD\u09AF\u09BE\u09AA \u09B8\u09BE\u099C\u09BE\u09A4\u09C7; \u098F\u0987 \u09AB\u09CB\u09A8\u09C7\u0987 \u09A5\u09BE\u0995\u09C7\u0964'
+                          : 'Only used to set up the app for your age; stays on this phone.',
+                      helperMaxLines: 2,
+                      prefixIcon: const Icon(Icons.cake_rounded),
+                      suffixIcon: const Icon(Icons.calendar_month_rounded),
+                    ),
+                    child: Text(
+                      birthLabel ?? (bn ? '\u09A4\u09BE\u09B0\u09BF\u0996 \u09AC\u09C7\u099B\u09C7 \u09A8\u09BF\u09A8' : 'Choose a date'),
+                      style: text.bodyLarge?.copyWith(color: birthLabel == null ? AppColors.muted : AppColors.ink),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),

@@ -9,4 +9,5 @@ abstract final class PrefKeys {
   static const recoveryChecked = 'recovery.checked';
   static const familyNumber = 'recovery.familyNumber';
   static const lastAlertDay = 'alerts.lastDay';
+  static const deviceId = 'app.deviceId';
 }
