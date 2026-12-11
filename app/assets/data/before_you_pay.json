@@ -34,7 +34,7 @@
       "en": "Did they call or message you first to ask for this payment?",
       "bn": "এই টাকা চাওয়ার জন্য তারা কি আগে আপনাকে কল বা মেসেজ করেছিল?",
       "reason_en": "They contacted you first. Most payment scams start with an unexpected call or SMS.",
-      "reason_bn": "তারা আগে যোগাযোগ করেছে। বেশিরভাগ টাকা-প্রতারণা হঠাৎ কল বা এসএমএস দিয়ে শুরু হয়।"
+      "reason_bn": "তারা আগে যোগাযোগ করেছে। টাকা নিয়ে বেশিরভাগ প্রতারণা হঠাৎ কল বা এসএমএস দিয়ে শুরু হয়।"
     },
     {
       "id": "rushing",
@@ -56,26 +56,34 @@
     {
       "id": "claims_authority",
       "weight": 2,
-      "en": "Did they say they are from bKash, a bank, police or government, or promise a prize, job or scholarship?",
-      "bn": "তারা কি নিজেদের বিকাশ, ব্যাংক, পুলিশ বা সরকারের লোক বলছে, অথবা পুরস্কার, চাকরি বা বৃত্তির কথা বলছে?",
-      "reason_en": "They claim to be an official body or promise a reward. This is the most common scam story.",
-      "reason_bn": "তারা নিজেদের অফিসিয়াল বলছে বা পুরস্কারের লোভ দেখাচ্ছে। এটাই সবচেয়ে প্রচলিত প্রতারণার গল্প।"
+      "en": "Did they say they are from bKash, Nagad, a bank, police or a government office?",
+      "bn": "তারা কি নিজেদের বিকাশ, নগদ, ব্যাংক, পুলিশ বা সরকারি অফিসের লোক বলছে?",
+      "reason_en": "They say they are from an official body. Pretending to be bKash, a bank or police is the most common scam story.",
+      "reason_bn": "তারা নিজেদের অফিসিয়াল লোক বলছে। বিকাশ, ব্যাংক বা পুলিশ সেজে প্রতারণাই সবচেয়ে বেশি হয়।"
+    },
+    {
+      "id": "promises_reward",
+      "weight": 2,
+      "en": "Did they promise a prize, job, scholarship or loan if you pay first?",
+      "bn": "আগে টাকা দিলে তারা কি পুরস্কার, চাকরি, বৃত্তি বা লোন দেওয়ার কথা বলছে?",
+      "reason_en": "They promise a reward if you pay first. Real prizes, jobs and scholarships never ask for a fee by bKash or Nagad.",
+      "reason_bn": "আগে টাকা দিলে পুরস্কারের কথা বলছে। আসল পুরস্কার, চাকরি বা বৃত্তির জন্য বিকাশ/নগদে ফি চাওয়া হয় না।"
     }
   ],
   "notes": {
-    "official_en": "{name}: this is an official number. Official helplines never ask you to send money or share a code.",
-    "official_bn": "{name}: এটি একটি অফিসিয়াল নম্বর। অফিসিয়াল হেল্পলাইন কখনো টাকা পাঠাতে বা কোড দিতে বলে না।",
-    "personal_claims_en": "They say they are official, but this is a personal mobile number. Real organisations don't collect money from personal numbers.",
-    "personal_claims_bn": "তারা নিজেদের অফিসিয়াল বলছে, কিন্তু এটি ব্যক্তিগত মোবাইল নম্বর। আসল প্রতিষ্ঠান ব্যক্তিগত নম্বরে টাকা নেয় না।",
-    "invalid_en": "This doesn't look like a valid Bangladeshi mobile number. Check it carefully.",
-    "invalid_bn": "এটি সঠিক বাংলাদেশি মোবাইল নম্বর মনে হচ্ছে না। ভালো করে মিলিয়ে দেখুন।"
+    "official_en": "{name}: this is a helpline number, not a payment number. A real helpline never asks you to send money or share a code. Someone may be pretending to be them.",
+    "official_bn": "{name}: এটি হেল্পলাইন নম্বর, এখানে টাকা পাঠানো যায় না। আসল হেল্পলাইন কখনো টাকা পাঠাতে বা কোড দিতে বলে না। কেউ তাদের নাম ব্যবহার করে প্রতারণা করতে পারে।",
+    "personal_claims_en": "They say they are official, but this is a personal mobile number. bKash, banks, police and government offices never collect money from a personal number.",
+    "personal_claims_bn": "তারা নিজেদের অফিসিয়াল বলছে, কিন্তু এটি ব্যক্তিগত মোবাইল নম্বর। বিকাশ, ব্যাংক, পুলিশ বা সরকারি অফিস কখনো ব্যক্তিগত নম্বরে টাকা নেয় না।",
+    "invalid_en": "This doesn't look like a valid Bangladeshi mobile number (01XXXXXXXXX). Check it again before you pay.",
+    "invalid_bn": "এটি সঠিক বাংলাদেশি মোবাইল নম্বর (০১XXXXXXXXX) মনে হচ্ছে না। টাকা পাঠানোর আগে আবার মিলিয়ে দেখুন।"
   },
   "verdicts": {
     "high": {
       "title_en": "STOP - high risk",
       "title_bn": "থামুন: উচ্চ ঝুঁকি",
-      "advice_en": "Do not send money. Do not share any code. Hang up, then call the official helpline yourself.",
-      "advice_bn": "টাকা পাঠাবেন না। কোনো কোড দেবেন না। কল কেটে দিন, তারপর নিজে অফিসিয়াল হেল্পলাইনে কল করুন।"
+      "advice_en": "Do not send money. Do not share any code. Stop replying or hang up, then call the official helpline yourself.",
+      "advice_bn": "টাকা পাঠাবেন না। কোনো কোড দেবেন না। উত্তর দেবেন না বা কল কেটে দিন, তারপর নিজে অফিসিয়াল হেল্পলাইনে কল করুন।"
     },
     "medium": {
       "title_en": "Be careful - warning signs",

@@ -224,7 +224,7 @@ class IncidentReportCard extends HookWidget {
       ];
       return [
         bn ? '\u09AA\u09CD\u09B0\u09A4\u09BE\u09B0\u09A3\u09BE\u09B0 \u0998\u099F\u09A8\u09BE\u09B0 \u09AC\u09BF\u09AC\u09B0\u09A3 (ScamShield BD)' : 'Scam incident report (ScamShield BD)',
-        line('\u09A4\u09BE\u09B0\u09BF\u0996 \u0993 \u09B8\u09AE\u09AF\u09BC', 'Date and time', when),
+        line('\u09B0\u09BF\u09AA\u09CB\u09B0\u09CD\u099F \u09B2\u09C7\u0996\u09BE\u09B0 \u09B8\u09AE\u09AF\u09BC', 'Report written', when),
         line('\u0995\u09C0 \u09B9\u09AF\u09BC\u09C7\u099B\u09C7', 'What happened', whatHappened),
         line('\u09AA\u09CD\u09B0\u09A4\u09BE\u09B0\u0995\u09C7\u09B0 \u09A8\u09AE\u09CD\u09AC\u09B0', "Scammer's number", scammer.text),
         line('\u099F\u09BE\u0995\u09BE\u09B0 \u09AA\u09B0\u09BF\u09AE\u09BE\u09A3', 'Amount (Tk)', amount.text),
