@@ -17,6 +17,8 @@ import (
 // scam help          -> emergency guide (tree)        Help
 // scam 2             -> menu choice while in help     Help
 // scam guard [code]  -> Family Guard pairing          Guard
+// scam report <num>  -> report a scam number           Reports
+// scam number <num>  -> how many reported this number  Reports
 // anything else      -> scam check                    Forwarder
 //
 // "unreg scam" is not routed here: AppLink handles it on the shared code and
@@ -25,11 +27,12 @@ import (
 // The user key is the raw sourceAddress exactly as AppLink sent it, because
 // number masking is ON for our app. Never rebuild it from digits.
 type Router struct {
-	send   Sender
-	fwd    *Forwarder
-	signup *Signup
-	help   *Help  // nil until the emergency tree is loaded; then "help" uses it
-	guard  *Guard // nil = Family Guard placeholder reply
+	send    Sender
+	fwd     *Forwarder
+	signup  *Signup
+	help    *Help    // nil until the emergency tree is loaded; then "help" uses it
+	guard   *Guard   // nil = Family Guard placeholder reply
+	reports *Reports // nil = "report"/"number" are treated as scam checks
 	// run executes command work off the webhook goroutine, so AppLink gets its
 	// S1000 at once. Tests replace it with a synchronous call.
 	run func(func(ctx context.Context))
@@ -50,6 +53,12 @@ func (r *Router) WithHelp(h *Help) *Router {
 // WithGuard enables Family Guard pairing over SMS.
 func (r *Router) WithGuard(g *Guard) *Router {
 	r.guard = g
+	return r
+}
+
+// WithReports enables "scam report <number>" and "scam number <number>".
+func (r *Router) WithReports(rep *Reports) *Router {
+	r.reports = rep
 	return r
 }
 
@@ -93,6 +102,10 @@ func (r *Router) Route(user, message string) {
 		r.run(func(ctx context.Context) { r.guard.Handle(ctx, user, arg) })
 	case cmd == "guard" || strings.HasPrefix(cmd, "guard "):
 		r.run(func(ctx context.Context) { r.reply(ctx, user, guardSoon) })
+	case r.reports != nil && isNumberCommand(cmd):
+		kind, arg, _ := strings.Cut(cmd, " ")
+		arg = strings.TrimSpace(arg)
+		r.run(func(ctx context.Context) { r.reports.HandleSMS(ctx, r.send, user, kind, arg) })
 	default:
 		// Forward-to-check. Pass the text without the keyword, so the
 		// detector never sees "scam" as part of the suspicious message.
@@ -117,6 +130,18 @@ func stripKeyword(message string) string {
 		}
 	}
 	return t
+}
+
+// isNumberCommand reports whether cmd is "report"/"number", alone or followed
+// by just a phone number. "Number 017... e taka pathan" (a forwarded scam
+// message) is NOT a command: it stays a scam check.
+func isNumberCommand(cmd string) bool {
+	word, arg, _ := strings.Cut(cmd, " ")
+	if word != "report" && word != "number" {
+		return false
+	}
+	arg = strings.TrimSpace(arg)
+	return arg == "" || (len(arg) <= 20 && NormalizeNumber(arg) != "")
 }
 
 // isCode reports whether s looks like an OTP: 4 to 8 digits only.

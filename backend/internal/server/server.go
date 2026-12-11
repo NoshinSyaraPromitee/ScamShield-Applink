@@ -22,6 +22,8 @@ type Server struct {
 	password string
 
 	lessons []Lesson // Scam Simulator (optional; see WithLessons)
+
+	reports *Reports // scam-number reports (optional; see WithReports)
 }
 
 func New(router *Router, fb detect.Fallback) *Server { return &Server{router: router, fb: fb} }
@@ -37,6 +39,9 @@ func (s *Server) WithSubscriptions(subs *Subscribers, appID, password string) *S
 // WithGuard enables the app-facing /family endpoints.
 func (s *Server) WithGuard(g *Guard) *Server { s.guard = g; return s }
 
+// WithReports enables POST /report and GET /lookup for the app.
+func (s *Server) WithReports(r *Reports) *Server { s.reports = r; return s }
+
 func (s *Server) Handler() http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("ok")) })
@@ -45,6 +50,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("GET /lessons", s.lessonsList)
 	mux.HandleFunc("GET /family/status", s.familyStatus)
 	mux.HandleFunc("POST /family/pair", s.familyPair)
+	mux.HandleFunc("POST /report", s.reportNumber)
+	mux.HandleFunc("GET /lookup", s.lookupNumber)
 	mux.HandleFunc("POST /sms/receive", s.smsReceive)
 	mux.HandleFunc("POST /ussd/receive", s.ussdReceive)
 	mux.HandleFunc("POST /subscription/notify", s.subscriptionNotify)
@@ -175,4 +182,51 @@ func (s *Server) linkCheck(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, detect.CheckLink(in.URL))
+}
+
+// reportNumber: the app reports a scam number. The reporter is the app
+// install (X-Device-Id), so one install counts once per number.
+func (s *Server) reportNumber(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		Number string `json:"number"`
+	}
+	if s.reports == nil {
+		http.Error(w, "reports off", http.StatusServiceUnavailable)
+		return
+	}
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<10)).Decode(&in); err != nil {
+		http.Error(w, "number required", http.StatusBadRequest)
+		return
+	}
+	if strings.TrimSpace(r.Header.Get("X-Device-Id")) == "" {
+		http.Error(w, "X-Device-Id required", http.StatusBadRequest)
+		return
+	}
+	count, err := s.reports.Report(in.Number, deviceID(r))
+	if err != nil {
+		w.Header().Set("Content-Type", "application/json")
+		w.WriteHeader(http.StatusBadRequest)
+		json.NewEncoder(w).Encode(map[string]string{"error": err.Error()})
+		return
+	}
+	shown := 0
+	if count >= WarnAt {
+		shown = count
+	}
+	writeJSON(w, map[string]any{"reported": true, "reports": shown, "warn_at": WarnAt})
+}
+
+// lookupNumber: "reports" is the number of different people who reported it
+// in the last 30 days, or 0 below the threshold.
+func (s *Server) lookupNumber(w http.ResponseWriter, r *http.Request) {
+	if s.reports == nil {
+		http.Error(w, "reports off", http.StatusServiceUnavailable)
+		return
+	}
+	n := NormalizeNumber(r.URL.Query().Get("number"))
+	if n == "" {
+		writeJSON(w, map[string]any{"valid": false, "reports": 0})
+		return
+	}
+	writeJSON(w, map[string]any{"valid": true, "number": n, "reports": s.reports.Lookup(n), "warn_at": WarnAt})
 }

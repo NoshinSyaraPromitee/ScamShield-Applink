@@ -133,3 +133,32 @@ func (p *PG) DeleteCode(ctx context.Context, code string) error {
 	_, err := p.pool.Exec(ctx, `delete from guard_codes where code = $1`, code)
 	return err
 }
+
+var _ server.ReportStore = (*PG)(nil)
+
+// LoadReports returns scam-number reports newer than since (hashes only).
+// Table: see backend/sql/number_reports.sql.
+func (p *PG) LoadReports(ctx context.Context, since time.Time) ([]server.ReportRecord, error) {
+	rows, err := p.pool.Query(ctx, `select number_hash, reporter_hash, created_at from number_reports where created_at >= $1`, since)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []server.ReportRecord
+	for rows.Next() {
+		var r server.ReportRecord
+		if err := rows.Scan(&r.Number, &r.Reporter, &r.At); err != nil {
+			return nil, err
+		}
+		out = append(out, r)
+	}
+	return out, rows.Err()
+}
+
+func (p *PG) SaveReport(ctx context.Context, r server.ReportRecord) error {
+	_, err := p.pool.Exec(ctx, `
+        insert into number_reports (number_hash, reporter_hash, created_at) values ($1, $2, $3)
+        on conflict (number_hash, reporter_hash) do update set created_at = excluded.created_at`,
+		r.Number, r.Reporter, r.At)
+	return err
+}
