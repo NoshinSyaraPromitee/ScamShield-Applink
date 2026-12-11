@@ -35,6 +35,7 @@ func New(cfg Config) *Client {
 
 // Inbound is the MO SMS webhook body.
 type Inbound struct {
+	ApplicationID string `json:"applicationId"`
 	SourceAddress string `json:"sourceAddress"`
 	Message       string `json:"message"`
 	RequestID     string `json:"requestId"`

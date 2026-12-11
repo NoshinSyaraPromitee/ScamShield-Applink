@@ -46,7 +46,7 @@ func TestGuardPairAndAlert(t *testing.T) {
 	if g.Guardians(parentAddr) != 1 {
 		t.Fatal("child should be paired")
 	}
-	if got := sentTo(s, parentAddr); !strings.Contains(got[len(got)-1], "Family Guard chalu") {
+	if got := sentTo(s, parentAddr); !strings.Contains(got[len(got)-1], "Family Guard is on") {
 		t.Fatalf("parent should be told, got %v", got)
 	}
 	r.Route(parentAddr, "scam 01799999999 Your bKash is blocked, send PIN now http://x.xyz")
@@ -70,7 +70,7 @@ func TestGuardChildMustBeSubscribed(t *testing.T) {
 func TestGuardBadAndExpiredCode(t *testing.T) {
 	r, s, g := newGuardRouter(t, true)
 	r.Route(childAddr, "scam guard 1111")
-	if !strings.Contains(s.last(), "Code ta thik na") {
+	if !strings.Contains(s.last(), "Wrong or expired code") {
 		t.Fatalf("bad code, got %q", s.last())
 	}
 	r.Route(parentAddr, "scam guard")
@@ -85,7 +85,7 @@ func TestGuardSelfPairRefused(t *testing.T) {
 	r, s, g := newGuardRouter(t, true)
 	r.Route(parentAddr, "scam guard")
 	r.Route(parentAddr, "scam guard 4821")
-	if g.Guardians(parentAddr) != 0 || !strings.Contains(s.last(), "Nijer code") {
+	if g.Guardians(parentAddr) != 0 || !strings.Contains(s.last(), "your own code") {
 		t.Fatalf("self pairing must be refused, got %q", s.last())
 	}
 }
@@ -95,11 +95,11 @@ func TestGuardStop(t *testing.T) {
 	r.Route(parentAddr, "scam guard")
 	r.Route(childAddr, "scam guard 4821")
 	r.Route(childAddr, "scam guard stop")
-	if g.Guardians(parentAddr) != 0 || !strings.Contains(s.last(), "bondho") {
+	if g.Guardians(parentAddr) != 0 || !strings.Contains(s.last(), "is off") {
 		t.Fatalf("stop should unpair, got %q", s.last())
 	}
 	r.Route(childAddr, "scam guard stop")
-	if !strings.Contains(s.last(), "Kono Family Guard") {
+	if !strings.Contains(s.last(), "No Family Guard") {
 		t.Fatalf("second stop: %q", s.last())
 	}
 }
@@ -110,7 +110,7 @@ func TestGuardMaxThree(t *testing.T) {
 	for i, c := range []string{"tel:A", "tel:B", "tel:C", "tel:D"} {
 		r.Route(parentAddr, "scam guard")
 		r.Route(c, "scam guard 4821")
-		if i == 3 && !strings.Contains(s.last(), "3 jon") {
+		if i == 3 && !strings.Contains(s.last(), "3 guardians") {
 			t.Fatalf("4th guardian must be refused, got %q", s.last())
 		}
 	}

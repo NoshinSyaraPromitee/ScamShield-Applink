@@ -47,12 +47,12 @@ func TestAsksSenderThenReplies(t *testing.T) {
 	f := newFwd(s)
 	f.Receive("01711111111", "Your bKash is blocked, send PIN http://x.xyz")
 	time.Sleep(100 * time.Millisecond)
-	if !strings.Contains(s.last(), "Ke pathiyeche") {
+	if !strings.Contains(s.last(), "Who sent it") {
 		t.Fatalf("expected sender question, got %q", s.last())
 	}
 	f.Receive("01711111111", "01799999999")
 	time.Sleep(100 * time.Millisecond)
-	if !strings.Contains(s.last(), "SABDHAN") {
+	if !strings.Contains(s.last(), "WARNING") {
 		t.Fatalf("expected high-risk verdict, got %q", s.last())
 	}
 }
@@ -63,7 +63,7 @@ func TestInlineSenderAndMultipartJoin(t *testing.T) {
 	f.Receive("01711111111", "01799999999 Your bKash is blo")
 	f.Receive("01711111111", "cked, send PIN now")
 	time.Sleep(100 * time.Millisecond)
-	if sent := s.all(); len(sent) != 1 || !strings.Contains(s.last(), "SABDHAN") {
+	if sent := s.all(); len(sent) != 1 || !strings.Contains(s.last(), "WARNING") {
 		t.Fatalf("got %v", sent)
 	}
 }

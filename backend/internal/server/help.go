@@ -26,7 +26,7 @@ type Help struct {
 const (
 	helpTTL      = 10 * time.Minute
 	helpMaxSteps = 3 // keep the final SMS short; the app has the full guide
-	msgHelpPick  = "Number ta likhun, jemon: scam 1"
+	msgHelpPick  = "Send the number, e.g.: scam 1"
 )
 
 type helpSession struct {
@@ -138,7 +138,7 @@ func renderQuestion(n helpNode) string {
 	for _, o := range n.Options {
 		fmt.Fprintf(&b, "\n%s %s", o.Key, o.Bn)
 	}
-	b.WriteString("\nUttor: scam <number>")
+	b.WriteString("\nReply: scam <number>")
 	return b.String()
 }
 

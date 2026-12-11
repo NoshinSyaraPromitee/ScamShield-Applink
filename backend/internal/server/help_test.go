@@ -20,7 +20,7 @@ func newHelpRouter(t *testing.T) (*Router, *fakeSender) {
 func TestHelpWalksTreeToSteps(t *testing.T) {
 	r, s := newHelpRouter(t)
 	r.Route(masked, "scam help")
-	if !strings.Contains(s.last(), "Ki hoyeche?") || !strings.Contains(s.last(), "scam <number>") {
+	if !strings.Contains(s.last(), "What happened?") || !strings.Contains(s.last(), "scam <number>") {
 		t.Fatalf("expected first question, got %q", s.last())
 	}
 	r.Route(masked, "scam 2")
@@ -37,7 +37,7 @@ func TestHelpSubQuestion(t *testing.T) {
 	r, s := newHelpRouter(t)
 	r.Route(masked, "scam help")
 	r.Route(masked, "scam 1")
-	if !strings.Contains(s.last(), "Code ta kon account er?") {
+	if !strings.Contains(s.last(), "Which account was the code for?") {
 		t.Fatalf("expected sub-question, got %q", s.last())
 	}
 	r.Route(masked, "scam 1")

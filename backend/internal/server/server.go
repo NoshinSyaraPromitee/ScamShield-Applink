@@ -6,6 +6,7 @@ import (
 	"log"
 	"net/http"
 	"strings"
+	"time"
 
 	"github.com/scamshield/backend/internal/applink"
 	"github.com/scamshield/backend/internal/detect"
@@ -24,6 +25,8 @@ type Server struct {
 	lessons []Lesson // Scam Simulator (optional; see WithLessons)
 
 	reports *Reports // scam-number reports (optional; see WithReports)
+
+	relaySecret string // see WithRelaySecret (security.go)
 }
 
 func New(router *Router, fb detect.Fallback) *Server { return &Server{router: router, fb: fb} }
@@ -43,20 +46,28 @@ func (s *Server) WithGuard(g *Guard) *Server { s.guard = g; return s }
 func (s *Server) WithReports(r *Reports) *Server { s.reports = r; return s }
 
 func (s *Server) Handler() http.Handler {
+	// Per-IP limits (security.go). Checks can call a paid LLM; Family Guard
+	// codes must not be guessable by brute force.
+	checks := newLimiter(60, time.Minute)
+	reads := newLimiter(120, time.Minute)
+	pairing := newLimiter(10, 15*time.Minute)
+	reporting := newLimiter(30, time.Hour)
+
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("ok")) })
-	mux.HandleFunc("POST /scan/check", s.scanCheck)
-	mux.HandleFunc("POST /link/check", s.linkCheck)
-	mux.HandleFunc("GET /lessons", s.lessonsList)
-	mux.HandleFunc("GET /family/status", s.familyStatus)
-	mux.HandleFunc("POST /family/pair", s.familyPair)
-	mux.HandleFunc("POST /report", s.reportNumber)
-	mux.HandleFunc("GET /lookup", s.lookupNumber)
-	mux.HandleFunc("POST /sms/receive", s.smsReceive)
-	mux.HandleFunc("POST /ussd/receive", s.ussdReceive)
-	mux.HandleFunc("POST /subscription/notify", s.subscriptionNotify)
-	mux.HandleFunc("POST /sms/report", s.ack)
-	mux.HandleFunc("POST /caas/notify", s.ack)
+	mux.HandleFunc("POST /scan/check", limited(checks, "scan/check", s.scanCheck))
+	mux.HandleFunc("POST /link/check", limited(checks, "link/check", s.linkCheck))
+	mux.HandleFunc("GET /lessons", limited(reads, "lessons", s.lessonsList))
+	mux.HandleFunc("GET /family/status", limited(reads, "family/status", s.familyStatus))
+	mux.HandleFunc("POST /family/pair", limited(pairing, "family/pair", s.familyPair))
+	mux.HandleFunc("POST /report", limited(reporting, "report", s.reportNumber))
+	mux.HandleFunc("GET /lookup", limited(reads, "lookup", s.lookupNumber))
+	// AppLink webhooks: only through our Vercel relay when RELAY_SECRET is set.
+	mux.HandleFunc("POST /sms/receive", s.relayOnly(s.smsReceive))
+	mux.HandleFunc("POST /ussd/receive", s.relayOnly(s.ussdReceive))
+	mux.HandleFunc("POST /subscription/notify", s.relayOnly(s.subscriptionNotify))
+	mux.HandleFunc("POST /sms/report", s.relayOnly(s.ack))
+	mux.HandleFunc("POST /caas/notify", s.relayOnly(s.ack))
 	mux.HandleFunc("GET /{$}", func(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, map[string]any{"service": "ScamShield backend", "status": "ok",
 			"endpoints": []string{"GET /healthz", "POST /scan/check", "POST /link/check", "GET /lessons", "POST /sms/receive"}})
@@ -100,6 +111,12 @@ func (s *Server) smsReceive(w http.ResponseWriter, r *http.Request) {
 	var in applink.Inbound
 	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<16)).Decode(&in); err != nil {
 		writeJSON(w, map[string]string{"statusCode": "E1312", "statusDetail": "bad request"})
+		return
+	}
+	// AppLink puts our applicationId in every MO; drop anything else.
+	if s.appID != "" && in.ApplicationID != "" && in.ApplicationID != s.appID {
+		log.Printf("sms/receive: ignored (applicationId mismatch)")
+		writeJSON(w, map[string]string{"statusCode": "S1000", "statusDetail": "Success"})
 		return
 	}
 	// Key users by the raw sourceAddress: with number masking ON it is not a
