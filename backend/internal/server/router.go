@@ -75,8 +75,8 @@ const keyword = "scam"
 // Fallback replies, used only when Help/Guard are not configured.
 // Hotlines here must stay the verified ones from content/emergency_tree.json.
 const (
-	helpPlaceholder = "Protarito hole ekhoni: PIN bodlan. bKash 16247, Nagad 16167, joruri 999. Puro guide shighroi. - ScamShield"
-	guardSoon       = "Family Guard pairing shighroi chalu hobe. - ScamShield"
+	helpPlaceholder = "If scammed: change your PIN now. bKash 16247, Nagad 16167, emergency 999. Full guide soon. - ScamShield"
+	guardSoon       = "Family Guard pairing is coming soon. - ScamShield"
 )
 
 // Route handles one inbound SMS part from user (raw sourceAddress). It returns

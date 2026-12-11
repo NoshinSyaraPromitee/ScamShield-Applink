@@ -20,7 +20,7 @@ import (
 // When a parent's forwarded message is HIGH risk, every paired child gets a
 // short alert. The alert never contains the message text or any number.
 // Users are keyed by the raw sourceAddress (number masking is ON).
-// State lives in memory; with Restore(…, Persist) it is also saved to the
+// State lives in memory; with Restore(..., Persist) it is also saved to the
 // database, so pairings survive a restart.
 type Guard struct {
 	send         Sender
@@ -47,15 +47,15 @@ const (
 	guardCodeTTL = 15 * time.Minute
 	maxGuardians = 3
 
-	msgGuardCode    = "Apnar Family Guard code: %s. Apnar shontan ke bolun 21213 e likhte: scam guard %s (15 min). - ScamShield"
-	msgGuardPaired  = "Family Guard chalu. - ScamShield"
-	msgGuardNeedSub = "Family Guard er jonno age likhun: scam join (Tk 30/mash). Tarpor abar: scam guard <code>"
-	msgGuardBadCode = "Code ta thik na ba meyad shesh. Parent ke abar likhte bolun: scam guard"
-	msgGuardFull    = "Ei member er jonno already 3 jon guardian ache. - ScamShield"
-	msgGuardSelf    = "Nijer code nije dewa jabe na. Code ta apnar shontan ke din."
-	msgGuardStopped = "Family Guard bondho kora holo. - ScamShield"
-	msgGuardNone    = "Kono Family Guard chalu nei. - ScamShield"
-	msgGuardAlert   = "ScamShield: Apnar Family Guard member ekta high-risk message check korechen. Ekhoni call kore khoj nin."
+	msgGuardCode    = "Your Family Guard code: %s. Ask your child to send to 21213: scam guard %s (15 min). - ScamShield"
+	msgGuardPaired  = "Family Guard is on. - ScamShield"
+	msgGuardNeedSub = "For Family Guard, first send: scam join (Tk 30/month). Then again: scam guard <code>"
+	msgGuardBadCode = "Wrong or expired code. Ask your parent to send again: scam guard"
+	msgGuardFull    = "This member already has 3 guardians. - ScamShield"
+	msgGuardSelf    = "You can't use your own code. Give the code to your child."
+	msgGuardStopped = "Family Guard is off. - ScamShield"
+	msgGuardNone    = "No Family Guard is on. - ScamShield"
+	msgGuardAlert   = "ScamShield: your Family Guard member just checked a high-risk message. Call them now."
 )
 
 func NewGuard(send Sender, isSubscribed func(user string) bool) *Guard {

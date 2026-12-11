@@ -17,15 +17,15 @@ type OTPClient interface {
 
 const otpTTL = 5 * time.Minute // AppLink OTPs expire quickly; keep refs short-lived
 
-// Sign-up replies (Banglish, one SMS part each). The OTP line follows the rule
+// Sign-up replies (English, one SMS part each). The OTP line follows the rule
 // from our own lessons: only the user types the code, nobody calls for it.
 const (
-	msgOTPSent     = "OTP pathano holo. Code ta reply korun: scam <code> (5 min). ScamShield kokhono call kore code chaibe na."
-	msgSubscribed  = "Shagotom! Family Guard chalu (Tk 30/mash). Bondho korte likhun: unreg scam"
-	msgPending     = "Apnar request processing hocche. Kichu khon por abar check korun."
-	msgWrongCode   = "Code ta thik na. Abar likhun: scam <code>"
-	msgCodeExpired = "Code er meyad shesh. Notun code er jonno likhun: scam join"
-	msgTryLater    = "Ekhon sign-up kora jacche na. Kichu khon por abar likhun: scam join"
+	msgOTPSent     = "OTP sent. Reply with: scam <code> (5 min). ScamShield will never call you for a code."
+	msgSubscribed  = "Welcome! Family Guard is on (Tk 30/month). To stop, send: unreg scam"
+	msgPending     = "Your request is being processed. Check again in a few minutes."
+	msgWrongCode   = "Wrong code. Send again: scam <code>"
+	msgCodeExpired = "Code expired. For a new code send: scam join"
+	msgTryLater    = "Sign-up isn't available right now. Try later: scam join"
 )
 
 type otpWait struct {

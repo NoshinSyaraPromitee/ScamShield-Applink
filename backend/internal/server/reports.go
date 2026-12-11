@@ -198,25 +198,25 @@ func (r *Reports) Restore(ctx context.Context, p ReportStore) error {
 	return nil
 }
 
-// SMS replies (short Banglish, ASCII, one SMS each).
+// SMS replies (short English, ASCII, one SMS each).
 const (
-	msgReportUsage   = "Likhun: scam report 01XXXXXXXXX (je number theke protarona korte cheyeche). - ScamShield"
-	msgReportTooMany = "Aj onek report korechen. Kal abar chesta korun. - ScamShield"
-	msgNumberUsage   = "Likhun: scam number 01XXXXXXXXX, dekhabo koto jon report koreche. - ScamShield"
+	msgReportUsage   = "Send: scam report 01XXXXXXXXX (the number that tried to scam you). - ScamShield"
+	msgReportTooMany = "You sent many reports today. Try again tomorrow. - ScamShield"
+	msgNumberUsage   = "Send: scam number 01XXXXXXXXX to see how many people reported it. - ScamShield"
 )
 
 func msgReported(n string, count int) string {
 	if count >= WarnAt {
-		return fmt.Sprintf("Dhonnobad. %s number ti ekhon %d jon report koreche; onnora sotorko barta pabe. - ScamShield", n, count)
+		return fmt.Sprintf("Thank you. %s has now been reported by %d people; others will be warned. - ScamShield", n, count)
 	}
-	return fmt.Sprintf("Dhonnobad, report neya hoyeche. %d jon alada manush report korle onnoder sotorko kora hobe. - ScamShield", WarnAt)
+	return fmt.Sprintf("Thank you, report saved. Others are warned once %d different people report it. - ScamShield", WarnAt)
 }
 
 func msgLookup(n string, count int) string {
 	if count >= WarnAt {
-		return fmt.Sprintf("SABDHAN: %s number ti %d jon protarona hishebe report koreche (gato 30 din). PIN/OTP/taka diben na. - ScamShield", n, count)
+		return fmt.Sprintf("WARNING: %s was reported as a scam by %d people (last 30 days). Don't share PIN/OTP or send money. - ScamShield", n, count)
 	}
-	return fmt.Sprintf("%s er biruddhe jothesto report nei. Tobu PIN/OTP kauke diben na. - ScamShield", n)
+	return fmt.Sprintf("Not enough reports against %s. Still, never share your PIN/OTP. - ScamShield", n)
 }
 
 // HandleSMS answers "scam report <number>" (kind "report") and
