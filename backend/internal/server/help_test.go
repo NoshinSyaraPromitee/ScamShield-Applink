@@ -9,7 +9,7 @@ import (
 func newHelpRouter(t *testing.T) (*Router, *fakeSender) {
 	t.Helper()
 	r, s, _ := newRouter(t)
-	h, err := LoadHelp("../../../content/emergency_tree.json", s)
+	h, err := LoadHelp("../../../content/emergency_tree_sms.json", s)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -75,7 +75,7 @@ func TestHelpSessionExpires(t *testing.T) {
 
 func TestEveryNodeRendersShort(t *testing.T) {
 	_, s := newHelpRouter(t)
-	h, _ := LoadHelp("../../../content/emergency_tree.json", s)
+	h, _ := LoadHelp("../../../content/emergency_tree_sms.json", s)
 	for id, n := range h.tree.Nodes {
 		var text string
 		if n.End {

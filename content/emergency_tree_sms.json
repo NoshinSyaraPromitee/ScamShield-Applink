@@ -1,0 +1,105 @@
+{
+  "note": "SMS version of emergency_tree.json for 'scam help': short Banglish (ASCII) so each reply fits few SMS parts. Keep the steps in sync with emergency_tree.json.",
+  "root": "start",
+  "hotlines": [
+    {"id": "emergency", "name_bn": "Jatiyo Joruri Seba", "number": "999"},
+    {"id": "govinfo", "name_bn": "Sorkari Totthyo Seba", "number": "333"},
+    {"id": "women_child", "name_bn": "Nari o Shishu Nirjaton Helpline", "number": "109"},
+    {"id": "btrc", "name_bn": "BTRC Obhijog", "number": "100"},
+    {"id": "bkash", "name_bn": "bKash Helpline", "number": "16247"},
+    {"id": "nagad", "name_bn": "Nagad Helpline", "number": "16167"},
+    {"id": "rocket", "name_bn": "Rocket Helpline", "number": "16216"},
+    {"id": "banglalink", "name_bn": "Banglalink Customer Care", "number": "121"},
+    {"id": "pcsw", "name_bn": "Police Cyber Support for Women", "number": "01320000888"}
+  ],
+  "nodes": {
+    "start": {
+      "q_bn": "Ki hoyeche?",
+      "options": [
+        {"key": "1", "bn": "OTP/PIN diye felechi", "next": "otp"},
+        {"key": "2", "bn": "Taka pathiye felechi", "next": "money"},
+        {"key": "3", "bn": "Sondehojonok call peyechi", "next": "call"},
+        {"key": "4", "bn": "Link e click/app install korechi", "next": "link"},
+        {"key": "5", "bn": "Facebook/account hack hoyeche", "next": "hacked"},
+        {"key": "6", "bn": "Keu bhoy dekhacche", "next": "threat"}
+      ]
+    },
+    "otp": {
+      "q_bn": "Code ta kon account er?",
+      "options": [
+        {"key": "1", "bn": "Mobile banking", "next": "otp_mfs"},
+        {"key": "2", "bn": "Bank card/account", "next": "otp_bank"},
+        {"key": "3", "bn": "Facebook/WhatsApp/email", "next": "hacked"}
+      ]
+    },
+    "otp_mfs": {
+      "end": true,
+      "steps_bn": [
+        "EKHONI helpline e call kore account block korte bolun.",
+        "App ba USSD theke PIN change korun.",
+        "Notun kono code karo sathe share korben na, 'customer care' holeo na.",
+        "Scammer er number nijer operator er helpline e (121) report korun."
+      ],
+      "hotlines": ["bkash", "nagad", "rocket", "banglalink"]
+    },
+    "otp_bank": {
+      "end": true,
+      "steps_bn": [
+        "Card er pichoner number e call kore card block korun.",
+        "Bank ke pending transaction bondho korte bolun.",
+        "Internet banking password change korun."
+      ],
+      "hotlines": ["emergency"]
+    },
+    "money": {
+      "end": true,
+      "steps_bn": [
+        "Sathe sathe mobile banking helpline e call korun. Joto taratari, taka atkano tototai shombhob.",
+        "Scammer er number, taka, shomoy ar transaction ID likhe rakhun.",
+        "Kachher thanay ei totthyo diye GD korun.",
+        "Je 'taka uddhar' kore dibe bole taka chay, take kokhono taka diben na."
+      ],
+      "hotlines": ["bkash", "nagad", "rocket", "emergency"]
+    },
+    "call": {
+      "end": true,
+      "steps_bn": [
+        "Call kete din. Asol bank ba bKash kokhono call e PIN/OTP chay na.",
+        "Kichu share na korle shudhu ei call e taka newa jay na. Number block korun.",
+        "Code/PIN diye thakle 'OTP/PIN diye felechi' option e jan.",
+        "Number ta nijer operator er helpline e (121) report korun."
+      ],
+      "hotlines": ["banglalink"]
+    },
+    "link": {
+      "end": true,
+      "steps_bn": [
+        "Mobile data/Wi-Fi bondho korun.",
+        "Link theke install kora app uninstall korun.",
+        "Oi page e password diye thakle, onno nirapod phone theke ekhoni change korun.",
+        "Mobile banking balance check korun; kichu bodlale helpline e call korun."
+      ],
+      "hotlines": ["bkash", "nagad", "rocket"]
+    },
+    "hacked": {
+      "end": true,
+      "steps_bn": [
+        "'Forgot password' diye reset korun, shob device theke log out korun.",
+        "Two-factor authentication chalu korun.",
+        "Bondhuder janan, apnar account theke taka chaile jeno na dey.",
+        "Nari ra Police Cyber Support for Women e report korte paren."
+      ],
+      "hotlines": ["pcsw", "emergency"]
+    },
+    "threat": {
+      "end": true,
+      "steps_bn": [
+        "Taka diben na, reply korben na.",
+        "Shob message er screenshot rakhun.",
+        "Bipode thakle EKHONI 999 e call korun.",
+        "Nari o shishu 109 e call korte paren."
+      ],
+      "hotlines": ["emergency", "women_child", "pcsw"]
+    }
+  }
+}
