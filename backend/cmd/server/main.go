@@ -41,7 +41,7 @@ func main() {
 	signup := server.NewSignup(client, client)
 	router := server.NewRouter(sender, fwd, signup)
 
-	if help, err := server.LoadHelp(env("HELP_TREE", "../content/emergency_tree.json"), sender); err != nil {
+	if help, err := server.LoadHelp(env("HELP_TREE", "../content/emergency_tree_sms.json"), sender); err != nil {
 		log.Printf("help: %v (using short placeholder reply)", err)
 	} else {
 		router.WithHelp(help)
