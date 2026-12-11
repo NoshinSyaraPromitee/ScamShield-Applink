@@ -33,7 +33,12 @@ type Fallback interface {
 }
 
 var (
-	officialDomains = []string{"gov.bd", "bkash.com", "nagad.com.bd", "dutchbanglabank.com"}
+	// Operator and bKash domains below were seen in real operator SMS
+	// (see testdata/test_set.csv). Note: linkRe does not pick up .sh or
+	// .digital links inside a message, so bka.sh and mybl.digital only
+	// matter for the /check-link endpoint for now.
+	officialDomains = []string{"gov.bd", "bkash.com", "bka.sh", "nagad.com.bd", "dutchbanglabank.com",
+		"banglalink.net", "mybl.digital", "robi.com.bd", "myrobi.go.link", "grameenphone.com", "teletalk.com.bd"}
 	// DMP traffic-case SMS come only from these numbers.
 	trustedSenders = map[string]bool{"01320042207": true, "01320042227": true}
 
