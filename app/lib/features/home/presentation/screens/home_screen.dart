@@ -62,6 +62,13 @@ class HomeScreen extends HookConsumerWidget {
             CheckHeroCard(onTap: () => context.push(Routes.scan)),
             const SizedBox(height: 16),
             BigTile(
+              icon: Icons.phone_in_talk_rounded,
+              title: bn ? '\u0995\u09B2 \u09AF\u09BE\u099A\u09BE\u0987 \u0995\u09B0\u09C1\u09A8' : 'Check a call',
+              subtitle: bn ? '\u09B8\u09A8\u09CD\u09A6\u09C7\u09B9\u099C\u09A8\u0995 \u0995\u09B2\u09C7\u09B0 \u09AA\u09B0 \u09B2\u09BF\u0996\u09C1\u09A8 \u0995\u09B2\u09BE\u09B0 \u0995\u09C0 \u09AC\u09B2\u09C7\u099B\u09C7' : 'After a suspicious call, tell us what the caller said',
+              onTap: () => context.push(Routes.checkCall),
+            ),
+            const SizedBox(height: 12),
+            BigTile(
               icon: Icons.campaign_rounded,
               title: bn ? '\u0986\u099C\u0995\u09C7\u09B0 \u09B8\u09A4\u09B0\u09CD\u0995\u09AC\u09BE\u09B0\u09CD\u09A4\u09BE' : "Today's scam alert",
               subtitle: bn ? '\u09AA\u09CD\u09B0\u09A4\u09BF\u09A6\u09BF\u09A8 \u098F\u0995\u099F\u09BF \u099B\u09CB\u099F \u09A8\u09BF\u09B0\u09BE\u09AA\u09A4\u09CD\u09A4\u09BE \u099F\u09BF\u09AA\u09B8' : 'One short safety tip every day',

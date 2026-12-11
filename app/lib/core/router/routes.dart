@@ -10,4 +10,5 @@ abstract final class Routes {
   static const welcome = '/welcome';
   static const age = '/age';
   static const auth = '/auth';
+  static const checkCall = '/check-call';
 }

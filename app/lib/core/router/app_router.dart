@@ -42,6 +42,7 @@ GoRouter router(Ref ref) {
     routes: [
       _route(Routes.home, (_) => const HomeScreen()),
       _route(Routes.scan, (state) => ScanScreen(initialText: state.extra as String?)),
+      _route(Routes.checkCall, (_) => const ScanScreen(forCall: true)),
       _route(Routes.result, (_) => const ResultScreen()),
       _route(Routes.simulator, (_) => const SimulatorScreen()),
       _route(Routes.emergency, (_) => const EmergencyScreen()),
