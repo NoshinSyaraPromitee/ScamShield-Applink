@@ -4,9 +4,11 @@ package store
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"time"
 
+	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgxpool"
 	"github.com/scamshield/backend/internal/server"
 )
@@ -160,5 +162,34 @@ func (p *PG) SaveReport(ctx context.Context, r server.ReportRecord) error {
         insert into number_reports (number_hash, reporter_hash, created_at) values ($1, $2, $3)
         on conflict (number_hash, reporter_hash) do update set created_at = excluded.created_at`,
 		r.Number, r.Reporter, r.At)
+	return err
+}
+
+// Google app accounts (sql/app_users.sql): a hash of the Google user ID and
+// the birth date only. No email, no name, no token.
+
+var _ server.AccountStore = (*PG)(nil)
+
+func (p *PG) GetAccount(ctx context.Context, userHash string) (server.AccountRecord, bool, error) {
+	r := server.AccountRecord{UserHash: userHash}
+	err := p.pool.QueryRow(ctx,
+		`select birth_date, created_at, last_seen from app_users where user_hash = $1`, userHash).
+		Scan(&r.BirthDate, &r.CreatedAt, &r.LastSeen)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return r, false, nil
+	}
+	return r, err == nil, err
+}
+
+func (p *PG) SaveAccount(ctx context.Context, r server.AccountRecord) error {
+	_, err := p.pool.Exec(ctx, `
+        insert into app_users (user_hash, birth_date, created_at, last_seen) values ($1, $2, $3, $4)
+        on conflict (user_hash) do update set birth_date = excluded.birth_date, last_seen = excluded.last_seen`,
+		r.UserHash, r.BirthDate, r.CreatedAt, r.LastSeen)
+	return err
+}
+
+func (p *PG) DeleteAccount(ctx context.Context, userHash string) error {
+	_, err := p.pool.Exec(ctx, `delete from app_users where user_hash = $1`, userHash)
 	return err
 }
