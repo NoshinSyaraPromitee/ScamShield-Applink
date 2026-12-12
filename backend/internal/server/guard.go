@@ -184,6 +184,11 @@ func (g *Guard) Alert(ctx context.Context, parent string) {
 	children := append([]string(nil), g.guardians[parent]...)
 	g.mu.Unlock()
 	for _, c := range children {
+		// App guardians ("app:<device>") have no phone number: an SMS to them
+		// only fails and is retried. In-app alerts are on the roadmap.
+		if strings.HasPrefix(c, "app:") {
+			continue
+		}
 		g.reply(ctx, c, msgGuardAlert)
 	}
 }

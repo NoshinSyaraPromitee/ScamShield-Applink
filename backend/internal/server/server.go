@@ -71,7 +71,6 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /auth/google/delete", limited(signIn, "auth/google/delete", s.authGoogleDelete))
 	// AppLink webhooks: only through our Vercel relay when RELAY_SECRET is set.
 	mux.HandleFunc("POST /sms/receive", s.relayOnly(s.smsReceive))
-	mux.HandleFunc("POST /ussd/receive", s.relayOnly(s.ussdReceive))
 	mux.HandleFunc("POST /subscription/notify", s.relayOnly(s.subscriptionNotify))
 	mux.HandleFunc("POST /sms/report", s.relayOnly(s.ack))
 	mux.HandleFunc("POST /caas/notify", s.relayOnly(s.ack))
@@ -183,11 +182,6 @@ func (s *Server) trusted(appID, password string) bool {
 
 // ack answers AppLink callbacks we don't act on yet (delivery reports, CaaS).
 func (s *Server) ack(w http.ResponseWriter, r *http.Request) {
-	writeJSON(w, map[string]string{"statusCode": "S1000", "statusDetail": "Success"})
-}
-
-// ussdReceive is a placeholder: USSD is blocked until AppLink assigns a keyword.
-func (s *Server) ussdReceive(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, map[string]string{"statusCode": "S1000", "statusDetail": "Success"})
 }
 
