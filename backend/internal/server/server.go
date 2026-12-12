@@ -26,6 +26,10 @@ type Server struct {
 
 	reports *Reports // scam-number reports (optional; see WithReports)
 
+	// Sign in with Google (optional; see WithGoogleAccounts)
+	googleAuth tokenVerifier
+	accounts   AccountStore
+
 	relaySecret string // see WithRelaySecret (security.go)
 }
 
@@ -52,6 +56,7 @@ func (s *Server) Handler() http.Handler {
 	reads := newLimiter(120, time.Minute)
 	pairing := newLimiter(10, 15*time.Minute)
 	reporting := newLimiter(30, time.Hour)
+	signIn := newLimiter(30, 15*time.Minute)
 
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, r *http.Request) { w.Write([]byte("ok")) })
@@ -62,6 +67,8 @@ func (s *Server) Handler() http.Handler {
 	mux.HandleFunc("POST /family/pair", limited(pairing, "family/pair", s.familyPair))
 	mux.HandleFunc("POST /report", limited(reporting, "report", s.reportNumber))
 	mux.HandleFunc("GET /lookup", limited(reads, "lookup", s.lookupNumber))
+	mux.HandleFunc("POST /auth/google", limited(signIn, "auth/google", s.authGoogle))
+	mux.HandleFunc("POST /auth/google/delete", limited(signIn, "auth/google/delete", s.authGoogleDelete))
 	// AppLink webhooks: only through our Vercel relay when RELAY_SECRET is set.
 	mux.HandleFunc("POST /sms/receive", s.relayOnly(s.smsReceive))
 	mux.HandleFunc("POST /ussd/receive", s.relayOnly(s.ussdReceive))
