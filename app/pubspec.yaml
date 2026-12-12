@@ -22,6 +22,8 @@ dependencies:
   get_it: ^9.3.0
   go_router: ^18.1.4
   google_fonts: ^9.0.0
+  google_sign_in: ^7.2.0
+  google_sign_in_web: ^1.1.3 # web_only.dart: Google's rendered button
   hooks_riverpod: ^3.5.0
   injectable: ^3.0.0
   intl: any
