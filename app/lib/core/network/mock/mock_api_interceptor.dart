@@ -23,6 +23,11 @@ class MockApiInterceptor extends Interceptor {
   /// Number reports go live with LIVE_REPORTS, or together with LIVE_SCAN.
   static const _liveReports = bool.fromEnvironment('LIVE_REPORTS') || _liveScan;
 
+  /// Google accounts on the backend go live with LIVE_ACCOUNTS, or with LIVE_SCAN.
+  static const _liveAccounts = bool.fromEnvironment('LIVE_ACCOUNTS') || _liveScan;
+
+  bool _isAccounts(RequestOptions o) => o.path == ApiEndpoints.authGoogle || o.path == ApiEndpoints.authGoogleDelete;
+
   bool _isGuard(RequestOptions o) => o.path == ApiEndpoints.familyStatus || o.path == ApiEndpoints.familyPair;
 
   bool _isScan(RequestOptions o) => o.method == 'POST' && o.path == ApiEndpoints.scanCheck;
@@ -43,6 +48,14 @@ class MockApiInterceptor extends Interceptor {
       options.headers['ngrok-skip-browser-warning'] = 'true';
       options.connectTimeout = const Duration(seconds: 5);
       options.receiveTimeout = const Duration(seconds: 8);
+      handler.next(options); // real backend
+      return;
+    }
+
+    if (_liveAccounts && _isAccounts(options)) {
+      options.headers['ngrok-skip-browser-warning'] = 'true';
+      options.connectTimeout = const Duration(seconds: 5);
+      options.receiveTimeout = const Duration(seconds: 10);
       handler.next(options); // real backend
       return;
     }
@@ -78,6 +91,9 @@ class MockApiInterceptor extends Interceptor {
         _ok(handler, options, <String, dynamic>{'reports': 0}); // offline: never guess a warning
       case ('POST', ApiEndpoints.report):
         _fail(handler, options, 503); // offline: the app suggests SMS instead
+      case ('POST', ApiEndpoints.authGoogle):
+      case ('POST', ApiEndpoints.authGoogleDelete):
+        _fail(handler, options, 503); // offline: Google accounts stay on this phone
       default:
         _fail(handler, options, 404);
     }
