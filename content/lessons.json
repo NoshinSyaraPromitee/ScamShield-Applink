@@ -117,7 +117,7 @@
     {
       "id": "l8",
       "sender": "01XXXXXXX50",
-      "body": "[ScamShield অনুশীলন] Ammu ami notun number theke likhchi, amar phone hariye gese. Ekhuni ei number e 5,000 taka pathao, pore sob bolbo.",
+      "body": "[ScamShield অনুশীলন] আম্মু, আমি নতুন নম্বর থেকে লিখছি, আমার ফোন হারিয়ে গেছে। এখনই এই নম্বরে ৫,০০০ টাকা পাঠাও, পরে সব বলব।",
       "isScam": true,
       "signsEn": [
         "An unknown number claims to be family.",
@@ -181,7 +181,7 @@
     {
       "id": "l12",
       "sender": "SkyTel",
-      "body": "[ScamShield অনুশীলন] Apnar 30 diner 10GB pack chalu hoyeche. Meyad: 28 Dec. Bistarito SkyTel app e dekhun.",
+      "body": "[ScamShield অনুশীলন] আপনার ৩০ দিনের 10GB প্যাক চালু হয়েছে। মেয়াদ: ২৮ ডিসেম্বর। বিস্তারিত SkyTel অ্যাপে দেখুন।",
       "isScam": false,
       "signsEn": [
         "It confirms a pack you bought yourself.",
@@ -245,7 +245,7 @@
     {
       "id": "l16",
       "sender": "01XXXXXXX19",
-      "body": "[ScamShield অনুশীলন] Bhai, bhul kore apnar number e 2,000 taka chole gese. Please ferot pathan, khub dorkar.",
+      "body": "[ScamShield অনুশীলন] ভাই, ভুল করে আপনার নম্বরে ২,০০০ টাকা চলে গেছে। প্লিজ ফেরত পাঠান, খুব দরকার।",
       "isScam": true,
       "signsEn": [
         "Check your balance in the official app before sending anything back.",
@@ -341,7 +341,7 @@
     {
       "id": "l22",
       "sender": "01XXXXXXX02",
-      "body": "[ScamShield অনুশীলন] Apnar biddut line aj raat 9 tay kete deya hobe. Bill bakir jonno ekhuni ei number e call korun.",
+      "body": "[ScamShield অনুশীলন] আপনার বিদ্যুৎ লাইন আজ রাত ৯টায় কেটে দেওয়া হবে। বিল বাকির জন্য এখনই এই নম্বরে কল করুন।",
       "isScam": true,
       "signsEn": [
         "It threatens to cut your power tonight.",
@@ -405,7 +405,7 @@
     {
       "id": "l26",
       "sender": "KolomBank",
-      "body": "[ScamShield অনুশীলন] Apnar card er PIN kauke bolben na. Kolom Bank kokhono phone ba SMS e PIN chay na.",
+      "body": "[ScamShield অনুশীলন] আপনার কার্ডের পিন কাউকে বলবেন না। কলম ব্যাংক কখনো ফোন বা এসএমএসে পিন চায় না।",
       "isScam": false,
       "signsEn": [
         "It comes from the bank's official sender name.",

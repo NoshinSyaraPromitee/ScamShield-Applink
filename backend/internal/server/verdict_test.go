@@ -9,10 +9,10 @@ import (
 
 func TestHighVerdictSaysWhyAndNot999(t *testing.T) {
 	v := Verdict(detect.Analyze("Your bKash account is blocked. Send PIN now http://bkash-verify.xyz", "01712345678"))
-	if !strings.HasPrefix(v, "SABDHAN!") {
+	if !strings.HasPrefix(v, "WARNING!") {
 		t.Fatalf("want a high-risk reply, got %q", v)
 	}
-	if !strings.Contains(v, "Karon: PIN/OTP/code chacche") {
+	if !strings.Contains(v, "Why: asks for PIN/OTP/code") {
 		t.Errorf("the most important reason should come first: %q", v)
 	}
 	if strings.Contains(v, "999") {
@@ -25,7 +25,7 @@ func TestHighVerdictSaysWhyAndNot999(t *testing.T) {
 
 func TestMediumVerdictSaysWhy(t *testing.T) {
 	v := Verdict(detect.Result{Risk: detect.RiskMedium, Reasons: []string{"too_good"}})
-	if !strings.Contains(v, "Karon: puroskar/bonus er lobh.") {
+	if !strings.Contains(v, "Why: prize/bonus bait.") {
 		t.Fatalf("got %q", v)
 	}
 }
@@ -33,11 +33,11 @@ func TestMediumVerdictSaysWhy(t *testing.T) {
 func TestSafeVerdictsHaveNoReasonAndNeverSay100Safe(t *testing.T) {
 	for _, risk := range []detect.Risk{detect.RiskNone, detect.RiskLow} {
 		v := Verdict(detect.Result{Risk: risk, Reasons: []string{"urgency"}})
-		if strings.Contains(v, "Karon") || strings.Contains(v, "999") {
+		if strings.Contains(v, "Why:") || strings.Contains(v, "999") {
 			t.Errorf("%s: %q", risk, v)
 		}
 	}
-	if v := Verdict(detect.Result{Risk: detect.RiskNone}); !strings.Contains(v, "100% nishchit bola jay na") {
+	if v := Verdict(detect.Result{Risk: detect.RiskNone}); !strings.Contains(v, "can't be 100% sure") {
 		t.Errorf("must never claim certainty: %q", v)
 	}
 }

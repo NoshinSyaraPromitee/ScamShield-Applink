@@ -79,13 +79,13 @@ func TestRouterReportAndNumber(t *testing.T) {
 	router.WithReports(rep)
 
 	router.Route(masked, "scam report 01712345678")
-	if len(sender.sent) != 1 || !strings.Contains(sender.sent[0], "Dhonnobad") {
+	if len(sender.sent) != 1 || !strings.Contains(sender.sent[0], "Thank you") {
 		t.Fatalf("report reply: %v", sender.sent)
 	}
 	rep.Report("01712345678", "b")
 	rep.Report("01712345678", "c")
 	router.Route(masked, "scam number 01712345678")
-	if last := sender.sent[len(sender.sent)-1]; !strings.Contains(last, "3 jon") {
+	if last := sender.sent[len(sender.sent)-1]; !strings.Contains(last, "by 3 people") {
 		t.Fatalf("lookup reply: %q", last)
 	}
 	for _, m := range sender.sent {

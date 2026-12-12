@@ -49,11 +49,11 @@ func TestJoinThenCodeSubscribes(t *testing.T) {
 	if len(otp.requested) != 1 || otp.requested[0] != masked {
 		t.Fatalf("OTP must be requested for the raw masked address, got %v", otp.requested)
 	}
-	if !strings.HasPrefix(s.last(), masked+"|OTP pathano holo") {
+	if !strings.HasPrefix(s.last(), masked+"|OTP sent") {
 		t.Fatalf("reply must go to the masked address, got %q", s.last())
 	}
 	r.Route(masked, "scam 482913")
-	if !strings.Contains(s.last(), "Shagotom") {
+	if !strings.Contains(s.last(), "Welcome!") {
 		t.Fatalf("expected subscribed reply, got %q", s.last())
 	}
 	if r.signup.Waiting(masked) {
@@ -66,7 +66,7 @@ func TestWrongCodeKeepsWaiting(t *testing.T) {
 	r.Route(masked, "scam join")
 	otp.verifyErr = &applink.APIError{Code: applink.CodeWrongOTP}
 	r.Route(masked, "scam 000000")
-	if !strings.Contains(s.last(), "Code ta thik na") || !r.signup.Waiting(masked) {
+	if !strings.Contains(s.last(), "Wrong code") || !r.signup.Waiting(masked) {
 		t.Fatalf("wrong code should re-prompt and keep waiting, got %q", s.last())
 	}
 }
@@ -76,7 +76,7 @@ func TestPendingStatusIsNotSubscribed(t *testing.T) {
 	otp.status = "REG_PENDING"
 	r.Route(masked, "scam join")
 	r.Route(masked, "scam 482913")
-	if strings.Contains(s.last(), "Shagotom") {
+	if strings.Contains(s.last(), "Welcome!") {
 		t.Fatalf("REG_PENDING must not be told they are subscribed: %q", s.last())
 	}
 }
@@ -88,7 +88,7 @@ func TestExpiredWaitGoesToScamCheck(t *testing.T) {
 	// No live sign-up any more: digits are not an OTP, so they go to the check.
 	r.Route(masked, "scam 482913")
 	time.Sleep(100 * time.Millisecond)
-	if strings.Contains(s.last(), "Shagotom") {
+	if strings.Contains(s.last(), "Welcome!") {
 		t.Fatalf("expired sign-up must not verify, got %q", s.last())
 	}
 }
@@ -97,7 +97,7 @@ func TestDigitsWithoutSignupAreNotOTP(t *testing.T) {
 	r, s, otp := newRouter(t)
 	r.Route(masked, "scam 123456")
 	time.Sleep(100 * time.Millisecond)
-	if len(otp.requested) != 0 || strings.Contains(s.last(), "Shagotom") {
+	if len(otp.requested) != 0 || strings.Contains(s.last(), "Welcome!") {
 		t.Fatalf("digits without a sign-up must not touch OTP, got %v / %q", otp.requested, s.last())
 	}
 }
@@ -118,7 +118,7 @@ func TestScamCheckGetsTextWithoutKeywordAndMaskedReply(t *testing.T) {
 	r, s, _ := newRouter(t)
 	r.Route(masked, "scam 01799999999 Your bKash is blocked, send PIN http://x.xyz")
 	time.Sleep(100 * time.Millisecond)
-	if !strings.HasPrefix(s.last(), masked+"|SABDHAN") {
+	if !strings.HasPrefix(s.last(), masked+"|WARNING") {
 		t.Fatalf("expected high-risk verdict to the masked address, got %q", s.last())
 	}
 }

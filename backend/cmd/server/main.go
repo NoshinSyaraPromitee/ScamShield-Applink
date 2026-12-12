@@ -98,7 +98,8 @@ func main() {
 		log.Println("db: DATABASE_URL not set; using memory only")
 	}
 
-	srv := server.New(router, fb).WithGuard(guard).WithReports(reports).WithSubscriptions(subs, os.Getenv("APPLINK_APP_ID"), os.Getenv("APPLINK_PASSWORD"))
+	srv := server.New(router, fb).WithGuard(guard).WithReports(reports).WithSubscriptions(subs, os.Getenv("APPLINK_APP_ID"), os.Getenv("APPLINK_PASSWORD")).
+		WithRelaySecret(os.Getenv("RELAY_SECRET"))
 	if lessons, err := server.LoadLessons(env("LESSONS_FILE", "../content/lessons.json")); err != nil {
 		log.Printf("lessons: %v (GET /lessons answers 503)", err)
 	} else {
