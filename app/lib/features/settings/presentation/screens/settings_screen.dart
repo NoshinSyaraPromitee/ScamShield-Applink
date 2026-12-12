@@ -32,7 +32,7 @@ class SettingsScreen extends HookConsumerWidget {
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
           if (user != null) ...[
-            _AccountCard(name: user.name, phone: user.phone, bn: bn),
+            _AccountCard(name: user.name, phone: user.contact, bn: bn),
             const SizedBox(height: 28),
           ],
           Text(l.language, style: text.titleLarge),
