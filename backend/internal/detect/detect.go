@@ -35,15 +35,22 @@ type Fallback interface {
 
 var (
 	// Operator and bKash domains below were seen in real operator SMS
-	// (see testdata/test_set.csv). Note: linkRe does not pick up .sh or
-	// .digital links inside a message, so bka.sh and mybl.digital only
-	// matter for the /check-link endpoint for now.
+	// (see testdata/test_set.csv).
 	officialDomains = []string{"gov.bd", "bkash.com", "bka.sh", "nagad.com.bd", "dutchbanglabank.com",
 		"banglalink.net", "mybl.digital", "robi.com.bd", "myrobi.go.link", "grameenphone.com", "teletalk.com.bd"}
 	// DMP traffic-case SMS come only from these numbers.
 	trustedSenders = map[string]bool{"01320042207": true, "01320042227": true}
 
-	linkRe  = regexp.MustCompile(`(?i)(https?://)?([a-z0-9-]+\.)+(xyz|top|click|info|link|site|online|live|com|net|org|bd)(/\S*)?`)
+	// linkRe finds links in a message: anything after http(s):// or www.,
+	// and bare domains with a known ending. The ending must be a whole word,
+	// so "something.company" is not read as "something.co". Shortener and
+	// raw-IP links (bit.ly, t.co, http://103.x.x.x/) are included, so the
+	// checks in links.go can see them.
+	linkRe = regexp.MustCompile(`(?i)\b(?:https?://|www\.)[^\s<>"']+` +
+		`|\b(?:[a-z0-9-]+\.)+(?:` + linkEndings + `)\b(?:/[^\s<>"']*)?`)
+	linkEndings = "com|net|org|info|bd|xyz|top|click|link|site|online|live|" +
+		"ly|me|co|io|sh|gl|gd|gy|at|cc|tk|ml|ga|cf|gq|pw|ws|" +
+		"app|dev|digital|store|shop|vip|buzz|icu|cyou|win|bid"
 	brandRe = regexp.MustCompile(`(?i)bkash|nagad|rocket|bank|dmp|traffic|police|বিকাশ|নগদ|ব্যাংক|পুলিশ`)
 
 	rules = []struct {
@@ -157,7 +164,7 @@ func Analyze(message, sender string) Result {
 		}
 	}
 
-	for _, u := range linkRe.FindAllString(message, -1) {
+	for _, u := range findLinks(message) {
 		for _, code := range CheckLink(u).Reasons {
 			flag(code, u)
 		}
@@ -210,6 +217,22 @@ func Analyze(message, sender string) Result {
 		highlights = []string{}
 	}
 	return Result{Risk: risk, Score: score, Reasons: reasons, Highlights: highlights}
+}
+
+// findLinks returns the links in message, without trailing punctuation and
+// without email addresses ("karim@gmail.com" is not a link).
+func findLinks(message string) []string {
+	var out []string
+	for _, m := range linkRe.FindAllStringIndex(message, -1) {
+		if m[0] > 0 && message[m[0]-1] == '@' {
+			continue
+		}
+		u := strings.TrimRight(message[m[0]:m[1]], ".,;:!?)'\"।")
+		if u != "" {
+			out = append(out, u)
+		}
+	}
+	return out
 }
 
 // Redact strips phone numbers and URLs so no personal data reaches an LLM.
