@@ -31,6 +31,14 @@ No Google scopes are requested (no contacts, no Drive), only the basic
 sign-in. Logging out also signs out of Google in the app, so the account
 chooser shows again next time.
 
+## Google logo on the Android button
+
+Google's branding guidelines ask for the official "G" logo on custom sign-in
+buttons. Download the logo from Google's *Sign in with Google branding
+guidelines* page, save it as `app/assets/images/google_g.png` (square PNG),
+and rebuild. Without it the button shows a neutral account icon. The web
+button is drawn by Google and already has the logo.
+
 ## Without setup
 
 If the app is built without `GOOGLE_WEB_CLIENT_ID`, the Google button is not
