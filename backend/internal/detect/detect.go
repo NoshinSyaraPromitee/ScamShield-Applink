@@ -57,7 +57,8 @@ var (
 		code  string
 		words []string
 	}{
-		{"urgency", []string{"urgent", "immediately", "within 24", "blocked", "suspend", "legal action", "joruri", "ajkei", "block hoye", "জরুরি", "ব্লক", "আজই", "২৪ ঘণ্টা", "বন্ধ হয়ে"}},
+		{"urgency", []string{"urgent", "immediately", "within 24", "blocked", "suspend", "deactivate", "legal action", "joruri", "ajkei", "block hoye",
+			"bondho hobe", "bondho hoye", "bondho kore deya hobe", "জরুরি", "ব্লক", "আজই", "২৪ ঘণ্টা", "বন্ধ হয়ে", "বন্ধ হবে", "বন্ধ করে দেওয়া হবে"}},
 		{"asks_secret", []string{"pin", "otp", "password", "code den", "code pathan", "share the code", "send the code", "পিন", "ওটিপি", "পাসওয়ার্ড"}},
 		{"too_good", []string{"won", "cashback", "prize", "lottery", "bonus", "gift", "puroskar", "ক্যাশব্যাক", "পুরস্কার", "লটারি", "উপহার"}},
 		{"pay_fast", []string{"% off", "discount", "pay now", "fine", "fee", "refund", "jorimana", "ছাড়", "জরিমানা", "ফি", "ফেরত"}},
