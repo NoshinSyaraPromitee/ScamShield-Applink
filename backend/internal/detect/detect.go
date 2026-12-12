@@ -8,6 +8,7 @@ import (
 	"context"
 	"regexp"
 	"strings"
+	"unicode"
 )
 
 type Risk string
@@ -88,11 +89,58 @@ func find(text, word string) string {
 		}
 		return ""
 	}
-	if strings.Contains(text, word) {
+	if findBangla(text, word) {
 		return word
 	}
 	return ""
 }
+
+// findBangla finds a Bangla word at the start of a word, so "ফি" (fee) is
+// not found inside "ফিরব" (will return). Bangla adds endings to words
+// ("জরিমানার", "পুরস্কারটি"), so the end only has to be a word boundary for
+// very short words (2 letters or less), where a match inside a longer word
+// is almost always a different word.
+func findBangla(text, word string) bool {
+	short := len([]rune(word)) <= 2
+	for from := 0; ; {
+		i := strings.Index(text[from:], word)
+		if i < 0 {
+			return false
+		}
+		i += from
+		end := i + len(word)
+		if !inWordBefore(text, i) && (!short || !inWordAfter(text, end)) {
+			return true
+		}
+		from = i + 1
+		for from < len(text) && !utf8RuneStart(text[from]) {
+			from++
+		}
+	}
+}
+
+// inWord reports whether r is part of a word: a letter, a digit, or a Bangla
+// vowel sign / mark (which belongs to the letter before it).
+func inWord(r rune) bool {
+	return unicode.IsLetter(r) || unicode.IsDigit(r) || unicode.IsMark(r)
+}
+
+func inWordBefore(text string, i int) bool {
+	if i == 0 {
+		return false
+	}
+	r := []rune(text[:i])
+	return inWord(r[len(r)-1])
+}
+
+func inWordAfter(text string, end int) bool {
+	for _, r := range text[end:] {
+		return inWord(r)
+	}
+	return false
+}
+
+func utf8RuneStart(b byte) bool { return b&0xC0 != 0x80 }
 
 // Analyze scores a message. sender may be empty/unknown.
 func Analyze(message, sender string) Result {
