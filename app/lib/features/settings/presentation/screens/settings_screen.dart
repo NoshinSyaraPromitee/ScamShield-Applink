@@ -11,6 +11,7 @@ import 'package:scamshield/core/voice/speaker.dart';
 import 'package:scamshield/core/widgets/app_page.dart';
 import 'package:scamshield/core/widgets/big_button.dart';
 import 'package:scamshield/features/auth/application/auth_controller.dart';
+import 'package:scamshield/features/calls/call_warning.dart';
 
 class SettingsScreen extends HookConsumerWidget {
   const SettingsScreen({super.key});
@@ -71,6 +72,8 @@ class SettingsScreen extends HookConsumerWidget {
             value: settings.voiceOn,
             onChanged: notifier.setVoiceOn,
           ),
+          const SizedBox(height: 12),
+          const CallWarningTile(),
           const SizedBox(height: 20),
           BigButton(
             label: l.testVoice,
