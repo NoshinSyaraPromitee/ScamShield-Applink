@@ -24,7 +24,7 @@ class GoogleSignInError implements Exception {
 
 /// Thin wrapper around google_sign_in 7.x.
 ///
-/// Setup: build with --dart-define=GOOGLE_WEB_CLIENT_ID=<web OAuth client ID>.
+/// Setup: build with `--dart-define=GOOGLE_WEB_CLIENT_ID=<web OAuth client ID>`.
 /// Android uses it as serverClientId (Google requires the *web* client ID
 /// there) and needs an Android OAuth client for the package name + SHA-1 in
 /// the same Google Cloud project. Web uses it as clientId. See

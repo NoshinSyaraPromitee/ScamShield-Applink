@@ -4,7 +4,7 @@
 /// Two kinds share one store (SharedPreferences, key auth.users):
 ///   - phone accounts, keyed by the number (01XXXXXXXXX), with a salted
 ///     password hash;
-///   - Google accounts, keyed by "google:<Google user ID>", with name and
+///   - Google accounts, keyed by `google:<Google user ID>`, with name and
 ///     email only. No password, and the Google token is never stored.
 library;
 
