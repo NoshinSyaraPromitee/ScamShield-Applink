@@ -14,6 +14,7 @@ import 'package:scamshield/core/widgets/shield_mark.dart';
 import 'package:scamshield/features/auth/application/auth_controller.dart';
 import 'package:scamshield/features/auth/data/google_auth.dart';
 import 'package:scamshield/features/auth/data/google_button.dart';
+import 'package:scamshield/features/auth/presentation/widgets/google_sign_in_button.dart';
 
 /// Log in / Sign up on one screen, switched by the pill at the top.
 class AuthScreen extends HookConsumerWidget {
@@ -265,16 +266,15 @@ class AuthScreen extends HookConsumerWidget {
         button = webInit.hasError
             ? Text(_issueText(AuthIssue.googleNotSetUp, bn), style: text.bodySmall, textAlign: TextAlign.center)
             : webInit.connectionState == ConnectionState.done
-                ? Center(child: googleRenderedButton())
+                ? LayoutBuilder(
+                    builder: (context, c) => Center(child: googleRenderedButton(bangla: bn, width: c.maxWidth)),
+                  )
                 : const SizedBox(height: 44);
       } else {
-        button = SizedBox(
-          height: 56,
-          child: OutlinedButton.icon(
-            onPressed: auth.busy ? null : continueWithGoogle,
-            icon: const Icon(Icons.account_circle_rounded),
-            label: Text(bn ? 'Google \u09A6\u09BF\u09AF\u09BC\u09C7 \u099A\u09BE\u09B2\u09BF\u09AF\u09BC\u09C7 \u09AF\u09BE\u09A8' : 'Continue with Google'),
-          ),
+        button = GoogleSignInButton(
+          label: bn ? 'Google \u09A6\u09BF\u09AF\u09BC\u09C7 \u099A\u09BE\u09B2\u09BF\u09AF\u09BC\u09C7 \u09AF\u09BE\u09A8' : 'Continue with Google',
+          busy: auth.busy,
+          onPressed: continueWithGoogle,
         );
       }
       return [

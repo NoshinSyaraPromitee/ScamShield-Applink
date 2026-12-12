@@ -48,6 +48,7 @@ dev_dependencies:
 flutter:
   assets:
     - assets/data/
+    - assets/images/ # google_g.png: official "G" logo for the Google button (optional)
   generate: true
   uses-material-design: true
   fonts:

@@ -1,4 +1,4 @@
 import 'package:flutter/widgets.dart';
 
-/// Not used outside the web build (Android uses our own button).
-Widget googleRenderedButton() => const SizedBox.shrink();
+/// Not used outside the web build (Android uses GoogleSignInButton).
+Widget googleRenderedButton({required bool bangla, required double width}) => const SizedBox.shrink();
