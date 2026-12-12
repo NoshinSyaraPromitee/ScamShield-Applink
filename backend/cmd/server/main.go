@@ -76,6 +76,10 @@ func main() {
 
 	// Optional database (Supabase/Postgres): subscribers and Family Guard
 	// pairings survive restarts. Without DATABASE_URL everything stays in memory.
+	// Sign in with Google accounts: memory until the database is connected.
+	var accounts server.AccountStore = server.NewMemAccounts()
+	accountsSaved := false
+
 	if url := os.Getenv("DATABASE_URL"); url != "" {
 		ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 		db, err := store.Open(ctx, url)
@@ -92,6 +96,11 @@ func main() {
 			} else {
 				log.Println("db: number reports are saved")
 			}
+			if _, _, err := db.GetAccount(ctx, "startup-check"); err != nil {
+				log.Printf("db: app_users not readable (run backend/sql/app_users.sql in Supabase); Google accounts stay in memory")
+			} else {
+				accounts, accountsSaved = db, true
+			}
 		}
 		cancel()
 	} else {
@@ -100,6 +109,15 @@ func main() {
 
 	srv := server.New(router, fb).WithGuard(guard).WithReports(reports).WithSubscriptions(subs, os.Getenv("APPLINK_APP_ID"), os.Getenv("APPLINK_PASSWORD")).
 		WithRelaySecret(os.Getenv("RELAY_SECRET"))
+
+	// Sign in with Google: the same web client ID the app is built with
+	// (GOOGLE_WEB_CLIENT_ID). Tokens are verified here against Google's keys.
+	if id := os.Getenv("GOOGLE_WEB_CLIENT_ID"); id != "" {
+		srv.WithGoogleAccounts(server.NewGoogleVerifier(id), accounts)
+		log.Printf("google sign-in: ON (accounts saved in database: %v)", accountsSaved)
+	} else {
+		log.Println("google sign-in: OFF (GOOGLE_WEB_CLIENT_ID not set)")
+	}
 	if lessons, err := server.LoadLessons(env("LESSONS_FILE", "../content/lessons.json")); err != nil {
 		log.Printf("lessons: %v (GET /lessons answers 503)", err)
 	} else {
