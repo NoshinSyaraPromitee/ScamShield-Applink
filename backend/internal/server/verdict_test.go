@@ -79,3 +79,9 @@ func inList(list []string, s string) bool {
 	}
 	return false
 }
+func TestHighVerdictSaysWhereToReport(t *testing.T) {
+v := Verdict(detect.Result{Risk: detect.RiskHigh, Reasons: []string{"asks_pin_otp"}})
+if !strings.Contains(v, "Report: BTRC 100") {
+t.Errorf("high-risk reply should say where to report: %q", v)
+}
+}
