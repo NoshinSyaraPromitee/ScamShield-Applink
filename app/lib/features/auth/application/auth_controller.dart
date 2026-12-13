@@ -232,8 +232,23 @@ class AuthController extends Notifier<AuthState> {
     return GoogleOutcome.failed;
   }
 
-  Future<void> logOut() async {
-    final wasGoogle = state.user?.isGoogle ?? false;
+  /// One-tap demo account for judges and testers (no typing). The older demo
+  /// is 65, so the app opens in the 60+ look with big text.
+  Future<void> tryDemo({required bool older}) async {
+    final now = DateTime.now();
+    final phone = older ? '01700000065' : '01700000025';
+    final name = older ? 'Demo user (65)' : 'Demo user (25)';
+    final birthDate = DateTime(now.year - (older ? 65 : 25), 1, 1);
+    state = const AuthState(busy: true);
+    final users = _users();
+    users[phone] = {'name': name, 'salt': '', 'hash': '', 'dob': isoDate(birthDate)};
+    await _prefs.setString(PrefKeys.authUsers, jsonEncode(users));
+    await _prefs.setString(PrefKeys.authSession, phone);
+    await _applyAge(birthDate, newAccount: true);
+    state = AuthState(user: Account(name: name, phone: phone, birthDate: birthDate));
+  }
+
+  Future<void> logOut() async {    final wasGoogle = state.user?.isGoogle ?? false;
     await _prefs.remove(PrefKeys.authSession);
     state = const AuthState();
     if (wasGoogle) await GoogleAuth.instance.signOut();

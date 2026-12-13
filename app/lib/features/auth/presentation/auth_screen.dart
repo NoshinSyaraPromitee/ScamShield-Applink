@@ -257,6 +257,32 @@ class AuthScreen extends HookConsumerWidget {
       ];
     }
 
+    // Judges/testers: one tap into the app, no typing.
+    Future<void> tryDemo(bool older) async {
+      FocusScope.of(context).unfocus();
+      final router = ref.read(routerProvider);
+      await notifier.tryDemo(older: older);
+      router.go(Routes.home);
+    }
+
+    List<Widget> demoSection() => [
+          const SizedBox(height: 24),
+          Text(bn ? '\u09B6\u09C1\u09A7\u09C1 \u09A6\u09C7\u0996\u09A4\u09C7 \u099A\u09BE\u09A8?' : 'Just looking?',
+              style: text.bodySmall, textAlign: TextAlign.center),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: auth.busy ? null : () => tryDemo(true),
+            icon: const Icon(Icons.elderly_rounded),
+            label: Text(bn ? '\u09A1\u09C7\u09AE\u09CB: \u09AC\u09AF\u09BC\u09B8\u09CD\u0995 \u09AC\u09CD\u09AF\u09AC\u09B9\u09BE\u09B0\u0995\u09BE\u09B0\u09C0 (\u09EC\u09EB)' : 'Demo: older user (65)'),
+          ),
+          const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: auth.busy ? null : () => tryDemo(false),
+            icon: const Icon(Icons.person_rounded),
+            label: Text(bn ? '\u09A1\u09C7\u09AE\u09CB: \u09A4\u09B0\u09C1\u09A3 \u09AC\u09CD\u09AF\u09AC\u09B9\u09BE\u09B0\u0995\u09BE\u09B0\u09C0 (\u09E8\u09EB)' : 'Demo: younger user (25)'),
+          ),
+        ];
+
     // "or Continue with Google", shown only when the build has a client ID.
     List<Widget> googleSection() {
       if (!google.configured) return const [];
@@ -389,6 +415,7 @@ class AuthScreen extends HookConsumerWidget {
                 onPressed: submit,
               ),
               ...googleSection(),
+              ...demoSection(),
               ],
             ],
           ),
