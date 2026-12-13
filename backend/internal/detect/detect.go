@@ -1,4 +1,4 @@
-// Package detect is the ScamShield rules engine. It mirrors the Flutter
+﻿// Package detect is the ScamShield rules engine. It mirrors the Flutter
 // offline analyzer (app/lib/core/network/mock/mock_scan_analyzer.dart) and adds
 // Banglish keywords. Rules are deterministic; an optional LLM fallback only
 // runs on borderline results and only ever sees redacted text.
@@ -249,7 +249,7 @@ func AnalyzeWithFallback(ctx context.Context, fb Fallback, message, sender strin
 	if fb == nil || res.Risk != RiskMedium {
 		return res
 	}
-	if r, err := fb.Classify(ctx, Redact(message)); err == nil && (r == RiskHigh || r == RiskLow) {
+	if r, err := fb.Classify(ctx, Redact(message)); err == nil && r == RiskHigh {
 		res.Risk = r
 		res.Reasons = append(res.Reasons, "llm_second_opinion")
 	}
