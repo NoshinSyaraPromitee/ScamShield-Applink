@@ -126,7 +126,7 @@ func Verdict(r detect.Result) string {
 	switch r.Risk {
 	case detect.RiskHigh:
 		return "WARNING! This may be a scam." + karon(r.Reasons) +
-			" Don't click links or share PIN/OTP. Help: scam help - ScamShield"
+			" Don't click links or share PIN/OTP. Report: BTRC 100. Help: scam help"
 	case detect.RiskMedium:
 		return "Looks suspicious." + karon(r.Reasons) +
 			" Don't share PIN/OTP; check with the official app/helpline. - ScamShield"
