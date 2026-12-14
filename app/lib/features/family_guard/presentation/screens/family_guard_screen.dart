@@ -229,13 +229,21 @@ class _PrivacyNote extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Icon(Icons.lock_rounded, color: AppColors.muted),
-        const SizedBox(width: 10),
-        Expanded(child: Text(context.l10n.privacyNote, style: Theme.of(context).textTheme.bodyMedium)),
-      ],
+    final bn = Localizations.localeOf(context).languageCode == 'bn';
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: TextButton.icon(
+        icon: Icon(Icons.lock_rounded, color: AppColors.neel),
+        label: Text(bn ? '\u0997\u09CB\u09AA\u09A8\u09C0\u09AF\u09BC\u09A4\u09BE' : 'Privacy', style: Theme.of(context).textTheme.titleMedium?.copyWith(color: AppColors.neel)),
+        onPressed: () => showDialog<void>(
+          context: context,
+          builder: (ctx) => AlertDialog(
+            icon: Icon(Icons.lock_rounded, color: AppColors.neel),
+            content: Text(context.l10n.privacyNote, style: Theme.of(ctx).textTheme.bodyLarge),
+            actions: [TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('OK'))],
+          ),
+        ),
+      ),
     );
   }
 }

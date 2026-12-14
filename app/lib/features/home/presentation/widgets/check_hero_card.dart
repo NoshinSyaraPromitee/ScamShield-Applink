@@ -40,8 +40,6 @@ class CheckHeroCard extends StatelessWidget {
           icon,
           const SizedBox(height: 16),
           Text(l.checkMessage, style: text.displaySmall?.copyWith(color: Colors.white)),
-          const SizedBox(height: 6),
-          Text(l.checkMessageHint, style: text.bodyLarge?.copyWith(color: AppColors.heroHint)),
           const SizedBox(height: 20),
           Container(
             height: bright ? 56 : 60,

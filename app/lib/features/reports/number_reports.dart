@@ -189,6 +189,8 @@ class _ReportSheet extends HookConsumerWidget {
     final text = Theme.of(context).textTheme;
     final number = useTextEditingController(text: initialNumber ?? '');
     useListenable(number);
+    final focus = useFocusNode();
+    useListenable(focus);
     final sure = useState(false);
     final busy = useState(false);
     final error = useState<String?>(null);
@@ -216,13 +218,26 @@ class _ReportSheet extends HookConsumerWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(bn ? '\u09AA\u09CD\u09B0\u09A4\u09BE\u09B0\u0995\u09C7\u09B0 \u09A8\u09AE\u09CD\u09AC\u09B0 \u09B0\u09BF\u09AA\u09CB\u09B0\u09CD\u099F \u0995\u09B0\u09C1\u09A8' : 'Report a scam number', style: text.headlineSmall),
-            const SizedBox(height: 8),
-            Text(
-              bn
+            Row(
+              children: [
+                Expanded(
+                  child: Text(bn ? '\u09AA\u09CD\u09B0\u09A4\u09BE\u09B0\u0995\u09C7\u09B0 \u09A8\u09AE\u09CD\u09AC\u09B0 \u09B0\u09BF\u09AA\u09CB\u09B0\u09CD\u099F \u0995\u09B0\u09C1\u09A8' : 'Report a scam number', style: text.headlineSmall),
+                ),
+                IconButton(
+                  tooltip: bn ? '\u0997\u09CB\u09AA\u09A8\u09C0\u09AF\u09BC\u09A4\u09BE' : 'Privacy',
+                  icon: Icon(Icons.help_outline_rounded, color: AppColors.neel),
+                  onPressed: () => showDialog<void>(
+                    context: context,
+                    builder: (ctx) => AlertDialog(
+                      icon: Icon(Icons.lock_rounded, color: AppColors.neel),
+                      content: Text(bn
                   ? '\u0986\u09AA\u09A8\u09BE\u09B0 \u09A8\u09BE\u09AE \u09AC\u09BE \u09A8\u09AE\u09CD\u09AC\u09B0 \u0995\u09BE\u0989\u0995\u09C7 \u09A6\u09C7\u0996\u09BE\u09A8\u09CB \u09B9\u09AF\u09BC \u09A8\u09BE\u0964 \u098F\u0995\u0987 \u09A8\u09AE\u09CD\u09AC\u09B0 \u09E9 \u099C\u09A8 \u0986\u09B2\u09BE\u09A6\u09BE \u09AE\u09BE\u09A8\u09C1\u09B7 \u09B0\u09BF\u09AA\u09CB\u09B0\u09CD\u099F \u0995\u09B0\u09B2\u09C7 \u09A4\u09AC\u09C7\u0987 \u0985\u09A8\u09CD\u09AF\u09B0\u09BE \u09B8\u09A4\u09B0\u09CD\u0995\u09AC\u09BE\u09B0\u09CD\u09A4\u09BE \u09A6\u09C7\u0996\u09AC\u09C7\u0964 \u09B0\u09BF\u09AA\u09CB\u09B0\u09CD\u099F \u09E9\u09E6 \u09A6\u09BF\u09A8 \u09AA\u09B0 \u09AE\u09C1\u099B\u09C7 \u09AF\u09BE\u09AF\u09BC\u0964'
-                  : "Your name and number are never shown. Others see a warning only after 3 different people report the same number. Reports expire after 30 days.",
-              style: text.bodySmall,
+                  : "Your name and number are never shown. Others see a warning only after 3 different people report the same number. Reports expire after 30 days.", style: text.bodyLarge),
+                      actions: [TextButton(onPressed: () => Navigator.of(ctx).pop(), child: const Text('OK'))],
+                    ),
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 16),
             TextField(
@@ -236,8 +251,18 @@ class _ReportSheet extends HookConsumerWidget {
                 prefixIcon: const Icon(Icons.phone_rounded),
                 errorText: error.value,
               ),
+              focusNode: focus,
             ),
-            const SizedBox(height: 8),
+            NumberHint(show: focus.hasFocus && !isFullBdNumber(number.text), text: bn ? numberHintBn : numberHintEn),
+            const SizedBox(height: 4),
+            // Reports never carry a name: the switch shows that, it cannot be turned off.
+            SwitchListTile(
+              value: true,
+              onChanged: null,
+              contentPadding: EdgeInsets.zero,
+              secondary: Icon(Icons.visibility_off_rounded, color: AppColors.neel),
+              title: Text(bn ? '\u0986\u09AE\u09BE\u09B0 \u09A8\u09BE\u09AE \u09B2\u09C1\u0995\u09BE\u09A8' : 'Hide my name', style: text.bodyLarge),
+            ),
             CheckboxListTile(
               value: sure.value,
               onChanged: (v) => sure.value = v ?? false,
@@ -259,6 +284,43 @@ class _ReportSheet extends HookConsumerWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// True once [s] holds a full Bangladeshi mobile number.
+bool isFullBdNumber(String s) => RegExp(r'^01[3-9][0-9]{8}$').hasMatch(normalizePayNumber(s));
+
+const numberHintEn = 'With the number we can show if others report it, and catch "official" calls from personal numbers.';
+const numberHintBn = '\u09A8\u09AE\u09CD\u09AC\u09B0 \u09A6\u09BF\u09B2\u09C7 \u09A6\u09C7\u0996\u09BE\u09AC \u0985\u09A8\u09CD\u09AF\u09B0\u09BE \u098F\u099F\u09BF \u09B0\u09BF\u09AA\u09CB\u09B0\u09CD\u099F \u0995\u09B0\u09C7\u099B\u09C7\u09A8 \u0995\u09BF \u09A8\u09BE, \u0986\u09B0 \u09AC\u09CD\u09AF\u0995\u09CD\u09A4\u09BF\u0997\u09A4 \u09A8\u09AE\u09CD\u09AC\u09B0 \u09A5\u09C7\u0995\u09C7 "\u0985\u09AB\u09BF\u09B8\u09BF\u09AF\u09BC\u09BE\u09B2" \u0995\u09B2 \u09A7\u09B0\u09A4\u09C7 \u09AA\u09BE\u09B0\u09AC\u0964';
+
+/// A small tip under a number field: shown while typing, gone once the number is complete.
+class NumberHint extends StatelessWidget {
+  const NumberHint({super.key, required this.show, required this.text});
+
+  final bool show;
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSize(
+      duration: const Duration(milliseconds: 200),
+      child: !show
+          ? const SizedBox(width: double.infinity)
+          : Container(
+              width: double.infinity,
+              margin: const EdgeInsets.only(top: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+              decoration: BoxDecoration(color: AppColors.neelSoft, borderRadius: BorderRadius.circular(12)),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Icon(Icons.info_outline_rounded, size: 20, color: AppColors.neel),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(text, style: Theme.of(context).textTheme.bodySmall)),
+                ],
+              ),
+            ),
     );
   }
 }

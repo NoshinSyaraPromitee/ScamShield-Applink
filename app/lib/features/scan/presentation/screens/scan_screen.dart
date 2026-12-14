@@ -9,6 +9,7 @@ import 'package:scamshield/core/settings/settings_controller.dart';
 import 'package:scamshield/core/theme/app_colors.dart';
 import 'package:scamshield/core/widgets/app_page.dart';
 import 'package:scamshield/core/widgets/big_button.dart';
+import 'package:scamshield/features/reports/number_reports.dart';
 import 'package:scamshield/features/scan/presentation/controllers/scan_controller.dart';
 
 /// Check a message, or (forCall) check a call: the user writes or taps what
@@ -46,6 +47,11 @@ class ScanScreen extends HookConsumerWidget {
     final bn = ref.watch(settingsControllerProvider).languageCode == 'bn';
     final message = useTextEditingController(text: initialText);
     final sender = useTextEditingController();
+    useListenable(sender);
+    final senderFocus = useFocusNode();
+    useListenable(senderFocus);
+    final senderDone = isFullBdNumber(sender.text) ||
+        (!forCall && sender.text.trim().length >= 3 && RegExp('[A-Za-z]').hasMatch(sender.text));
     final error = useState<String?>(null);
 
     Future<void> paste() async {
@@ -142,16 +148,12 @@ class ScanScreen extends HookConsumerWidget {
             controller: sender,
             style: text.bodyLarge,
             keyboardType: forCall ? TextInputType.phone : TextInputType.text,
+            focusNode: senderFocus,
             decoration: InputDecoration(hintText: forCall ? '01XXXXXXXXX' : l.senderHint),
           ),
-          const SizedBox(height: 6),
-          Text(
-            forCall
-                ? (bn
-                    ? '\u09A8\u09AE\u09CD\u09AC\u09B0 \u09A6\u09BF\u09B2\u09C7 \u09A6\u09C7\u0996\u09BE\u09AC \u0985\u09A8\u09CD\u09AF\u09B0\u09BE \u098F\u099F\u09BF \u09B0\u09BF\u09AA\u09CB\u09B0\u09CD\u099F \u0995\u09B0\u09C7\u099B\u09C7\u09A8 \u0995\u09BF \u09A8\u09BE, \u0986\u09B0 \u09AC\u09CD\u09AF\u0995\u09CD\u09A4\u09BF\u0997\u09A4 \u09A8\u09AE\u09CD\u09AC\u09B0 \u09A5\u09C7\u0995\u09C7 "\u0985\u09AB\u09BF\u09B8\u09BF\u09AF\u09BC\u09BE\u09B2" \u0995\u09B2 \u09A7\u09B0\u09A4\u09C7 \u09AA\u09BE\u09B0\u09AC\u0964'
-                    : 'With the number we can show if others reported it, and catch "official" calls from personal numbers.')
-                : l.senderWhy,
-            style: text.bodySmall,
+          NumberHint(
+            show: senderFocus.hasFocus && !senderDone,
+            text: forCall ? (bn ? numberHintBn : numberHintEn) : l.senderWhy,
           ),
           const SizedBox(height: 32),
           BigButton(label: l.checkNow, icon: Icons.shield_rounded, onPressed: submit),

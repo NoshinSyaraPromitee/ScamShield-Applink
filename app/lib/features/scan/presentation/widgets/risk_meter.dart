@@ -18,6 +18,12 @@ class RiskMeter extends StatelessWidget {
         RiskLevel.high => (0.72 + 0.28 * score).clamp(0.72, 1.0),
       };
 
+  Color get _color => switch (risk) {
+        RiskLevel.none || RiskLevel.low => AppColors.safe,
+        RiskLevel.medium => AppColors.caution,
+        RiskLevel.high => AppColors.danger,
+      };
+
   @override
   Widget build(BuildContext context) {
     final l = context.l10n;
@@ -37,6 +43,7 @@ class RiskMeter extends StatelessWidget {
                     child: ClipRRect(
                       borderRadius: BorderRadius.circular(8),
                       child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Expanded(child: ColoredBox(color: AppColors.safe)),
                           Expanded(child: ColoredBox(color: AppColors.caution)),
@@ -56,9 +63,10 @@ class RiskMeter extends StatelessWidget {
                         width: 36,
                         height: 36,
                         decoration: BoxDecoration(
-                          color: AppColors.paper,
+                          color: _color,
                           shape: BoxShape.circle,
-                          border: Border.all(color: AppColors.ink, width: 4),
+                          border: Border.all(color: AppColors.paper, width: 5),
+                          boxShadow: const [BoxShadow(color: Color(0x40000000), blurRadius: 6, offset: Offset(0, 2))],
                         ),
                       ),
                     ),
