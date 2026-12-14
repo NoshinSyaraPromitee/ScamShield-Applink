@@ -15,6 +15,7 @@ import 'package:scamshield/core/widgets/motion.dart';
 import 'package:scamshield/core/widgets/shimmers.dart';
 import 'package:scamshield/features/simulator/domain/entities/lesson.dart';
 import 'package:scamshield/features/simulator/presentation/controllers/lessons_provider.dart';
+import 'package:scamshield/features/simulator/presentation/widgets/lesson_text.dart';
 import 'package:scamshield/features/simulator/presentation/widgets/sms_bubble.dart';
 
 class SimulatorScreen extends HookConsumerWidget {
@@ -102,7 +103,7 @@ class _Quiz extends HookConsumerWidget {
           ),
         ),
         const SizedBox(height: 20),
-        SmsBubble(sender: lesson.sender, body: lesson.body),
+        SmsBubble(sender: lesson.sender, body: lessonBody(lesson.id, lesson.body, settings.languageCode)),
         const SizedBox(height: 24),
         AnimatedSwitcher(
           duration: context.reduceMotion ? Duration.zero : const Duration(milliseconds: 350),

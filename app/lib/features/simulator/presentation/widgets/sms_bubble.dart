@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:scamshield/core/l10n/l10n.dart';
 import 'package:scamshield/core/theme/app_colors.dart';
 
 class SmsBubble extends StatelessWidget {
@@ -14,8 +13,6 @@ class SmsBubble extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(context.l10n.simPracticeLabel, style: text.bodySmall?.copyWith(color: AppColors.neel, fontWeight: FontWeight.w700)),
-        const SizedBox(height: 10),
         Row(
           children: [
             CircleAvatar(

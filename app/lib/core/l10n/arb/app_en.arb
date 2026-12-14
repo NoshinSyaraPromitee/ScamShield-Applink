@@ -103,7 +103,7 @@
   "call": "Call",
   "keepEvidence": "Keep the scam message and screenshots. Don't delete them.",
   "familyTitle": "Family Guard",
-  "familyIntro": "When your parent gets a likely scam, you get a short alert. You never see their messages.",
+  "familyIntro": "Get an alert when your parent checks a scam.",
   "pairStep1": "Ask your parent to dial the ScamShield code and choose Family Guard.",
   "pairStep2": "They get a 4-digit code. Type it below.",
   "pairCodeLabel": "Pairing code",
