@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 2000 2000" role="img"
+     aria-labelledby="title description">
+  <title id="title">ScamShield logo</title>
+  <desc id="description">A dark blue shield containing an orange message bubble with two white lines and a white verification check.</desc>
+
+  <!-- Shield -->
+  <path fill="#192F70" d="
+    M1030 160
+    C1080 160 1125 202 1190 242
+    C1360 347 1540 405 1770 435
+    C1825 443 1865 485 1870 545
+    C1905 890 1850 1190 1720 1420
+    C1580 1665 1335 1820 1050 1930
+    C1037 1935 1023 1935 1010 1930
+    C725 1820 480 1665 340 1420
+    C210 1190 155 890 190 545
+    C195 485 235 443 290 435
+    C520 405 700 347 870 242
+    C935 202 980 160 1030 160 Z"/>
+
+  <!-- Message bubble -->
+  <path fill="#E65300" d="
+    M725 620
+    H1320
+    C1445 620 1555 720 1555 855
+    V1115
+    C1555 1250 1455 1350 1320 1350
+    H930
+    L770 1480
+    C738 1505 710 1485 710 1450
+    V1345
+    C600 1310 535 1220 535 1115
+    V855
+    C535 720 635 620 725 620 Z"/>
+
+  <!-- Message lines -->
+  <path d="M720 860 H1160" fill="none" stroke="#FFFFFF"
+        stroke-width="86" stroke-linecap="round"/>
+  <path d="M720 1040 H1060" fill="none" stroke="#FFFFFF"
+        stroke-width="86" stroke-linecap="round"/>
+
+  <!-- Verification check -->
+  <path d="M1165 1010 L1270 1115 L1430 920"
+        fill="none" stroke="#FFFFFF" stroke-width="92"
+        stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
