@@ -144,7 +144,6 @@ flutter build apk --release --flavor production -t lib/main_staging.dart `
 
 ## Declarations
 
-- **Prior work:** the Flutter scaffold and tooling were reused from our earlier PlantPal project. All ScamShield features are new for this competition.
 - **AI use:** Claude (Anthropic) helped write code, content and documentation. The team reviewed all of it.
 - **Third-party services:** Banglalink AppLink, Vercel, Supabase, ngrok.
 - **Test data:** real messages have names and numbers removed. Practice lessons use fictional brands.
