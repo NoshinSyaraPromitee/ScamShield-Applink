@@ -16,7 +16,29 @@ Future<void> openNearestPolice() => launchUrl(
       mode: LaunchMode.externalApplication,
     );
 
-/// Always-visible SOS row: call 999 and find the nearest police station.
+/// Sends the SOS as an SMS from the phone's SIM (opens the messages app with
+/// the text ready for 999) instead of placing a call. If no messages app can
+/// open, the text is copied so the user can send it themselves.
+Future<void> sendSosSms(BuildContext context, bool bn) async {
+  const number = '999';
+  final msg = bn
+      ? 'SOS! আমি প্রতারণার শিকার হয়েছি। দয়া করে সাহায্য করুন। - ScamShield BD'
+      : 'SOS! I have been scammed. Please help. - ScamShield BD';
+  final ok = await launchUrl(Uri.parse('sms:$number?body=${Uri.encodeComponent(msg)}'));
+  if (!ok && context.mounted) {
+    await Clipboard.setData(ClipboardData(text: msg));
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(bn
+            ? 'মেসেজ অ্যাপ খোলা যায়নি। মেসেজটি কপি হয়েছে, নিজে পাঠিয়ে দিন।'
+            : "Couldn't open messages. The text is copied: send it yourself."),
+      ),
+    );
+  }
+}
+
+/// Always-visible SOS row: send an SOS SMS to 999 and find the nearest police station.
 class SosBar extends StatelessWidget {
   const SosBar({super.key, required this.bn});
 
@@ -30,9 +52,9 @@ class SosBar extends StatelessWidget {
         Expanded(
           child: FilledButton.icon(
             style: FilledButton.styleFrom(backgroundColor: AppColors.danger, minimumSize: const Size.fromHeight(60)),
-            onPressed: () => launchUrl(Uri(scheme: 'tel', path: '999')),
+            onPressed: () => sendSosSms(context, bn),
             icon: const Icon(Icons.sos_rounded, size: 28),
-            label: Text(bn ? '\u09EF\u09EF\u09EF-\u098F \u0995\u09B2' : 'Call 999', style: style?.copyWith(color: Colors.white)),
+            label: Text(bn ? '\u09EF\u09EF\u09EF-\u098F SOS' : 'SOS to 999', style: style?.copyWith(color: Colors.white)),
           ),
         ),
         const SizedBox(width: 12),
