@@ -16,14 +16,61 @@ Future<void> openNearestPolice() => launchUrl(
       mode: LaunchMode.externalApplication,
     );
 
-/// Sends the SOS as an SMS from the phone's SIM (opens the messages app with
-/// the text ready for 999) instead of placing a call. If no messages app can
-/// open, the text is copied so the user can send it themselves.
-Future<void> sendSosSms(BuildContext context, bool bn) async {
-  const number = '999';
+/// Lets a family member know by a normal SMS from the user's own SIM.
+///
+/// Shows a short dialog with the saved family number (the same number the
+/// "Notify family" box below uses), so the user can see or change who gets it.
+/// Then the messages app opens with a short, calm message ready; the user
+/// presses Send there. If no messages app can open, the text is copied instead.
+Future<void> tellFamilyBySms(BuildContext context, bool bn) async {
+  final prefs = getIt<SharedPreferences>();
+  final controller = TextEditingController(text: prefs.getString(PrefKeys.familyNumber) ?? '');
+  final number = await showDialog<String>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: Text(bn ? 'পরিবারকে জানান' : 'Tell your family'),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(bn
+              ? 'মেসেজ অ্যাপে ছোট একটি মেসেজ লেখা থাকবে। সেখানে Send চাপুন।'
+              : 'Your messages app opens with a short message ready. Press Send there.'),
+          const SizedBox(height: 12),
+          TextField(
+            controller: controller,
+            keyboardType: TextInputType.phone,
+            autofocus: controller.text.isEmpty,
+            decoration: InputDecoration(
+              labelText: bn ? 'পরিবারের কারো নম্বর' : "Family member's number",
+              prefixIcon: const Icon(Icons.family_restroom_rounded),
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx),
+          child: Text(bn ? 'বাতিল' : 'Cancel'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(ctx, controller.text.replaceAll(RegExp(r'[^0-9+]'), '')),
+          child: Text(bn ? 'মেসেজ খুলুন' : 'Open messages'),
+        ),
+      ],
+    ),
+  );
+  if (number == null || !context.mounted) return; // Cancel
+  if (number.replaceAll('+', '').length < 11) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(bn ? 'পুরো ফোন নম্বর লিখুন।' : 'Please enter a full phone number.')),
+    );
+    return;
+  }
+  await prefs.setString(PrefKeys.familyNumber, number);
   final msg = bn
-      ? 'SOS! আমি প্রতারণার শিকার হয়েছি। দয়া করে সাহায্য করুন। - ScamShield BD'
-      : 'SOS! I have been scammed. Please help. - ScamShield BD';
+      ? 'আমি সম্ভবত প্রতারণার শিকার হয়েছি। সময় পেলে আমাকে একটু কল করো। - ScamShield BD'
+      : 'I may have been scammed. Please call me when you can. - ScamShield BD';
   final ok = await launchUrl(Uri.parse('sms:$number?body=${Uri.encodeComponent(msg)}'));
   if (!ok && context.mounted) {
     await Clipboard.setData(ClipboardData(text: msg));
@@ -38,7 +85,9 @@ Future<void> sendSosSms(BuildContext context, bool bn) async {
   }
 }
 
-/// Always-visible SOS row: send an SOS SMS to 999 and find the nearest police station.
+/// Always-visible row: tell a family member by SMS, the nearest police
+/// station, and a small "call 999" line for when someone is in danger right
+/// now. Most scams are not a 999 emergency, so 999 is not the main button.
 class SosBar extends StatelessWidget {
   const SosBar({super.key, required this.bn});
 
@@ -47,23 +96,37 @@ class SosBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final style = Theme.of(context).textTheme.titleMedium;
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Expanded(
-          child: FilledButton.icon(
-            style: FilledButton.styleFrom(backgroundColor: AppColors.danger, minimumSize: const Size.fromHeight(60)),
-            onPressed: () => sendSosSms(context, bn),
-            icon: const Icon(Icons.sos_rounded, size: 28),
-            label: Text(bn ? '\u09EF\u09EF\u09EF-\u098F SOS' : 'SOS to 999', style: style?.copyWith(color: Colors.white)),
-          ),
+        Row(
+          children: [
+            Expanded(
+              child: FilledButton.icon(
+                style: FilledButton.styleFrom(backgroundColor: AppColors.neel, minimumSize: const Size.fromHeight(60)),
+                onPressed: () => tellFamilyBySms(context, bn),
+                icon: const Icon(Icons.family_restroom_rounded, size: 28),
+                label: Text(bn ? 'পরিবারকে জানান' : 'Tell my family', style: style?.copyWith(color: Colors.white)),
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(60)),
+                onPressed: openNearestPolice,
+                icon: const Icon(Icons.local_police_rounded, size: 28),
+                label: Text(bn ? '\u0995\u09BE\u099B\u09C7\u09B0 \u09A5\u09BE\u09A8\u09BE' : 'Nearest police', style: style?.copyWith(color: AppColors.neel)),
+              ),
+            ),
+          ],
         ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(60)),
-            onPressed: openNearestPolice,
-            icon: const Icon(Icons.local_police_rounded, size: 28),
-            label: Text(bn ? '\u0995\u09BE\u099B\u09C7\u09B0 \u09A5\u09BE\u09A8\u09BE' : 'Nearest police', style: style?.copyWith(color: AppColors.neel)),
+        Align(
+          alignment: Alignment.centerLeft,
+          child: TextButton.icon(
+            style: TextButton.styleFrom(foregroundColor: AppColors.danger),
+            onPressed: () => launchUrl(Uri(scheme: 'tel', path: '999')),
+            icon: const Icon(Icons.call_rounded),
+            label: Text(bn ? 'এখনই বিপদে আছেন? ৯৯৯-এ কল করুন' : 'In danger right now? Call 999'),
           ),
         ),
       ],
