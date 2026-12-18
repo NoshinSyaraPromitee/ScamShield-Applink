@@ -50,6 +50,13 @@ String reasonText(AppLocalizations l, String code) => switch (code) {
       'too_good' => l.reasonTooGood,
       'pay_fast' => l.reasonPayFast,
       'personal_number' => l.reasonPersonalNumber,
+      'shortened_link' => l.reasonShortenedLink,
+      'ip_link' => l.reasonIpLink,
+      'punycode_link' => l.reasonPunycodeLink,
+      'lookalike_domain' => l.reasonLookalikeDomain,
+      'apk_download' => l.reasonApkDownload,
+      'wrong_transfer' => l.reasonWrongTransfer,
+      'llm_second_opinion' => l.reasonLlmSecondOpinion,
       _ => l.reasonGeneric,
     };
 
@@ -60,5 +67,9 @@ IconData reasonIcon(String code) => switch (code) {
       'too_good' => Icons.card_giftcard_rounded,
       'pay_fast' => Icons.payments_rounded,
       'personal_number' => Icons.phone_disabled_rounded,
+      'shortened_link' || 'ip_link' || 'punycode_link' || 'lookalike_domain' => Icons.link_off_rounded,
+      'apk_download' => Icons.install_mobile_rounded,
+      'wrong_transfer' => Icons.currency_exchange_rounded,
+      'llm_second_opinion' => Icons.fact_check_rounded,
       _ => Icons.flag_rounded,
     };
