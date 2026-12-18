@@ -111,7 +111,7 @@
   "keepEvidence": "Keep the scam message and screenshots. Don't delete them.",
   "familyTitle": "Family Guard",
   "familyIntro": "Get an alert when your parent checks a scam.",
-  "pairStep1": "Ask your parent to dial the ScamShield code and choose Family Guard.",
+  "pairStep1": "Ask your parent to send scam guard to 21213.",
   "pairStep2": "They get a 4-digit code. Type it below.",
   "pairCodeLabel": "Pairing code",
   "pairButton": "Connect",
@@ -126,5 +126,9 @@
   "largeText": "Larger text",
   "voice": "Read results aloud",
   "voiceHint": "ScamShield reads each result and step out loud.",
-  "testVoice": "Test the voice"
+  "testVoice": "Test the voice",
+  "pairBadCode": "Wrong or old code. Ask your parent for a new one.",
+  "pairSelf": "This is your own code. Type your parent's code.",
+  "pairNeedPlan": "Family Guard needs the plan. Send scam join to 21213 first.",
+  "pairFull": "This parent already has 5 family members."
 }

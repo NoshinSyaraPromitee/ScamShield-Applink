@@ -4,6 +4,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 import 'package:scamshield/core/l10n/l10n.dart';
+import 'package:scamshield/core/network/failure.dart';
 import 'package:scamshield/core/settings/settings_controller.dart';
 import 'package:scamshield/core/theme/app_colors.dart';
 import 'package:scamshield/core/widgets/app_page.dart';
@@ -59,7 +60,15 @@ class _PairForm extends HookConsumerWidget {
       final failure = await ref.read(guardianControllerProvider.notifier).pair(code.text);
       if (!context.mounted) return;
       busy.value = false;
-      if (failure != null) error.value = failureMessage(l, failure);
+      if (failure != null) {
+        error.value = switch (failure) {
+          InvalidInputFailure(reason: 'bad_code') => l.pairBadCode,
+          InvalidInputFailure(reason: 'self') => l.pairSelf,
+          InvalidInputFailure(reason: 'need_plan') => l.pairNeedPlan,
+          InvalidInputFailure(reason: 'full') => l.pairFull,
+          _ => failureMessage(l, failure),
+        };
+      }
     }
 
     return ListView(

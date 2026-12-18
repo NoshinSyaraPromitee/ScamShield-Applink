@@ -14,7 +14,9 @@ final class ServerFailure extends Failure {
 }
 
 final class InvalidInputFailure extends Failure {
-  const InvalidInputFailure();
+  const InvalidInputFailure([this.reason]);
+  /// The server's error key, e.g. "bad_code" or "need_plan".
+  final String? reason;
 }
 
 final class UnknownFailure extends Failure {
@@ -34,7 +36,10 @@ Future<T> guardRequest<T>(Future<T> Function() request) async {
         throw const NetworkFailure();
       case DioExceptionType.badResponse:
         final code = e.response?.statusCode;
-        if (code == 400 || code == 422) throw const InvalidInputFailure();
+        if (code == 400 || code == 422) {
+          final data = e.response?.data;
+          throw InvalidInputFailure(data is Map ? data['error']?.toString() : null);
+        }
         throw ServerFailure(code);
       default:
         throw const UnknownFailure();
